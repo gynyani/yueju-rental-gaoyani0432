@@ -8,6 +8,7 @@ server/.env
 .vscode/
 *.log
 *.tmp
+logs-serve*.txt
 node_modules/
 *.class
 .DS_Store
