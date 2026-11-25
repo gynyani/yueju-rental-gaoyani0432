@@ -1,0 +1,1649 @@
+/*
+ * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
+ * pages.css：首页、列表、详情、AI、个人中心与登录页的页面级样式
+ */
+/* ============ 首页 ============ */
+.gao_home-districts {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 0.9fr;
+  grid-template-rows: 300px 300px;
+  gap: 18px;
+}
+
+.gao_district {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 220px;
+  padding: 24px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--teal);
+  color: var(--paper);
+  isolation: isolate;
+}
+
+.gao_district:first-child {
+  grid-row: span 2;
+}
+
+.gao_district img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.gao_district::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(9, 42, 39, 0.08) 30%, rgba(9, 42, 39, 0.82) 100%);
+  transition: background 0.4s var(--ease);
+}
+
+.gao_district:hover img {
+  transform: scale(1.05);
+}
+
+.gao_district:hover::after {
+  background: linear-gradient(180deg, rgba(9, 42, 39, 0.18) 10%, rgba(9, 42, 39, 0.9) 100%);
+}
+
+.gao_district h3 {
+  color: var(--paper);
+  font-size: 22px;
+}
+
+.gao_district__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+  color: rgba(247, 243, 234, 0.7);
+  font-size: 12px;
+}
+
+.gao_district__arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 22px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(247, 243, 234, 0.4);
+  border-radius: 50%;
+  transition: 0.3s var(--ease);
+}
+
+.gao_district:hover .gao_district__arrow {
+  background: var(--coral);
+  border-color: var(--coral);
+  transform: rotate(-45deg);
+}
+
+.gao_home-featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gao_home-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
+}
+
+.gao_value {
+  padding: 34px 28px;
+  background: var(--card);
+}
+
+.gao_value__index {
+  color: var(--coral);
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.gao_value h3 {
+  margin-top: 16px;
+  font-size: 21px;
+}
+
+.gao_value p {
+  margin-top: 10px;
+  color: var(--moss);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.gao_home-ai {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.gao_home-ai__copy h2 {
+  color: var(--paper);
+  font-size: clamp(30px, 3.6vw, 44px);
+}
+
+.gao_home-ai__copy h2 em {
+  font-style: normal;
+  color: var(--coral-soft);
+}
+
+.gao_home-ai__copy p {
+  max-width: 460px;
+  margin-top: 18px;
+}
+
+.gao_home-ai__list {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.gao_home-ai__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(247, 243, 234, 0.75);
+  font-size: 13px;
+}
+
+.gao_home-ai__list svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 3px;
+  color: var(--coral-soft);
+}
+
+.gao_ai-demo {
+  padding: 24px;
+  border: 1px solid rgba(231, 220, 200, 0.22);
+  border-radius: var(--radius-lg);
+  background: rgba(247, 243, 234, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+.gao_ai-demo__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(231, 220, 200, 0.18);
+  color: var(--sand);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.gao_ai-demo__top span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gao_ai-demo__top i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral-soft);
+  animation: pulseRing 1.6s infinite;
+}
+
+.gao_ai-demo__messages {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.gao_demo-msg {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.gao_demo-msg--user {
+  justify-content: flex-end;
+}
+
+.gao_demo-msg--user p {
+  padding: 9px 13px;
+  border-radius: 14px 14px 3px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  max-width: 78%;
+}
+
+.gao_demo-msg--ai p {
+  padding: 9px 13px;
+  border-radius: 14px 14px 14px 3px;
+  background: rgba(247, 243, 234, 0.1);
+  color: rgba(247, 243, 234, 0.8);
+}
+
+.gao_demo-msg__avatar {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 10px;
+}
+
+.gao_hero__panel-foot {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+}
+
+.gao_hero__panel-foot a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--teal);
+  transition: color 0.25s var(--ease);
+}
+
+.gao_hero__panel-foot a:hover {
+  color: var(--coral);
+}
+
+.gao_hero__panel-row {
+  display: grid;
+  gap: 8px;
+}
+
+.gao_hero__panel-row .yj-select {
+  min-height: 42px;
+  background: var(--white);
+}
+
+/* ============ 房源列表 ============ */
+.gao_list-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.gao_list-aside {
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+  display: grid;
+  gap: 16px;
+}
+
+.gao_list-main {
+  min-width: 0;
+}
+
+.gao_list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.gao_list-toolbar__count {
+  color: var(--moss);
+  font-size: 13px;
+}
+
+.gao_list-toolbar__count strong {
+  color: var(--coral);
+  font-family: var(--serif);
+  font-size: 21px;
+}
+
+.gao_list-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gao_list-aside__note {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-deep);
+}
+
+.gao_list-aside__note h4 {
+  font-size: 14px;
+  font-family: var(--sans);
+}
+
+.gao_list-aside__note p {
+  margin-top: 8px;
+  color: var(--moss);
+  font-size: 12px;
+}
+/* ============ 房源详情 ============ */
+.gao_detail-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.6fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.gao_gallery__main {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--sand);
+  box-shadow: var(--shadow-md);
+}
+
+.gao_gallery__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s var(--ease), transform 0.7s var(--ease);
+}
+
+.gao_gallery__main img.is-switching {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.gao_gallery__badge {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(247, 243, 234, 0.92);
+  color: var(--teal);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.gao_gallery__count {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(9, 42, 39, 0.72);
+  color: var(--paper);
+  font-size: 11px;
+}
+
+.gao_gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gao_gallery__thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  background: var(--sand);
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.gao_gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gao_gallery__thumb:hover {
+  transform: translateY(-2px);
+}
+
+.gao_gallery__thumb.is-active {
+  border-color: var(--coral);
+}
+
+.gao_detail-info {
+  display: grid;
+  gap: 18px;
+}
+
+.gao_detail-info__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gao_detail-info h1 {
+  font-size: clamp(30px, 3.4vw, 46px);
+}
+
+.gao_detail-info__sub {
+  color: var(--moss);
+  font-size: 14px;
+}
+
+.gao_detail-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.gao_detail-price strong {
+  color: var(--coral);
+  font-family: var(--serif);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.gao_detail-price span {
+  color: var(--moss);
+  font-size: 12px;
+}
+
+.gao_detail-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gao_detail-meta__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.55);
+}
+
+.gao_detail-meta__item svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--teal);
+}
+
+.gao_detail-meta__item span {
+  display: block;
+  color: var(--moss);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.gao_detail-meta__item strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.gao_booking {
+  position: sticky;
+  top: calc(var(--nav-h) + 22px);
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-md);
+}
+
+.gao_booking__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gao_booking__head h3 {
+  font-size: 18px;
+}
+
+.gao_booking__price {
+  text-align: right;
+  color: var(--coral);
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.gao_booking__price small {
+  color: var(--moss);
+  font-family: var(--sans);
+  font-size: 10px;
+}
+
+.gao_booking__form {
+  display: grid;
+  gap: 10px;
+}
+
+.gao_booking__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gao_booking__note {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--moss);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.gao_booking__note svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--coral);
+}
+
+.gao_detail-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.6fr);
+  gap: 40px;
+  margin-top: 52px;
+  align-items: start;
+}
+
+.gao_detail-block {
+  padding: 28px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.gao_detail-block + .gao_detail-block {
+  margin-top: 18px;
+}
+
+.gao_detail-block h2 {
+  font-size: 24px;
+}
+
+.gao_detail-block p {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+.gao_facilities {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.gao_facility {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 12px 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.gao_facility svg {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}
+
+.gao_facility.is-off {
+  opacity: 0.42;
+}
+
+.gao_calc {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.gao_calc__field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gao_calc__field label {
+  color: var(--moss);
+  font-size: 12px;
+}
+
+.gao_calc__field .yj-select {
+  width: 120px;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.gao_calc__result {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.gao_calc__result span {
+  color: rgba(247, 243, 234, 0.6);
+  font-size: 10px;
+}
+
+.gao_calc__result strong {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.gao_calc__result small {
+  color: rgba(247, 243, 234, 0.55);
+  font-size: 10px;
+}
+
+.gao_reviews {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.gao_review {
+  padding: 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.gao_review__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gao_review__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.gao_review__avatar {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sand);
+  color: #705e3f;
+  font-family: var(--serif);
+  font-size: 11px;
+}
+
+.gao_review__stars {
+  color: var(--warning);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.gao_review p {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.gao_review__meta {
+  margin-top: 6px;
+  color: var(--moss);
+  font-size: 10px;
+}
+
+.gao_house-map {
+  position: relative;
+  height: 210px;
+  margin-top: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--teal);
+}
+
+.gao_house-map img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  filter: saturate(0.8);
+}
+
+.gao_house-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 42, 39, 0.1), rgba(9, 42, 39, 0.65));
+}
+
+.gao_house-map__pin {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(247, 243, 234, 0.92);
+  color: var(--teal);
+  font-size: 11px;
+}
+
+.gao_house-map__pin span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 0 5px rgba(199, 91, 57, 0.2);
+}
+
+.gao_poi {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.gao_poi__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--line-soft);
+  font-size: 11px;
+  color: var(--moss);
+}
+
+.gao_poi__row strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.gao_poi__row span {
+  color: var(--coral);
+  font-size: 10px;
+}
+
+/* ============ AI 顾问 ============ */
+.gao_advisor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.gao_advisor-panel {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.gao_advisor-panel--sticky {
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+}
+
+.gao_advisor-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.gao_advisor-panel__head h2,
+.gao_advisor-panel__head h3 {
+  font-size: 21px;
+}
+
+.gao_ai-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(63, 125, 92, 0.1);
+  color: var(--success);
+  font-size: 10px;
+}
+
+.gao_ai-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gao_advisor-form {
+  display: grid;
+  gap: 14px;
+}
+
+.gao_advisor-form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.gao_advisor-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gao_advisor-form__grid .yj-field {
+  gap: 5px;
+}
+
+.gao_advisor-form__grid .yj-input,
+.gao_advisor-form__grid .yj-select {
+  min-height: 38px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.gao_advisor-stream {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.gao_advisor-stream__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--moss);
+  font-size: 11px;
+}
+
+.gao_trace {
+  display: grid;
+  gap: 12px;
+}
+
+.gao_advisor-report {
+  min-height: 380px;
+}
+
+.gao_report-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.gao_report-toolbar__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--moss);
+  font-size: 10px;
+}
+
+.gao_report-body {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.gao_report-body h2,
+.gao_report-body h3 {
+  margin: 20px 0 8px;
+  font-size: 19px;
+}
+
+.gao_report-body strong {
+  color: var(--ink);
+}
+
+.gao_report-body .cursor {
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  margin-left: 2px;
+  background: var(--coral);
+  vertical-align: -2px;
+  animation: blink 0.8s infinite;
+}
+
+.gao_ai-placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 56px 20px;
+  text-align: center;
+}
+
+.gao_ai-placeholder svg {
+  width: 46px;
+  height: 46px;
+  color: var(--moss);
+  opacity: 0.7;
+}
+
+.gao_ai-placeholder h3 {
+  font-size: 18px;
+}
+
+.gao_ai-placeholder p {
+  max-width: 380px;
+  color: var(--moss);
+  font-size: 12px;
+}
+
+.gao_advisor-candidates {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.gao_candidate {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--paper);
+  transition: 0.25s var(--ease);
+}
+
+.gao_candidate:hover {
+  border-color: var(--teal);
+  transform: translateX(3px);
+}
+
+.gao_candidate img {
+  width: 64px;
+  height: 52px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.gao_candidate h4 {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.gao_candidate p {
+  color: var(--moss);
+  font-size: 10px;
+}
+
+.gao_candidate__score {
+  color: var(--coral);
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.gao_candidate__score small {
+  color: var(--moss);
+  font-family: var(--sans);
+  font-size: 9px;
+}
+
+.gao_advisor-knowledge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+/* ============ 合同审查 ============ */
+.gao_contract-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.gao_contract-input {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.gao_contract-input__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gao_contract-input textarea {
+  min-height: 320px;
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.9;
+  background: var(--paper);
+}
+
+.gao_contract-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.gao_contract-result {
+  display: grid;
+  gap: 18px;
+}
+
+.gao_risk-card {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.gao_risk-card__meta h3 {
+  font-size: 20px;
+}
+
+.gao_risk-card__meta p {
+  margin-top: 8px;
+  color: var(--moss);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.gao_risk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.gao_findings {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.gao_findings__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.gao_findings__head h3 {
+  font-size: 18px;
+}
+
+.gao_contract-tips {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.gao_contract-tips h3 {
+  color: var(--paper);
+  font-size: 16px;
+}
+
+.gao_contract-tips li {
+  display: flex;
+  gap: 9px;
+  margin-top: 9px;
+  color: rgba(247, 243, 234, 0.74);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.gao_contract-tips li::before {
+  content: "—";
+  color: var(--coral-soft);
+}
+
+/* ============ 收藏 / 需求 / 我的 ============ */
+.gao_collection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.gao_collection-head h2 {
+  font-size: 24px;
+}
+
+.gao_collection-head p {
+  color: var(--moss);
+  font-size: 12px;
+}
+
+.gao_collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gao_demand-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.gao_demand-form {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.gao_demand-form h2 {
+  font-size: 23px;
+}
+
+.gao_demand-form p {
+  margin-top: 6px;
+  color: var(--moss);
+  font-size: 12px;
+}
+
+.gao_demand-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.gao_demand-list {
+  display: grid;
+  gap: 12px;
+}
+
+.gao_demand-item {
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: 0.3s var(--ease);
+}
+
+.gao_demand-item:hover {
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.gao_demand-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.gao_demand-item h3 {
+  font-size: 18px;
+}
+
+.gao_demand-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.gao_demand-item__remark {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--moss);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.gao_me-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  background: var(--teal);
+  color: var(--paper);
+  overflow: hidden;
+  position: relative;
+}
+
+.gao_me-hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -100px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(231, 220, 200, 0.2);
+  border-radius: 50%;
+}
+
+.gao_me-hero__name h2 {
+  color: var(--paper);
+  font-size: 30px;
+}
+
+.gao_me-hero__name p {
+  margin-top: 4px;
+  color: rgba(247, 243, 234, 0.6);
+  font-size: 12px;
+}
+
+.gao_me-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.gao_me-panels {
+  margin-top: 28px;
+}
+
+.gao_me-tabs {
+  display: flex;
+  gap: 3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.gao_me-tabs button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--moss);
+  font-size: 13px;
+  transition: 0.25s var(--ease);
+}
+
+.gao_me-tabs button.is-active {
+  color: var(--teal);
+  border-bottom-color: var(--coral);
+  font-weight: 600;
+}
+
+.gao_me-panel {
+  padding-top: 20px;
+}
+
+.gao_me-list {
+  display: grid;
+  gap: 12px;
+}
+
+.gao_me-order {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.gao_me-order img {
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.gao_me-order h4 {
+  font-size: 15px;
+}
+
+.gao_me-order p {
+  margin-top: 4px;
+  color: var(--moss);
+  font-size: 11px;
+}
+
+.gao_me-order__right {
+  text-align: right;
+}
+
+.gao_me-order__right strong {
+  display: block;
+  color: var(--coral);
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.gao_me-order__right .yj-badge {
+  margin-top: 5px;
+}
+
+.gao_settings {
+  display: grid;
+  gap: 24px;
+  max-width: 620px;
+}
+
+.gao_settings__block {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.gao_settings__block h3 {
+  font-size: 18px;
+}
+
+.gao_settings__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* ============ 登录注册 ============ */
+.gao_auth-card {
+  width: min(410px, 100%);
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-md);
+  animation: fadeUp 0.6s var(--ease) both;
+}
+
+.gao_auth-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.gao_auth-card h1 {
+  font-size: 32px;
+}
+
+.gao_auth-card__lead {
+  margin-top: 8px;
+  color: var(--moss);
+  font-size: 12px;
+}
+
+.gao_auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 22px 0 18px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.gao_auth-tabs button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--moss);
+  font-size: 12px;
+  transition: 0.25s var(--ease);
+}
+
+.gao_auth-tabs button.is-active {
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.gao_auth-form {
+  display: grid;
+  gap: 14px;
+}
+
+.gao_captcha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 10px;
+}
+
+.gao_captcha__img {
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--paper);
+}
+
+.gao_captcha__img img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+
+.gao_captcha__img svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gao_auth-foot {
+  margin-top: 18px;
+  color: var(--moss);
+  font-size: 11px;
+  text-align: center;
+}
+
+.gao_auth-foot a {
+  color: var(--coral);
+}
+
+.gao_role-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.gao_role-switch label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--moss);
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.25s var(--ease);
+}
+
+.gao_role-switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.gao_role-switch label:has(input:checked) {
+  border-color: var(--teal);
+  background: rgba(14, 59, 54, 0.05);
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 1100px) {
+  .gao_list-layout {
+    grid-template-columns: 1fr;
+  }
+  .gao_list-aside {
+    position: static;
+  }
+  .gao_list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gao_detail-top,
+  .gao_detail-sections,
+  .gao_advisor-layout,
+  .gao_contract-layout,
+  .gao_demand-layout,
+  .gao_home-ai {
+    grid-template-columns: 1fr;
+  }
+  .gao_booking {
+    position: static;
+  }
+  .gao_home-featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gao_home-districts {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 260px;
+  }
+  .gao_district:first-child {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+  .gao_collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .gao_list-grid,
+  .gao_home-featured,
+  .gao_collection-grid {
+    grid-template-columns: 1fr;
+  }
+  .gao_home-districts {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 220px);
+  }
+  .gao_district:first-child {
+    grid-column: auto;
+  }
+  .gao_home-values {
+    grid-template-columns: 1fr;
+  }
+  .gao_detail-meta {
+    grid-template-columns: 1fr;
+  }
+  .gao_facilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gao_gallery__thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gao_advisor-form__grid,
+  .gao_demand-form__grid,
+  .gao_settings__grid {
+    grid-template-columns: 1fr;
+  }
+  .gao_candidate {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+  .gao_candidate__score {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .gao_risk-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .gao_me-hero {
+    grid-template-columns: 1fr;
+  }
+  .gao_me-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gao_me-order {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .gao_me-order__right {
+    grid-column: 2;
+    text-align: left;
+  }
+  .gao_auth-card {
+    padding: 24px;
+  }
+  .gao_contract-input textarea {
+    min-height: 240px;
+  }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 · 悦居大连租房 | 高亚妮 24001010432</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="gao_nav">
+    <div class="gao_nav__inner">
+      <a class="gao_brand" href="index.html" aria-label="悦居首页">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 19.5 20 7l14 12.5" stroke="#0E3B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 18v15h20V18" stroke="#0E3B36" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · DALIAN</span></span>
+      </a>
+      <nav class="gao_menu" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="houses.html">找房</a>
+        <a href="ai-advisor.html">AI 选房</a>
+        <a href="ai-contract.html">合同审查</a>
+        <a href="favorites.html">收藏</a>
+        <a href="me.html">我的</a>
+      </nav>
+      <div class="gao_nav__actions" data-nav-auth></div>
+      <button class="gao_nav__toggle" type="button" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="gao_main">
+    <section class="gao_section gao_section--tight">
+      <div class="container">
+        <div class="gao_breadcrumb" style="margin-bottom:18px"><a href="index.html">首页</a><span>/</span><span>个人中心</span></div>
+        <div class="gao_me-hero">
+          <div class="yj-avatar-lg" id="meAvatar">悦</div>
+          <div class="gao_me-hero__name">
+            <span class="yj-eyebrow" style="color:var(--coral-soft)">Tenant Profile</span>
+            <h2 id="meName">正在读取…</h2>
+            <p id="meMeta">租客账号 · 登录态由 JWT 保持</p>
+          </div>
+          <div class="flex gap-8" style="flex-wrap:wrap">
+            <a class="yj-btn yj-btn--light yj-btn--sm" href="favorites.html">我的收藏</a>
+            <button class="yj-btn yj-btn--coral yj-btn--sm" type="button" id="meLogout">退出登录</button>
+          </div>
+        </div>
+        <div class="gao_me-stats" id="meStats">
+          <div class="yj-stat"><div class="yj-stat__label">收藏</div><div class="yj-stat__value" id="statFavorites">—</div></div>
+          <div class="yj-stat"><div class="yj-stat__label">租房订单</div><div class="yj-stat__value" id="statOrders">—</div></div>
+          <div class="yj-stat"><div class="yj-stat__label">看房预约</div><div class="yj-stat__value" id="statViewings">—</div></div>
+          <div class="yj-stat"><div class="yj-stat__label">发布需求</div><div class="yj-stat__value" id="statDemands">—</div></div>
+        </div>
+
+        <div class="gao_me-panels">
+          <div class="gao_me-tabs" role="tablist">
+            <button class="is-active" type="button" role="tab" aria-selected="true" aria-controls="ordersPanel" id="tabOrders" data-panel="orders">租房订单</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="viewingsPanel" id="tabViewings" data-panel="viewings">看房预约</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="commentsPanel" id="tabComments" data-panel="comments">我的评价</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="settingsPanel" id="tabSettings" data-panel="settings">账号设置</button>
+          </div>
+          <div class="gao_me-panel" role="tabpanel" aria-labelledby="tabOrders" data-panel-body="orders" id="ordersPanel">
+            <div class="gao_me-list" id="orderList"><div class="yj-skeleton" style="height:100px"></div></div>
+          </div>
+          <div class="gao_me-panel" role="tabpanel" aria-labelledby="tabViewings" data-panel-body="viewings" id="viewingsPanel" style="display:none">
+            <div class="gao_me-list" id="viewingList"><div class="yj-skeleton" style="height:100px"></div></div>
+          </div>
+          <div class="gao_me-panel" role="tabpanel" aria-labelledby="tabComments" data-panel-body="comments" id="commentsPanel" style="display:none">
+            <div class="gao_me-list" id="commentList"><div class="yj-skeleton" style="height:100px"></div></div>
+          </div>
+          <div class="gao_me-panel" role="tabpanel" aria-labelledby="tabSettings" data-panel-body="settings" id="settingsPanel" style="display:none">
+            <div class="gao_settings">
+              <div class="gao_settings__block">
+                <h3>个人资料</h3>
+                <p style="color:var(--moss);font-size:11px">昵称、邮箱与手机号会用于预约和订单联系。</p>
+                <form id="profileForm">
+                  <div class="gao_settings__grid">
+                    <div class="yj-field"><label for="profileNickname">昵称</label><input class="yj-input" id="profileNickname" maxlength="20"></div>
+                    <div class="yj-field"><label for="profilePhone">手机号</label><input class="yj-input" id="profilePhone" maxlength="11"></div>
+                    <div class="yj-field"><label for="profileEmail">邮箱</label><input class="yj-input" id="profileEmail" type="email"></div>
+                    <div class="yj-field"><label for="profileAvatar">头像 URL</label><input class="yj-input" id="profileAvatar" placeholder="可选，留空使用默认"></div>
+                  </div>
+                  <button class="yj-btn yj-btn--sm" type="submit" id="profileSubmit" style="margin-top:14px">保存资料</button>
+                </form>
+              </div>
+              <div class="gao_settings__block">
+                <h3>修改密码</h3>
+                <p style="color:var(--moss);font-size:11px">密码使用 BCrypt 加密存储，修改后当前 token 仍可继续使用。</p>
+                <form id="passwordForm">
+                  <div class="gao_settings__grid">
+                    <div class="yj-field"><label for="oldPassword">原密码</label><input class="yj-input" id="oldPassword" type="password" required></div>
+                    <div class="yj-field"><label for="newPassword">新密码（6-20 位）</label><input class="yj-input" id="newPassword" type="password" minlength="6" maxlength="20" required></div>
+                  </div>
+                  <button class="yj-btn yj-btn--ghost yj-btn--sm" type="submit" id="passwordSubmit" style="margin-top:14px">修改密码</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gao_footer">
+    <div class="gao_footer__inner">
+      <div class="gao_footer__top">
+        <div class="gao_footer__brand"><a class="gao_brand" href="index.html"><span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · DALIAN</span></span></a><p>个人中心把收藏、订单、预约、评价与资料设置放在同一条登录态链路里，所有写接口都经过 JWT 拦截器。</p></div>
+        <div class="gao_footer__col"><h4>我的</h4><a href="favorites.html">收藏</a><a href="demand.html">发布需求</a><a href="me.html">订单</a></div>
+        <div class="gao_footer__col"><h4>AI</h4><a href="ai-advisor.html">选房顾问</a><a href="ai-contract.html">合同审查</a><a href="admin.html">后台</a></div>
+        <div class="gao_footer__col"><h4>课程信息</h4><span>高亚妮 · 24001010432</span><span>高级网页设计 I</span><span>2026-11-25</span></div>
+      </div>
+      <div class="gao_footer__bottom"><span>© <span data-year>2026</span> 悦居 YUEJU · 课程演示项目</span><span>JWT · BCrypt · RESTful</span></div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/me.js"></script>
+</body>
+</html>
+

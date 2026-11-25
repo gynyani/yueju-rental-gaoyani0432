@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="悦居 AI 选房顾问：需求解析、通勤估算、知识召回与流式报告。">
+  <title>AI 选房顾问 · 悦居大连租房 | 高亚妮 24001010432</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="gao_nav">
+    <div class="gao_nav__inner">
+      <a class="gao_brand" href="index.html" aria-label="悦居首页">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 19.5 20 7l14 12.5" stroke="#0E3B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 18v15h20V18" stroke="#0E3B36" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · DALIAN</span></span>
+      </a>
+      <nav class="gao_menu" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="houses.html">找房</a>
+        <a href="ai-advisor.html">AI 选房</a>
+        <a href="ai-contract.html">合同审查</a>
+        <a href="favorites.html">收藏</a>
+        <a href="me.html">我的</a>
+      </nav>
+      <div class="gao_nav__actions" data-nav-auth></div>
+      <button class="gao_nav__toggle" type="button" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="gao_main">
+    <section class="gao_pagehead">
+      <div class="gao_pagehead__inner">
+        <div class="gao_breadcrumb"><a href="index.html">首页</a><span>/</span><span>AI 选房顾问</span></div>
+        <h1>把需求说清楚，<br>让选择有依据。</h1>
+        <p class="gao_pagehead__lead">这不是一个只会回“好的”的聊天框。它会解析槽位、召回候选、计算通勤、检索本地知识，再把推荐理由和取舍流式写给你。每一步都能看见。</p>
+        <div class="flex gap-8" style="flex-wrap:wrap;margin-top:18px">
+          <span class="yj-badge yj-badge--success"><i style="width:6px;height:6px;border-radius:50%;background:currentColor"></i> DeepSeek-V4-Flash</span>
+          <span class="yj-badge">SSE 流式</span>
+          <span class="yj-badge">RAG · 15 个本地知识片段</span>
+          <span class="yj-badge">运行审计</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="gao_section gao_section--tight">
+      <div class="container">
+        <div class="gao_advisor-layout">
+          <!-- 左：需求表单 + Agent 轨迹 -->
+          <div>
+            <div class="gao_advisor-panel">
+              <div class="gao_advisor-panel__head">
+                <div>
+                  <span class="yj-eyebrow">Step 01</span>
+                  <h2 style="margin-top:8px">先描述你要的生活</h2>
+                </div>
+                <span class="gao_ai-status" id="advisorStatus"><i></i> 待输入</span>
+              </div>
+              <form class="gao_advisor-form" id="advisorForm">
+                <div class="yj-field">
+                  <label for="advisorQuery">用一句话说清楚</label>
+                  <textarea class="yj-textarea" id="advisorQuery" rows="4" placeholder="例如：高新园区两居，预算 3000 以内，通勤到软件园 30 分钟，最好近地铁">我想在高新园区租一套两居，预算 3000 以内，通勤到软件园 30 分钟以内，最好近地铁。</textarea>
+                </div>
+                <div class="gao_advisor-form__chips">
+                  <button class="yj-chip" type="button" data-example="星海广场附近，一居，预算 2500，喜欢海景，能接受冬天风大">星海 · 一居 · 2500</button>
+                  <button class="yj-chip" type="button" data-example="东港上班，两居，3500 以内，要近地铁，最好能做饭">东港 · 两居 · 3500</button>
+                  <button class="yj-chip" type="button" data-example="软件园上班，预算 2000 以内，一个人住，通勤 20 分钟">软件园 · 开间 · 2000</button>
+                </div>
+                <div class="gao_advisor-form__grid">
+                  <div class="yj-field">
+                    <label for="advDistrict">意向区域</label>
+                    <select class="yj-select" id="advDistrict">
+                      <option value="">由文本解析</option>
+                      <option>中山区</option><option>沙河口区</option><option>高新园区</option>
+                      <option>西岗区</option><option>甘井子区</option><option>金州区</option>
+                    </select>
+                  </div>
+                  <div class="yj-field">
+                    <label for="advLayout">户型</label>
+                    <select class="yj-select" id="advLayout">
+                      <option value="">不限</option>
+                      <option value="1">一居 / 开间</option>
+                      <option value="2">两居</option>
+                      <option value="3">三居</option>
+                    </select>
+                  </div>
+                  <div class="yj-field">
+                    <label for="advBudgetMin">预算下限</label>
+                    <input class="yj-input" id="advBudgetMin" type="number" min="0" step="100" placeholder="1500">
+                  </div>
+                  <div class="yj-field">
+                    <label for="advBudgetMax">预算上限</label>
+                    <input class="yj-input" id="advBudgetMax" type="number" min="0" step="100" placeholder="3000">
+                  </div>
+                  <div class="yj-field">
+                    <label for="advCommute">通勤目的地</label>
+                    <select class="yj-select" id="advCommute">
+                      <option value="大连软件园">大连软件园</option>
+                      <option value="星海广场">星海广场</option>
+                      <option value="东港商务区">东港商务区</option>
+                      <option value="人民广场">人民广场</option>
+                      <option value="金石滩">金石滩</option>
+                    </select>
+                  </div>
+                  <div class="yj-field">
+                    <label for="advMinutes">可接受通勤</label>
+                    <select class="yj-select" id="advMinutes">
+                      <option value="20">20 分钟</option>
+                      <option value="30" selected>30 分钟</option>
+                      <option value="45">45 分钟</option>
+                      <option value="60">60 分钟</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="yj-field">
+                  <label>必须满足（可多选）</label>
+                  <div class="gao_advisor-form__chips" data-adv-tags>
+                    <button class="yj-chip" type="button" data-tag="近地铁">近地铁</button>
+                    <button class="yj-chip" type="button" data-tag="海景">海景</button>
+                    <button class="yj-chip" type="button" data-tag="可做饭">可做饭</button>
+                    <button class="yj-chip" type="button" data-tag="可短租">可短租</button>
+                    <button class="yj-chip" type="button" data-tag="月付">月付</button>
+                  </div>
+                </div>
+                <div class="flex gap-12" style="margin-top:4px">
+                  <button class="yj-btn yj-btn--coral" type="submit" id="advisorSubmit">开始分析 <span>→</span></button>
+                  <button class="yj-btn yj-btn--ghost" type="button" id="advisorClear">清空条件</button>
+                </div>
+                <p style="color:var(--moss);font-size:10px;line-height:1.6">提交后会调用真实大模型接口。首次响应可能需要 3-10 秒，流式内容会逐段出现。</p>
+              </form>
+            </div>
+
+            <div class="gao_advisor-panel" style="margin-top:18px">
+              <div class="gao_advisor-panel__head">
+                <div><span class="yj-eyebrow">Agent Trace</span><h3 style="margin-top:6px">决策链</h3></div>
+                <span class="yj-badge" id="traceCount">0 / 6</span>
+              </div>
+              <div class="yj-timeline gao_trace" id="advisorTrace">
+                <div class="yj-step"><div class="yj-step__title">等待开始 <span>--</span></div><div class="yj-step__detail">输入需求后，这里会显示解析、召回、工具、RAG、生成与守卫。</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右：流式报告 + 候选 -->
+          <div class="gao_advisor-panel gao_advisor-report">
+            <div class="gao_report-toolbar">
+              <div>
+                <span class="yj-eyebrow">Step 02</span>
+                <h2 style="font-size:22px;margin-top:6px">顾问报告</h2>
+              </div>
+              <div class="flex gap-8">
+                <span class="yj-badge" id="advisorModel">DeepSeek-V4-Flash</span>
+                <button class="yj-icon-btn" type="button" id="copyReport" aria-label="复制报告" title="复制报告">⧉</button>
+              </div>
+            </div>
+            <div class="gao_report-toolbar__meta" id="advisorMeta" style="margin-bottom:14px">
+              <span>等待一次真实的推理</span>
+            </div>
+            <div class="gao_report-body" id="advisorReport">
+              <div class="gao_ai-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.6 13.7 9l6.4 1.7-6.4 1.7L12 18.8l-1.7-6.4L3.9 10.7 10.3 9 12 2.6Z" stroke="currentColor" stroke-width="1.5"/><path d="M19.2 15.4 20 18l2.6.8-2.6.8-.8 2.6-.8-2.6-2.6-.8 2.6-.8.8-2.6Z" fill="currentColor"/></svg>
+                <h3>报告会写在这里</h3>
+                <p>它不会只列房源，而会先给结论，再解释每套房的匹配点、取舍和下一步动作。</p>
+              </div>
+            </div>
+            <div id="advisorCandidates" class="gao_advisor-candidates"></div>
+            <div class="gao_advisor-knowledge" id="advisorKnowledge"></div>
+          </div>
+        </div>
+
+        <div class="yj-card yj-card--flat" style="margin-top:26px;border-style:dashed">
+          <div class="between" style="align-items:flex-start;flex-wrap:wrap;gap:14px">
+            <div>
+              <span class="yj-eyebrow">How it works</span>
+              <h3 style="margin-top:8px;font-size:18px">这套 Agent 的边界</h3>
+              <p style="margin-top:6px;color:var(--moss);font-size:12px;max-width:780px">大模型负责理解自然语言和写报告；房源评分、通勤分钟数、租金估算由确定性规则与真实数据计算。报告中的手机号与证件号会经过守卫脱敏，引用的房源必须出现在候选集合中。</p>
+            </div>
+            <a class="yj-btn yj-btn--ghost yj-btn--sm" href="admin.html">查看 AI 运行审计</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gao_footer">
+    <div class="gao_footer__inner">
+      <div class="gao_footer__top">
+        <div class="gao_footer__brand"><a class="gao_brand" href="index.html"><span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · DALIAN</span></span></a><p>AI 选房顾问是《高级网页设计 I》大作业的 LLM 核心功能之一，调用链与提示词版本均可在后台与文档中复核。</p></div>
+        <div class="gao_footer__col"><h4>AI 能力</h4><a href="ai-advisor.html">选房顾问</a><a href="ai-contract.html">合同审查</a><a href="admin.html">AI 运行审计</a></div>
+        <div class="gao_footer__col"><h4>数据</h4><a href="houses.html">房源列表</a><a href="houses.html?sort=rentAsc">租金排序</a><a href="me.html">我的订单</a></div>
+        <div class="gao_footer__col"><h4>课程信息</h4><span>高亚妮 · 24001010432</span><span>高级网页设计 I</span><span>2026-11-25</span></div>
+      </div>
+      <div class="gao_footer__bottom"><span>© <span data-year>2026</span> 悦居 YUEJU · 课程演示项目</span><span>模型：DeepSeek-V4-Flash · Prompt v1.2</span></div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/advisor.js"></script>
+</body>
+</html>
+

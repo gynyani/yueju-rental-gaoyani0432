@@ -1,0 +1,425 @@
+/*
+ * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
+ * admin.css：后台侧栏、仪表盘图表、数据表格与管理弹层
+ */
+.gao_admin__brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+  padding: 0 8px;
+}
+
+.gao_admin__brand svg {
+  width: 28px;
+  height: 28px;
+  color: var(--coral-soft);
+}
+
+.gao_admin__brand span {
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+}
+
+.gao_admin__brand small {
+  display: block;
+  color: rgba(247, 243, 234, 0.4);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.gao_admin__nav {
+  display: grid;
+  gap: 3px;
+}
+
+.gao_admin__nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(247, 243, 234, 0.64);
+  font-size: 12px;
+  text-align: left;
+  transition: 0.25s var(--ease);
+}
+
+.gao_admin__nav button:hover {
+  background: rgba(247, 243, 234, 0.06);
+  color: var(--paper);
+}
+
+.gao_admin__nav button.is-active {
+  background: rgba(247, 243, 234, 0.1);
+  color: var(--paper);
+  box-shadow: inset 2px 0 0 var(--coral);
+}
+
+.gao_admin__nav svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.gao_admin__nav .yj-badge {
+  margin-left: auto;
+  background: rgba(247, 243, 234, 0.12);
+  color: var(--sand);
+}
+
+.gao_admin__sidebar-foot {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid rgba(231, 220, 200, 0.14);
+  color: rgba(247, 243, 234, 0.42);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.gao_admin__eyebrow {
+  color: var(--moss);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gao_admin__title {
+  margin-top: 2px;
+  font-size: 28px;
+}
+
+.gao_admin__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gao_admin__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 11px;
+}
+
+.gao_admin__user .gao_avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+.gao_admin-kpi {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gao_admin-kpi .yj-stat {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.gao_admin-kpi .yj-stat::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: -18px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(124, 143, 134, 0.1);
+}
+
+.gao_admin-kpi .yj-stat__value {
+  font-size: 25px;
+}
+
+.gao_admin-charts {
+  display: grid;
+  grid-template-columns: 1.45fr 0.9fr;
+  gap: 14px;
+}
+
+.gao_chart-card {
+  padding: 18px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.gao_chart-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.gao_chart-card h3 {
+  font-size: 16px;
+}
+
+.gao_chart-card p {
+  margin-top: 2px;
+  color: var(--moss);
+  font-size: 10px;
+}
+
+.gao_chart-card__legend {
+  display: flex;
+  gap: 10px;
+  color: var(--moss);
+  font-size: 9px;
+}
+
+.gao_chart-card__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gao_chart-card__legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.gao_chart-canvas {
+  width: 100%;
+  height: 220px;
+  display: block;
+}
+
+.gao_chart-card--side .gao_chart-canvas {
+  height: 172px;
+}
+
+.gao_chart-districts {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.gao_chart-districts__row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 42px;
+  gap: 8px;
+  align-items: center;
+  font-size: 10px;
+  color: var(--moss);
+}
+
+.gao_chart-districts__bar {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.gao_chart-districts__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--moss));
+}
+
+.gao_admin-panel {
+  display: none;
+}
+
+.gao_admin-panel.is-active {
+  display: block;
+  animation: fadeIn 0.35s var(--ease);
+}
+
+.gao_admin-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 24px 0 12px;
+}
+
+.gao_admin-panel__head h2 {
+  font-size: 22px;
+}
+
+.gao_admin-panel__head p {
+  color: var(--moss);
+  font-size: 11px;
+}
+
+.gao_admin-table-panel {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.gao_admin-table-panel .yj-table th,
+.gao_admin-table-panel .yj-table td {
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.gao_admin-table-panel .yj-pagination {
+  margin: 12px 0;
+}
+
+.gao_admin-ai {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 14px;
+}
+
+.gao_admin-ai__runs {
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.gao_ai-run {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 11px;
+}
+
+.gao_ai-run__feature {
+  display: inline-flex;
+  justify-content: center;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--teal);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.gao_ai-run__meta {
+  color: var(--moss);
+  font-size: 9px;
+}
+
+.gao_ai-run__status {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.gao_ai-knowledge {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--teal);
+  color: var(--paper);
+}
+
+.gao_ai-knowledge h3 {
+  color: var(--paper);
+  font-size: 16px;
+}
+
+.gao_ai-knowledge p {
+  margin-top: 6px;
+  color: rgba(247, 243, 234, 0.62);
+  font-size: 10px;
+}
+
+.gao_ai-knowledge__list {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.gao_ai-knowledge__item {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: rgba(247, 243, 234, 0.08);
+  color: rgba(247, 243, 234, 0.78);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.gao_admin-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.gao_admin-modal-grid .yj-field:first-child,
+.gao_admin-modal-grid .yj-field:nth-child(2) {
+  grid-column: span 2;
+}
+
+.gao_gauge--sm {
+  width: 100px;
+  height: 100px;
+}
+
+.gao_gauge--sm::before {
+  inset: 8px;
+}
+
+.gao_gauge--sm .yj-gauge__value strong {
+  font-size: 26px;
+}
+
+.gao_admin-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+}
+
+@media (max-width: 1200px) {
+  .gao_admin-kpi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gao_admin-charts,
+  .gao_admin-ai {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .gao_admin-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gao_admin__topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .gao_admin__actions {
+    flex-wrap: wrap;
+  }
+  .gao_admin__nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gao_admin__sidebar-foot {
+    display: none;
+  }
+  .gao_admin-modal-grid {
+    grid-template-columns: 1fr;
+  }
+  .gao_admin-modal-grid .yj-field:first-child,
+  .gao_admin-modal-grid .yj-field:nth-child(2) {
+    grid-column: auto;
+  }
+}
