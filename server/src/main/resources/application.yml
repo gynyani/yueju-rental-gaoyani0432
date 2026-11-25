@@ -1,0 +1,56 @@
+# 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
+# 默认使用 H2 文件数据库，零安装即可运行；MySQL 配置见 application-mysql.yml
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: yueju-rental-server
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/yueju;MODE=MySQL;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+      encoding: UTF-8
+      continue-on-error: false
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 20MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    async:
+      request-timeout: 180000
+
+logging:
+  level:
+    com.yueju: info
+  file:
+    name: logs/yueju-server.log
+
+yueju:
+  jwt:
+    secret: ${YUEJU_JWT_SECRET:yueju-advanced-web-2026-gao-24001010432-secret}
+    expire-minutes: 720
+  upload-dir: ./uploads
+  cors-origins: http://localhost:5173,http://127.0.0.1:5173
+  # 大模型：默认走 OpenAI 兼容协议（硅基流动 / DeepSeek），密钥只从 server/.env 读取
+  llm:
+    enabled: ${YUEJU_LLM_ENABLED:true}
+    base-url: ${SILICONFLOW_BASE_URL:https://api.siliconflow.cn/v1/chat/completions}
+    api-key: ${SILICONFLOW_API_KEY:}
+    model: ${SILICONFLOW_MODEL:deepseek-ai/DeepSeek-V4-Flash}
+    temperature: 0.3
+    max-tokens: 1400
+    timeout-ms: 90000

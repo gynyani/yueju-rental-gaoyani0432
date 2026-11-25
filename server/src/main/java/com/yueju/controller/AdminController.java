@@ -1,0 +1,273 @@
+/*
+ * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
+ * 后台接口：看板、房源、分类、租客、订单、预约、评论、需求、日志
+ */
+package com.yueju.controller;
+
+import com.yueju.common.PageResult;
+import com.yueju.common.Result;
+import com.yueju.config.AuthInterceptor;
+import com.yueju.model.AiRun;
+import com.yueju.model.House;
+import com.yueju.model.HouseComment;
+import com.yueju.model.HouseType;
+import com.yueju.model.OperationLog;
+import com.yueju.model.RentOrder;
+import com.yueju.model.RentalDemand;
+import com.yueju.model.TenantUser;
+import com.yueju.model.Viewing;
+import com.yueju.repository.AdminRepository;
+import com.yueju.repository.BusinessRepository;
+import com.yueju.service.AdminService;
+import com.yueju.service.AnalyticsService;
+import com.yueju.service.HouseService;
+import org.springframework.web.bind.annotation.*;
+
+import javax.servlet.http.HttpServletRequest;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/admin")
+public class AdminController {
+
+    private final AnalyticsService analyticsService;
+    private final HouseService houseService;
+    private final AdminService adminService;
+    private final BusinessRepository businessRepository;
+    private final AdminRepository adminRepository;
+
+    public AdminController(AnalyticsService analyticsService, HouseService houseService,
+                           AdminService adminService, BusinessRepository businessRepository,
+                           AdminRepository adminRepository) {
+        this.analyticsService = analyticsService;
+        this.houseService = houseService;
+        this.adminService = adminService;
+        this.businessRepository = businessRepository;
+        this.adminRepository = adminRepository;
+    }
+
+    @GetMapping("/overview")
+    public Result<Map<String, Object>> overview() {
+        return Result.ok(analyticsService.overview());
+    }
+
+    // ==================== 房源 ====================
+    @GetMapping("/houses")
+    public Result<PageResult<House>> houses(@RequestParam(required = false) String keyword,
+                                            @RequestParam(required = false) String district,
+                                            @RequestParam(required = false) Integer roomCount,
+                                            @RequestParam(required = false) Integer minRent,
+                                            @RequestParam(required = false) Integer maxRent,
+                                            @RequestParam(required = false) Long typeId,
+                                            @RequestParam(required = false) Integer status,
+                                            @RequestParam(defaultValue = "default") String sort,
+                                            @RequestParam(defaultValue = "1") long pageNum,
+                                            @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(houseService.adminPage(keyword, district, roomCount, minRent, maxRent,
+                typeId, status, sort, pageNum, pageSize));
+    }
+
+    @GetMapping("/houses/{id}")
+    public Result<Map<String, Object>> houseDetail(@PathVariable Long id) {
+        return Result.ok(houseService.detail(id, null));
+    }
+
+    @PostMapping("/houses")
+    public Result<House> saveHouse(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                   @RequestBody House house, HttpServletRequest request) {
+        return Result.ok("房源已发布", houseService.save(house, adminId, request));
+    }
+
+    @PutMapping("/houses/{id}")
+    public Result<House> updateHouse(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                     @PathVariable Long id, @RequestBody House house,
+                                     HttpServletRequest request) {
+        return Result.ok("房源已更新", houseService.update(id, house, adminId, request));
+    }
+
+    @DeleteMapping("/houses/{id}")
+    public Result<String> deleteHouse(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                      @PathVariable Long id, HttpServletRequest request) {
+        houseService.delete(id, adminId, request);
+        return Result.ok("房源已删除", "ok");
+    }
+
+    @PutMapping("/houses/status")
+    public Result<String> updateHouseStatus(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                            @RequestBody Map<String, Integer> body, HttpServletRequest request) {
+        houseService.updateStatus(Long.valueOf(body.get("id")), body.get("status"), adminId, request);
+        return Result.ok("状态已更新", "ok");
+    }
+
+    // ==================== 分类 ====================
+    @GetMapping("/house-types")
+    public Result<List<HouseType>> houseTypes() {
+        return Result.ok(houseService.listTypes());
+    }
+
+    @PostMapping("/house-types")
+    public Result<HouseType> saveType(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                      @RequestBody HouseType type, HttpServletRequest request) {
+        return Result.ok("分类已新增", houseService.saveType(type, adminId, request));
+    }
+
+    @PutMapping("/house-types/{id}")
+    public Result<HouseType> updateType(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                        @PathVariable Long id, @RequestBody HouseType type,
+                                        HttpServletRequest request) {
+        return Result.ok("分类已更新", houseService.updateType(id, type, adminId, request));
+    }
+
+    @DeleteMapping("/house-types/{id}")
+    public Result<String> deleteType(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                     @PathVariable Long id, HttpServletRequest request) {
+        houseService.deleteType(id, adminId, request);
+        return Result.ok("分类已删除", "ok");
+    }
+
+    // ==================== 租客 ====================
+    @GetMapping("/users")
+    public Result<PageResult<TenantUser>> users(@RequestParam(required = false) String keyword,
+                                                @RequestParam(required = false) Integer status,
+                                                @RequestParam(defaultValue = "1") long pageNum,
+                                                @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(adminService.pageUsers(keyword, status, pageNum, pageSize));
+    }
+
+    @PostMapping("/users")
+    public Result<TenantUser> createUser(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                         @RequestBody TenantUser user, HttpServletRequest request) {
+        return Result.ok("租客已创建", adminService.createUser(user, adminId, request));
+    }
+
+    @PutMapping("/users/{id}")
+    public Result<TenantUser> updateUser(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                         @PathVariable Long id, @RequestBody TenantUser user,
+                                         HttpServletRequest request) {
+        return Result.ok("租客已更新", adminService.updateUser(id, user, adminId, request));
+    }
+
+    @DeleteMapping("/users/{id}")
+    public Result<String> deleteUser(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                     @PathVariable Long id, HttpServletRequest request) {
+        adminService.deleteUser(id, adminId, request);
+        return Result.ok("租客已删除", "ok");
+    }
+
+    @PutMapping("/users/status")
+    public Result<String> updateUserStatus(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                           @RequestBody Map<String, Integer> body, HttpServletRequest request) {
+        adminService.updateUserStatus(Long.valueOf(body.get("id")), body.get("status"), adminId, request);
+        return Result.ok("状态已更新", "ok");
+    }
+
+    // ==================== 订单 ====================
+    @GetMapping("/orders")
+    public Result<PageResult<RentOrder>> orders(@RequestParam(required = false) String keyword,
+                                                @RequestParam(required = false) Integer status,
+                                                @RequestParam(defaultValue = "1") long pageNum,
+                                                @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(businessRepository.pageOrders(keyword, status, pageNum, pageSize));
+    }
+
+    @PutMapping("/orders/status")
+    public Result<String> updateOrderStatus(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                            @RequestBody Map<String, Integer> body, HttpServletRequest request) {
+        adminService.updateOrderStatus(Long.valueOf(body.get("id")), body.get("status"), adminId, request);
+        return Result.ok("订单状态已更新", "ok");
+    }
+
+    @DeleteMapping("/orders/{id}")
+    public Result<String> deleteOrder(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                      @PathVariable Long id, HttpServletRequest request) {
+        businessRepository.deleteOrder(id);
+        return Result.ok("订单已删除", "ok");
+    }
+
+    // ==================== 预约 ====================
+    @GetMapping("/viewings")
+    public Result<PageResult<Viewing>> viewings(@RequestParam(required = false) String keyword,
+                                                @RequestParam(required = false) Integer status,
+                                                @RequestParam(defaultValue = "1") long pageNum,
+                                                @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(businessRepository.pageViewings(keyword, status, pageNum, pageSize));
+    }
+
+    @PutMapping("/viewings/status")
+    public Result<String> updateViewingStatus(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                              @RequestBody Map<String, Integer> body, HttpServletRequest request) {
+        adminService.updateViewingStatus(Long.valueOf(body.get("id")), body.get("status"), adminId, request);
+        return Result.ok("预约状态已更新", "ok");
+    }
+
+    // ==================== 评论 ====================
+    @GetMapping("/comments")
+    public Result<PageResult<HouseComment>> comments(@RequestParam(required = false) String keyword,
+                                                     @RequestParam(required = false) Integer isShow,
+                                                     @RequestParam(defaultValue = "1") long pageNum,
+                                                     @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(businessRepository.pageComments(keyword, isShow, pageNum, pageSize));
+    }
+
+    @PutMapping("/comments/show")
+    public Result<String> updateCommentShow(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                             @RequestBody Map<String, Integer> body, HttpServletRequest request) {
+        adminService.updateCommentShow(Long.valueOf(body.get("id")), body.get("isShow"), adminId, request);
+        return Result.ok("评论状态已更新", "ok");
+    }
+
+    @DeleteMapping("/comments/{id}")
+    public Result<String> deleteComment(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                        @PathVariable Long id, HttpServletRequest request) {
+        adminService.deleteComment(id, adminId, request);
+        return Result.ok("评论已删除", "ok");
+    }
+
+    // ==================== 需求 ====================
+    @GetMapping("/demands")
+    public Result<PageResult<RentalDemand>> demands(@RequestParam(required = false) String keyword,
+                                                    @RequestParam(required = false) Integer status,
+                                                    @RequestParam(defaultValue = "1") long pageNum,
+                                                    @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(businessRepository.pageDemands(keyword, status, pageNum, pageSize));
+    }
+
+    @PutMapping("/demands/status")
+    public Result<String> updateDemandStatus(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                             @RequestBody Map<String, Integer> body, HttpServletRequest request) {
+        adminService.updateDemandStatus(Long.valueOf(body.get("id")), body.get("status"), adminId, request);
+        return Result.ok("需求状态已更新", "ok");
+    }
+
+    @DeleteMapping("/demands/{id}")
+    public Result<String> deleteDemand(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                       @PathVariable Long id, HttpServletRequest request) {
+        adminService.deleteDemand(id, adminId, request);
+        return Result.ok("需求已删除", "ok");
+    }
+
+    // ==================== 日志与 AI 审计 ====================
+    @GetMapping("/logs")
+    public Result<PageResult<OperationLog>> logs(@RequestParam(required = false) String keyword,
+                                                 @RequestParam(defaultValue = "1") long pageNum,
+                                                 @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(adminRepository.pageLogs(keyword, pageNum, pageSize));
+    }
+
+    @GetMapping("/ai-runs")
+    public Result<PageResult<AiRun>> aiRuns(@RequestParam(required = false) String keyword,
+                                            @RequestParam(defaultValue = "1") long pageNum,
+                                            @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(adminRepository.pageAiRuns(keyword, pageNum, pageSize));
+    }
+
+    @GetMapping("/ai-meta")
+    public Result<Map<String, Object>> aiMeta() {
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("usage", adminRepository.aiUsage());
+        result.put("chunks", adminRepository.countChunks());
+        return Result.ok(result);
+    }
+}
