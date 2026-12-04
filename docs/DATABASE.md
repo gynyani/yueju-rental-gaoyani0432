@@ -367,6 +367,22 @@ poi                   独立地标表（通勤估算）
 
 `seed_meta(seed_key, applied_time)` 保留历史自举键，当前 `GlobalDataSeeder` 的业务键是 `global-v11`，用于判断本版数据是否已重建；重复启动保持幂等。
 
+### 3.20 `banner` 首页轮播图
+
+`banner` 存放首页顶部推荐位，后台可上下架、调整排序，前台 `/portal/banners` 与首页聚合按 `sort` 升序读取启用项：
+
+| 字段 | 类型 | 约束 | 说明 |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO | 轮播图 id |
+| title | VARCHAR(120) | NOT NULL | 主标题 |
+| subtitle | VARCHAR(200) |  | 副标题 |
+| image_url | VARCHAR(255) |  | 本地配图路径 `assets/images/...` |
+| link_url | VARCHAR(255) |  | 点击跳转的站内链接 |
+| city_code | VARCHAR(20) | DEFAULT '' | 所属城市；空串表示全国通用 |
+| sort | INT | DEFAULT 0 | 展示顺序，越小越靠前 |
+| status | TINYINT | DEFAULT 1 | 1 展示 / 0 下架 |
+| create_time | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+
 ---
 
 ## 4. 种子数据
@@ -382,6 +398,7 @@ poi                   独立地标表（通勤估算）
 | community | 190 | 大连 50 个 + 其余 35 城各 4 个；含均价、建成年代、物业费、唯一封面 |
 | agent | 120 | 大连 50 位 + 其余 35 城各 2 位；含从业年限、成交、评分 |
 | article | 85 | 6 个分类，每篇 3 段正文 |
+| banner | 4 | 全国通用首页推荐位：海景 / 地铁通勤 / 品质小区 / AI 选房 |
 | market_stat | 1776 | 36 城 × 区县 × 12 月（2025-12 至 2026-11） |
 | favorite | 55 | 用于个人中心统计，随交互增长 |
 | house_comment | 74 | 房源评价，评分 3–5 |
@@ -424,7 +441,7 @@ Remove-Item 'E:\hight  page\大作业\server\data\yueju.mv.db' -Force
 powershell -ExecutionPolicy Bypass -File 'E:\hight  page\大作业\scripts\start-api.ps1' -Rebuild
 ```
 
-启动日志出现 `DatabaseSequenceInitializer` 校正 20 张表、`GlobalDataSeeder` 写入 `global-v11` 标记、RAG 知识表写入 15 个 chunk 即成功（可查 `SELECT COUNT(*) FROM ai_knowledge_chunk`）。
+启动日志出现 `DatabaseSequenceInitializer` 校正 21 张表、`GlobalDataSeeder` 写入 `global-v11` 标记、RAG 知识表写入 15 个 chunk 即成功（可查 `SELECT COUNT(*) FROM ai_knowledge_chunk`）。
 
 ### 方式 B：只清业务数据
 
@@ -447,9 +464,11 @@ DELETE FROM house;
 
 1. 建库 `yueju`（utf8mb4）。
 2. 执行 `server/src/main/resources/db/schema.sql`。
-3. 执行 `server/src/main/resources/db/data.sql`。
+3. 执行 `server/src/main/resources/db/mysql/data.sql`。
 4. 使用 `--spring.profiles.active=mysql` 启动，或在 `application-mysql.yml` 填写连接。
 5. 注意 H2 的 `MERGE INTO ... KEY(id)` 语法在 MySQL 需改为 `INSERT ... ON DUPLICATE KEY UPDATE`；`schema.sql` 的字段类型已兼容 MySQL。
+
+> 交付物中另附一份全量可重建脚本 `docs/sql/yueju_rental.sql`（mysqldump 导出，含 `CREATE DATABASE` 与全部表结构、种子及业务数据），在 MySQL 8 中直接 source 该文件即可恢复整套库。
 
 ---
 
@@ -463,7 +482,7 @@ DELETE FROM house;
 | 金额不信任前端 | 后端按房源当前租金重算 `monthly_rent/deposit/total` |
 | 状态只接受枚举 | Service 层校验 1–5 / 1–4 / 1–3 |
 | 删除租客 | 先清理其收藏/预约/订单/评价/需求，再删账号；后台记录日志 |
-| 序列不冲突 | 启动 `MAX(id)+1` 校正 20 张表，避免固定 `ALTER TABLE` 与真实数据冲突 |
+| 序列不冲突 | 启动 `MAX(id)+1` 校正 21 张表，避免固定 `ALTER TABLE` 与真实数据冲突 |
 
 ---
 

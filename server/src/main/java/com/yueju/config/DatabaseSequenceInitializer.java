@@ -26,7 +26,7 @@ public class DatabaseSequenceInitializer implements ApplicationRunner {
             "city", "admin", "tenant_user", "house_type", "house", "favorite",
             "viewing_appointment", "rent_order", "house_comment", "rental_demand",
             "operation_log", "ai_run", "ai_knowledge_chunk", "ai_contract_review", "poi",
-            "community", "agent", "article", "market_stat"
+            "community", "agent", "article", "market_stat", "banner"
     );
 
     private final JdbcTemplate jdbcTemplate;

@@ -15,7 +15,7 @@
 
 《Web 架构技术》要求 Spring Boot、MyBatis/MyBatis-Plus、MySQL、Redis、Java，至少 5 张核心业务表，前后台功能匹配，并提交报告、代码与视频；答辩需要讲后台分层代码、异常、参数校验与日志。
 
-本项目按两门课要求的并集实现：22 个页面、79 个路由、20 张表、11 个后台模块、5 个大模型功能、完整测试记录与安卓端。
+本项目按两门课要求的并集实现：22 个页面、79 个路由、21 张表、12 个后台模块、5 个大模型功能、完整测试记录与安卓端。
 
 ## 3. 信息架构
 
@@ -82,7 +82,7 @@ Controller → Service → Repository → MySQL
 
 ## 7. 数据库设计
 
-20 张表：`admin`、`tenant_user`、`city`、`community`、`agent`、`house`、`house_type`、`article`、`market_stat`、`poi`、`favorite`、`viewing_appointment`、`rent_order`、`house_comment`、`rental_demand`、`operation_log`、`ai_run`、`ai_contract_review`、`ai_knowledge_chunk`、`seed_meta`。
+21 张表：`admin`、`tenant_user`、`city`、`community`、`agent`、`house`、`house_type`、`article`、`banner`、`market_stat`、`poi`、`favorite`、`viewing_appointment`、`rent_order`、`house_comment`、`rental_demand`、`operation_log`、`ai_run`、`ai_contract_review`、`ai_knowledge_chunk`、`seed_meta`。
 
 关键约束：
 
