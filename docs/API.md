@@ -1,7 +1,7 @@
 # 悦居 · 接口文档（API）
 
 > 姓名：高亚妮｜学号：24001010432｜时间：2026-11-25
-> 后端：Spring Boot 3.0.6｜数据库：H2（MySQL 兼容模式）｜Base URL：`http://localhost:8080/api`
+> 后端：Spring Boot 2.6.13（Java 17）｜数据库：MySQL 8（默认，库 `yueju_rental`）｜缓存：Redis 7｜Base URL：`http://localhost:8080/api`
 > 在线验证方式：`Invoke-RestMethod` / Postman / 浏览器 Fetch；所有示例均来自本地真实运行结果。
 
 ---
@@ -102,11 +102,20 @@
 
 | 方法 | 路径 | 说明 | 关键参数 |
 |---|---|---|---|
-| GET | `/portal/home` | 首页聚合 | — |
-| GET | `/portal/houses` | 房源列表 | `keyword, district, roomCount, minRent, maxRent, metro, tag, typeId, sort, pageNum, pageSize` |
-| GET | `/portal/houses/{id}` | 房源详情 | 路径 id |
+| GET | `/portal/home` | 首页聚合（featured/districts/stats/types/communities/articles/marketTop） | — |
+| GET | `/portal/houses` | 房源列表 | `keyword, district, communityId, roomCount, minRent, maxRent, metro, tag, orientation, decoration, elevator, typeId, sort, pageNum, pageSize` |
+| GET | `/portal/houses/{id}` | 房源详情（含 `community/agent/nearby`，并累加浏览） | 路径 id |
 | GET | `/portal/houses/{id}/comments` | 房源评价 | 路径 id |
-| GET | `/portal/meta` | 分类与区域元数据 | — |
+| GET | `/portal/meta` | 分类、区域与筛选字典 | — |
+| GET | `/portal/communities` | 小区分页 | `keyword, district, sort, pageNum, pageSize` |
+| GET | `/portal/communities/{id}` | 小区详情（含在租房源与 12 月走势） | 路径 id |
+| GET | `/portal/agents` | 经纪人分页 | `keyword, district, pageNum, pageSize` |
+| GET | `/portal/agents/{id}` | 经纪人详情（含其维护房源） | 路径 id |
+| GET | `/portal/articles` | 资讯分页 | `category, keyword, pageNum, pageSize` |
+| GET | `/portal/article-categories` | 资讯分类及计数 | — |
+| GET | `/portal/articles/{id}` | 文章详情（含相关文章，并累加阅读） | 路径 id |
+| GET | `/portal/market` | 城市与 8 区行情、12 个月趋势 | — |
+| GET | `/portal/compare` | 房源对比 | `ids=1,2,3`（最多 4 个） |
 
 `sort` 支持：`newest/latest`、`rentAsc/price_asc`、`rentDesc/price_desc`、`areaDesc/area_desc`、`popular`；默认精选优先。
 
@@ -133,14 +142,21 @@
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/admin/overview` | 仪表盘：KPI、趋势、分布、AI 用量、热门房源 |
+| GET | `/admin/overview` | 仪表盘：13 KPI、趋势、分布、AI 用量、热门房源、`marketTrend`、`districtMarket` |
+| GET | `/admin/communities` | 小区分页；`keyword, district, status` |
+| PUT | `/admin/communities/{id}/status` | 小区上下架，body `{status}` |
+| GET | `/admin/agents` | 经纪人分页；`keyword, district, status` |
+| PUT | `/admin/agents/{id}/status` | 经纪人停用/恢复，body `{status}` |
+| GET | `/admin/articles` | 资讯分页；`keyword, category, status` |
+| PUT | `/admin/articles/{id}/status` | 资讯发布/下架，body `{status}` |
+| DELETE | `/admin/articles/{id}` | 删除资讯 |
 | GET | `/admin/houses` | 房源分页；支持 `keyword, district, roomCount, minRent, maxRent, typeId, status, sort` |
 | GET | `/admin/houses/{id}` | 后台房源详情 |
 | POST | `/admin/houses` | 新增房源 |
 | PUT | `/admin/houses/{id}` | 更新房源 |
 | DELETE | `/admin/houses/{id}` | 删除房源 |
 | PUT | `/admin/houses/status` | 上下架，body `{id, status}` |
-| GET/POST/PUT/DELETE | `/admin/house-types`、`/admin/house-types/{id}` | 户型分类 CRUD |
+| GET/POST/PUT/DELETE | `/admin/house-types`、`/admin/house-types/{id}` | 房源分类 CRUD；列表返回 `houseCount`，删除前校验分类下是否有房源 |
 | GET | `/admin/users` | 租客分页；`keyword, status` |
 | POST/PUT/DELETE | `/admin/users`、`/admin/users/{id}` | 租客 CRUD |
 | PUT | `/admin/users/status` | 启用/禁用 |
@@ -392,40 +408,45 @@ Authorization: Bearer <admin JWT>
   "code": 200,
   "data": {
     "kpi": {
-      "houseTotal": 18,
-      "houseOnline": 18,
-      "userTotal": 4,
-      "orderTotal": 27,
-      "signedAmount": 252860,
-      "pendingViewings": 13,
-      "avgRent": 3023,
-      "commentTotal": 24,
-      "favoriteTotal": 5,
-      "aiRuns": 18
+      "houseTotal": 925,
+      "houseOnline": 925,
+      "userTotal": 50,
+      "orderTotal": 77,
+      "signedAmount": 419940,
+      "pendingViewings": 47,
+      "avgRent": 2516,
+      "commentTotal": 74,
+      "favoriteTotal": 55,
+      "aiRuns": 15,
+      "communityTotal": 190,
+      "agentTotal": 120,
+      "articleTotal": 85
     },
     "orderTrend": [
-      { "date": "2026-11-19", "orders": 3, "viewings": 2 }
+      { "date": "2026-11-27", "orders": 4, "viewings": 13 }
     ],
     "districtDistribution": [
-      { "NAME": "沙河口区", "COUNT": 6, "AVGRENT": 3166 }
+      { "name": "沙河口区", "count": 8, "avgRent": 2468 }
     ],
     "layoutDistribution": [
-      { "NAME": "2室1厅1卫", "COUNT": 8 }
+      { "name": "一室一厅", "count": 45 }
     ],
     "statusDistribution": [
-      { "name": "待确认", "value": 7 }
+      { "name": "待确认", "value": 23 }
     ],
     "aiUsage": [
-      { "NAME": "选房 Agent", "RUNS": 6, "TOKENS": 15782, "AVGLATENCY": 10320 }
+      { "name": "vision", "runs": 5, "tokens": 3822, "avgLatency": 6366 }
     ],
     "topHouses": [
-      { "ID": 1, "TITLE": "中山公园·梧桐里两居", "MONTHLY_RENT": 3200, "COVERIMG": "assets/images/house-01.jpg", "DISTRICT": "沙河口区", "FAVORITES": 3 }
+      { "id": 1101, "title": "东港印象·南北通透 一室一厅 2,300 元/月", "monthly_rent": 2300, "coverImg": "assets/images/listings/listing-140.jpg", "district": "中山区", "favorites": 1 }
     ]
   }
 }
 ```
 
-- H2 聚合列名返回大写（`NAME/COUNT/AVGRENT`），前端图表按大写读取；`statusDistribution` 为小写 `name/value`。
+> 仪表盘字段由 MySQL 聚合查询返回，列名已转成前端习惯的 `name/count/avgRent`；`aiUsage` 的 `name` 是模型别名（`vision/advisor/contract/insight/copy`）。`aiRuns`、`aiUsage` 会随真实调用递增，示例数值仅代表某次快照；`orderTrend` 只返回最近 7 天有数据的日期。
+
+- `districtDistribution` / `layoutDistribution` / `aiUsage` / `topHouses` 均为小写驼峰/下划线混合字段，前端按示例键读取。
 - `signedAmount` 为已签约/已完成订单总额；`avgRent` 为在售房源平均租金。
 
 ### 3.7 新增房源
@@ -693,6 +714,152 @@ Content-Type: application/json
 
 > 只传 `{houseId}` 会返回 400：“请先填写标题、区域和户型”。后台页从当前选中房源取字段后再调用。
 
+### 3.13 房源分类 CRUD（后台）
+
+```http
+GET /api/admin/house-types
+Authorization: Bearer <admin JWT>
+```
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": [
+    { "id": 1, "typeName": "整租", "remark": "独立成套住宅，适合长期稳定居住", "houseCount": 8 },
+    { "id": 2, "typeName": "合租", "remark": "共享公共区域，性价比优先", "houseCount": 1 }
+  ],
+  "timestamp": "2026-11-25 13:23:55"
+}
+```
+
+```http
+POST /api/admin/house-types
+Content-Type: application/json
+
+{ "typeName": "服务式公寓", "remark": "统一运营、带前台服务" }
+```
+
+```json
+{
+  "code": 200,
+  "message": "分类已新增",
+  "data": { "id": 6, "typeName": "服务式公寓", "remark": "统一运营、带前台服务", "houseCount": null },
+  "timestamp": "2026-11-25 13:23:39"
+}
+```
+
+更新用 `PUT /api/admin/house-types/{id}`（body 同上），删除用 `DELETE /api/admin/house-types/{id}`；删除前会执行 `SELECT COUNT(1) FROM house WHERE type_id = ?`，分类下仍有房源时返回业务错误，前端分类管理弹窗会提示。
+
+### 3.14 小区 / 经纪人 / 资讯 / 行情 / 对比
+
+小区列表支持区域、关键词与排序，返回字段包含 `houseCount/rentAvg` 聚合：
+
+```http
+GET /api/portal/communities?district=中山区&sort=priceDesc&pageNum=1&pageSize=12
+```
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "total": 8,
+    "pageNum": 1,
+    "pageSize": 12,
+    "list": [
+      {
+        "id": 5,
+        "name": "桃源里",
+        "district": "中山区",
+        "area": "桃源",
+        "buildYear": 2018,
+        "buildingCount": 10,
+        "householdCount": 980,
+        "propertyFee": 4.0,
+        "avgUnitPrice": 15310,
+        "rentAvg": 3600,
+        "metroLine": "5号线",
+        "metroStation": "桃源站",
+        "metroDistance": 500,
+        "houseCount": 2
+      }
+    ]
+  }
+}
+```
+
+小区详情额外返回 `houses` 与 `trend`（12 条月度租金）：
+
+```http
+GET /api/portal/communities/1
+```
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "community": { "id": 1, "name": "东港印象", "avgUnitPrice": 14490, "rentAvg": 2650, "propertyFee": 2.4, "houseCount": 2 },
+    "houses": [{ "id": 1, "title": "星海广场·海景两居", "monthlyRent": 3200 }],
+    "trend": [{ "month": "2025-12", "rent": 3021 }, { "month": "2026-11", "rent": 3200 }]
+  }
+}
+```
+
+经纪人列表与详情：
+
+```http
+GET /api/portal/agents?district=高新园区&pageNum=1&pageSize=12
+GET /api/portal/agents/30
+```
+
+资讯列表与详情；详情会把 `views + 1`：
+
+```http
+GET /api/portal/articles?category=租房指南&keyword=合同&pageNum=1&pageSize=10
+GET /api/portal/articles/50
+```
+
+行情返回 `city / months / districts / communities / agents`，其中 `months` 为 12 条城市月度点，`districts` 为 8 个区域的均价、租金、挂牌量与 12 月变化：
+
+```http
+GET /api/portal/market
+```
+
+```json
+{
+  "code": 200,
+  "message": "操作成功",
+  "data": {
+    "city": { "avgPrice": 11031, "rentAvg": 2408, "month": "2026-11", "onlineHouses": 60, "communities": 50 },
+    "months": [{ "month": "2025-12", "price": 10995, "rent": 2423, "listing": 3620 }],
+    "districts": [{ "name": "高新园区", "avgPrice": 14674, "rentAvg": 2844, "listing": 525, "rentChange": -3 }],
+    "communities": [{ "id": 5, "name": "桃源里", "avgUnitPrice": 15310 }]
+  }
+}
+```
+
+对比接口最多接受 4 个 id，返回顺序与请求一致；前端 `compare.html?ids=1,2,3` 与卡片“对比”按钮共用本地 `yj_compare_v1`：
+
+```http
+GET /api/portal/compare?ids=1,2,3
+```
+
+后台小区 / 经纪人 / 内容管理：
+
+```http
+GET /api/admin/communities?keyword=中山&status=1&pageNum=1&pageSize=10
+PUT /api/admin/communities/1/status   { "status": 0 }
+GET /api/admin/agents?district=中山区&pageNum=1&pageSize=10
+PUT /api/admin/agents/3/status        { "status": 0 }
+GET /api/admin/articles?category=租房指南&status=1&pageNum=1&pageSize=10
+PUT /api/admin/articles/50/status     { "status": 0 }
+DELETE /api/admin/articles/50
+```
+
+操作均写 `operation_log`，并校验管理员 JWT。
+
 ---
 
 ## 4. SSE 协议细节
@@ -738,7 +905,7 @@ while (true) {
 
 ### 4.4 超时与降级
 
-- 服务端 `SseEmitter` 超时 180 秒；线程池 `aiExecutor` 隔离，不阻塞 MVC 线程。
+- 服务端 `SseEmitter` 超时 180 秒，单次模型请求超时 75 秒；线程池 `aiExecutor` 隔离，不阻塞 MVC 线程。
 - 大模型不可用或 JSON 解析失败时：
   - 选房：生成确定性报告，`meta.fallback = true`，前端仍可演示；
   - 合同：规则结果兜底；
@@ -814,3 +981,60 @@ Invoke-RestMethod -Method Post -Uri "$base/ai/contract/review" `
 ```
 
 > 生产环境请把 `123456` 换成强密码，并在网关层加 HTTPS、限流与审计；课程演示保持本地明文账号是为了降低验收成本。
+
+---
+
+## 7. 全国化与多模态新增接口（2026-11-27）
+
+### 7.1 城市上下文
+
+```http
+GET /api/portal/cities
+GET /api/portal/cities/{code}
+GET /api/portal/cities/{code}/districts
+GET /api/portal/home?city=dalian
+GET /api/portal/meta?city=dalian
+GET /api/portal/houses?city=dalian&page=1&size=9&district=沙河口区
+```
+
+- `code` 为城市拼音，例如 `dalian`、`beijing`、`chengdu`、`lhasa`。
+- `portal/home` 返回 `featured`、`districts`、`stats`、`types`、`city`、`cities`、`articles`、`marketTop`、`market`，并带 `cache: HIT/MISS` 便于验证 Redis。
+- Redis 键：`yueju:cache:cities:all`、`yueju:cache:home:<city>`、`yueju:cache:city:<city>`。
+
+### 7.2 多模态看图估价
+
+```http
+POST /api/ai/vision/analyze
+Content-Type: application/json
+
+{
+  "imageUrl": "assets/images/listings/listing-140.jpg",
+  "question": "请说明房间类型、采光和可见家具，指出明显瑕疵",
+  "city": "dalian"
+}
+```
+
+`imageUrl` 支持：
+
+- `assets/...` 本地图库相对路径；
+- `http(s)://...` 公网图片；
+- `data:image/...;base64,...` 前端上传图片。
+
+响应关键字段：
+
+- `analysis.roomType/style/condition/lighting/furniture/defects/suitableFor/suggestedRent/confidence/summary/tags`
+- `model`、`requestedModel`、`fallbackModel`
+- `status`：`success` 或 `fallback`
+- `latencyMs`、`usage.promptTokens/completionTokens/totalTokens`
+- `scope`：`网页与安卓 APP 共用 /ai/vision/analyze 接口`
+
+主模型 `Qwen/Qwen3-Omni-30B-A3B-Instruct`，失败自动降级 `Qwen/Qwen3-VL-32B-Instruct`。接口 Key 只在服务端 `server/.env`，前端与 APK 不持有密钥。
+
+### 7.3 2026-11-27 实测
+
+```powershell
+$body = @{ imageUrl='assets/images/listings/listing-140.jpg'; question='请说明房间类型、采光和可见家具，指出明显瑕疵'; city='dalian' } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri 'http://localhost:8080/api/ai/vision/analyze' -ContentType 'application/json' -Body $body
+```
+
+实测返回 `code=200`、`status=success`、`model=Qwen/Qwen3-Omni-30B-A3B-Instruct`、`promptTokens=578`、`completionTokens=218`、`totalTokens=796`、`latencyMs=13097`；识别为“客厅 / 采光良好”，可见家具为白色 L 型沙发、木质茶几、置物架，瑕疵为沙发靠垫褶皱与茶几使用痕迹。

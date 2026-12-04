@@ -7,16 +7,31 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 $ServerRoot = Join-Path $ProjectRoot 'server'
-$JavaHome = 'E:\Web\ideaIU-2023.1\IntelliJ IDEA 2023.1\jbr'
-$Maven = 'E:\Web\ideaIU-2023.1\IntelliJ IDEA 2023.1\plugins\maven\lib\maven3\bin\mvn.cmd'
+$BundledJbr = 'E:\Web\ideaIU-2023.1\IntelliJ IDEA 2023.1\jbr'
+$BundledMaven = 'E:\Web\ideaIU-2023.1\IntelliJ IDEA 2023.1\plugins\maven\lib\maven3\bin\mvn.cmd'
 $Jar = Join-Path $ServerRoot 'target\yueju-rental-server-3.0.0.jar'
 
-if (-not (Test-Path $JavaHome)) {
-    throw "JAVA_HOME 不存在：$JavaHome"
+# 依次尝试：JAVA_HOME → IDEA 自带 JBR → PATH 中的 java；前三者都可能为空或失效
+$JavaHome = $null
+if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME 'bin\java.exe'))) {
+    $JavaHome = $env:JAVA_HOME
+}
+if (-not $JavaHome -and (Test-Path (Join-Path $BundledJbr 'bin\java.exe'))) {
+    $JavaHome = $BundledJbr
+}
+if (-not $JavaHome) {
+    $javaCmd = Get-Command java -ErrorAction SilentlyContinue
+    if ($javaCmd) { $JavaHome = Split-Path -Parent (Split-Path -Parent $javaCmd.Source) }
+}
+if (-not $JavaHome -or -not (Test-Path (Join-Path $JavaHome 'bin\java.exe'))) {
+    throw '未找到 JDK 17：请设置有效的 JAVA_HOME，或把 java 加入 PATH'
 }
 
 $env:JAVA_HOME = $JavaHome
 $env:PATH = "$JavaHome\bin;$env:PATH"
+
+$Maven = (Get-Command mvn -ErrorAction SilentlyContinue).Source
+if (-not $Maven -and (Test-Path $BundledMaven)) { $Maven = $BundledMaven }
 
 $listener = Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue
 if ($listener) {
@@ -25,6 +40,7 @@ if ($listener) {
 }
 
 if ($Rebuild -or -not (Test-Path $Jar)) {
+    if (-not $Maven) { throw '未找到 Maven：请把 mvn 加入 PATH，或安装 IDEA 内置 Maven' }
     Write-Host '[start-api] Maven package ...' -ForegroundColor Cyan
     & $Maven -f (Join-Path $ServerRoot 'pom.xml') -q -DskipTests package
     if ($LASTEXITCODE -ne 0) { throw 'Maven 构建失败' }

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="全国城市小区样本：建成年代、物业费、二手均价、在租套均与地铁距离。">
+  <title>小区库 · 悦居大连租房</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/editorial.css">
+  <script src="js/city-data.js"></script>
+  <script src="js/city.js"></script>
+  <link rel="stylesheet" href="css/friendly-base.css">
+  <link rel="stylesheet" href="css/friendly.css">
+</head>
+<body data-catalog-page="communities">
+  <header class="gao_nav">
+    <div class="gao_nav__inner">
+      <a class="gao_brand" href="index.html" aria-label="悦居首页">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 19.5 20 7l14 12.5" stroke="#0E3B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 18v15h20V18" stroke="#0E3B36" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span>
+      </a>
+      <nav class="gao_menu" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="cities.html">城市</a>
+        <a href="houses.html">找房</a>
+        <a href="communities.html">小区</a>
+        <a href="market.html">行情</a>
+        <a href="articles.html">资讯</a>
+        <a href="ai-advisor.html">帮你选房</a>
+        <a href="ai-contract.html">合同检查</a>
+        <a href="favorites.html">收藏</a>
+        <a href="me.html">我的</a>
+      </nav>
+      <div class="gao_nav__actions" data-nav-auth></div>
+      <button class="gao_nav__toggle" type="button" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="gao_main">
+    <section class="gao_pagehead">
+      <div class="gao_pagehead__inner">
+        <div class="gao_breadcrumb"><a href="index.html">首页</a>
+        <a href="cities.html">城市</a><span>/</span><span>小区库</span></div>
+        <span class="yj-kicker">COMMUNITY INDEX</span>
+        <h1><span data-city-name>大连</span> 小区库</h1>
+        <p class="gao_pagehead__lead">建成年代、物业费、二手均价与在租套均放在同一张卡片上。先看小区底子，再决定要不要约看具体房源。</p>
+      </div>
+    </section>
+
+    <section class="gao_section gao_section--tight">
+      <div class="container">
+        <div class="gao_cat-toolbar">
+          <div class="gao_cat-toolbar__filters">
+            <div class="yj-input-group gao_cat-toolbar__search">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.2 16.2 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="communityKeyword" type="search" placeholder="小区名 / 板块 / 地址">
+            </div>
+            <button class="yj-btn yj-btn--ghost yj-btn--sm" type="button" id="communitySearch">搜索</button>
+            <select class="yj-select" id="communitySort" style="width:auto" aria-label="排序">
+              <option value="default">在租数量优先</option>
+              <option value="priceAsc">均价从低到高</option>
+              <option value="priceDesc">均价从高到低</option>
+              <option value="yearDesc">建成年代新到旧</option>
+              <option value="yearAsc">建成年代旧到新</option>
+            </select>
+            <button class="yj-btn yj-btn--ghost yj-btn--sm" type="button" id="communityReset">重置</button>
+          </div>
+          <span class="gao_cat-toolbar__note">共 <b id="communityCount" style="color:var(--coral)">0</b> 个小区</span>
+        </div>
+
+        <div class="gao_cat-chips" style="margin-bottom:20px">
+          <button class="is-active" type="button" data-community-district="">不限</button>
+          <button type="button" data-community-district="中山区">中山区</button>
+          <button type="button" data-community-district="西岗区">西岗区</button>
+          <button type="button" data-community-district="沙河口区">沙河口区</button>
+          <button type="button" data-community-district="甘井子区">甘井子区</button>
+          <button type="button" data-community-district="高新园区">高新园区</button>
+          <button type="button" data-community-district="金州区">金州区</button>
+          <button type="button" data-community-district="旅顺口区">旅顺口区</button>
+          <button type="button" data-community-district="开发区">开发区</button>
+        </div>
+
+        <div class="gao_community-grid" id="communityGrid">
+          <div class="yj-skeleton yj-skeleton--card"></div>
+          <div class="yj-skeleton yj-skeleton--card"></div>
+          <div class="yj-skeleton yj-skeleton--card"></div>
+          <div class="yj-skeleton yj-skeleton--card"></div>
+          <div class="yj-skeleton yj-skeleton--card"></div>
+          <div class="yj-skeleton yj-skeleton--card"></div>
+        </div>
+        <div id="communityPager"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gao_footer">
+    <div class="gao_footer__inner">
+      <div class="gao_footer__brand">
+        <a class="gao_brand" href="index.html"><span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span></a>
+        <p>全国 36 城租房服务，把房源、小区、行情和看房安排集中整理好，陪你安心找到合适的家。</p>
+      </div>
+      <div class="gao_footer__col">
+        <h4>找房</h4>
+        <a href="houses.html">全部房源</a><a href="cities.html">按城市找</a><a href="communities.html">看看小区</a><a href="compare.html">房源对比</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>生活工具</h4>
+        <a href="ai-advisor.html">帮你选房</a><a href="ai-contract.html">合同检查</a><a href="ai-vision.html">照片看房</a><a href="demand.html">提交求租需求</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>关于悦居</h4>
+        <a href="articles.html">租房资讯</a><a href="market.html">租金行情</a><a href="favorites.html">我的收藏</a><span>认真找房，安心入住</span>
+      </div>
+    </div>
+    <div class="gao_footer__bottom"><span>© <span data-year>2026</span> 悦居 YUEJU · 找个喜欢的小家</span><span>把小日子，住成喜欢的样子</span></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/friendly.js"></script>
+</body>
+</html>
+
+

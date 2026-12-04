@@ -1,0 +1,4 @@
+# MyBatis-Plus Mapper XML 存放目录
+# 对应 application.yml 中 mybatis-plus.mapper-locations = classpath*:mapper/**/*.xml
+# 接口地址：com.yueju.mapper（启动类 @MapperScan 扫描）
+# 现阶段 Mapper 均使用注解 SQL；如需动态 SQL，把 XML 放到本目录并按 namespace 绑定接口。

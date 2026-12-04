@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 · 悦居大连租房</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/editorial.css">
+  <script src="js/city-data.js"></script>
+  <script src="js/city.js"></script>
+  <link rel="stylesheet" href="css/friendly-base.css">
+  <link rel="stylesheet" href="css/friendly.css">
+</head>
+<body>
+  <div class="gao_auth">
+    <aside class="gao_auth__visual">
+      <img src="assets/images/footer-community.png" alt="绿树与花园环绕的温馨住宅">
+      <a class="gao_brand" href="index.html" style="position:absolute;z-index:4;left:32px;top:28px">
+        <span class="gao_brand__name" style="color:var(--paper)">悦居<span class="gao_brand__en" style="color:rgba(247,243,234,.5)">YUEJU · CHINA</span></span>
+      </a>
+      <div class="gao_auth__quote">
+        <h2>注册租客账号</h2>
+        <p>注册后可以保存筛选条件、收藏房源、预约看房，并保留 帮你选房报告，方便和室友一起比较。</p>
+      </div>
+    </aside>
+
+    <section class="gao_auth__panel">
+      <div class="gao_auth-card" style="width:min(460px,100%)">
+        <div class="gao_auth-card__brand">
+          <span class="yj-avatar-lg" style="width:38px;height:38px;font-size:15px">悦</span>
+          <span style="font-family:var(--serif);letter-spacing:.16em;color:var(--teal)">YUEJU</span>
+        </div>
+        <h1>注册租客账号</h1>
+        <p class="gao_auth-card__lead">注册只需要一分钟。手机号仅用于房东联系，不会展示在公开房源页。</p>
+
+        <form class="gao_auth-form" id="registerForm" style="margin-top:22px">
+          <div class="gao_settings__grid" style="margin-top:0">
+            <div class="yj-field"><label for="regUsername">用户名</label><input class="yj-input" id="regUsername" autocomplete="username" placeholder="4-20 位字母 / 数字 / _" required></div>
+            <div class="yj-field"><label for="regNickname">昵称</label><input class="yj-input" id="regNickname" placeholder="公开显示的名字" maxlength="20" required></div>
+            <div class="yj-field"><label for="regPhone">手机号</label><input class="yj-input" id="regPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号" required></div>
+            <div class="yj-field"><label for="regEmail">邮箱（可选）</label><input class="yj-input" id="regEmail" type="email" placeholder="用于接收订单通知"></div>
+            <div class="yj-field"><label for="regPassword">密码</label><input class="yj-input" id="regPassword" type="password" minlength="6" maxlength="20" placeholder="6-20 位" required></div>
+            <div class="yj-field"><label for="regConfirm">确认密码</label><input class="yj-input" id="regConfirm" type="password" minlength="6" maxlength="20" placeholder="再输入一次" required></div>
+          </div>
+          <div class="yj-field" style="margin-top:12px">
+            <label for="regCaptcha">图形验证码</label>
+            <div class="gao_captcha">
+              <input class="yj-input" id="regCaptcha" maxlength="4" placeholder="输入右侧 4 位字符" autocomplete="off" required>
+              <button class="gao_captcha__img" type="button" id="captchaBtn" aria-label="刷新验证码">
+                <img id="captchaImg" alt="图形验证码" style="width:100%;height:100%;object-fit:fill">
+              </button>
+            </div>
+            <span class="yj-hint" id="captchaHint">点击图片可以刷新，验证码 5 分钟内有效</span>
+          </div>
+          <div class="between" style="font-size:11px;color:var(--moss);margin-top:2px">
+            <label class="flex gap-8" style="align-items:center"><input type="checkbox" id="agreeTerms" checked> 我已阅读并同意用户服务说明</label>
+            <a href="login.html" style="color:var(--coral)">已有账号？登录</a>
+          </div>
+          <button class="yj-btn yj-btn--coral yj-btn--block" type="submit" id="registerSubmit" style="margin-top:6px">创建账号</button>
+        </form>
+        <p style="color:var(--moss);font-size:10px;margin-top:14px;text-align:center">注册即可保存你的收藏、预约和租房需求。</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/friendly.js"></script>
+</body>
+</html>
+
+

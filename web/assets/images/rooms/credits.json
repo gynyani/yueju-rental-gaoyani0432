@@ -1,0 +1,2927 @@
+[
+  {
+    "name": "room-001.jpg",
+    "hash": "9ae7fe0b35e516576aa90b2131e6d695080673bbdbbbee3fb977de3421cea0fa",
+    "title": "File:Apartment Interior Moscow 1964.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_Interior_Moscow_1964.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Thomas Taylor Hammond (1920-1993)",
+    "bytes": 42522
+  },
+  {
+    "name": "room-002.jpg",
+    "hash": "8e6742f8dac18961a69a001f85f5a459d7d1330f9696a7d5573b0634ee8f0841",
+    "title": "File:Bathroom, Interior of apartment in Brisbane, 2025, 08.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bathroom,_Interior_of_apartment_in_Brisbane,_2025,_08.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Chris Olszewski",
+    "bytes": 26203
+  },
+  {
+    "name": "room-003.jpg",
+    "hash": "f9a1006ee24e23d74debdf0b0c6af734510d7646483bff76e5d1e25185ca157d",
+    "title": "File:Bedroom, Interior of apartment in Brisbane, 2025, 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom,_Interior_of_apartment_in_Brisbane,_2025,_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Chris Olszewski",
+    "bytes": 40881
+  },
+  {
+    "name": "room-004.jpg",
+    "hash": "6daa6acff3ca8cb965a1a031d2719944c67f34bd4c3e1724b578e6d5828bc804",
+    "title": "File:Bedroom, Interior of apartment in Brisbane, 2025, 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom,_Interior_of_apartment_in_Brisbane,_2025,_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Chris Olszewski",
+    "bytes": 31622
+  },
+  {
+    "name": "room-005.jpg",
+    "hash": "d7f0e7db8c585df0efacfdd124ef5f98556d6ccc603cf65a305240cc84ac675b",
+    "title": "File:Dinning, Interior of apartment in Brisbane, 2025, 04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dinning,_Interior_of_apartment_in_Brisbane,_2025,_04.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Chris Olszewski",
+    "bytes": 36887
+  },
+  {
+    "name": "room-006.jpg",
+    "hash": "0c86a75d4955bf256ab630a6e842f94579f8980b253be758a378dc1eb030198d",
+    "title": "File:Dülmen, Alte Brennerei Löhning -- 2015 -- 8609-13.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Alte_Brennerei_L%C3%B6hning_--_2015_--_8609-13.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 22922
+  },
+  {
+    "name": "room-007.jpg",
+    "hash": "0b014f4d1bc84c1cd265aa25c9fc90215731c63c401e05a32ab5d33dad858088",
+    "title": "File:Interior of apartment hotel in Kotka.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_apartment_hotel_in_Kotka.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "JIP",
+    "bytes": 24561
+  },
+  {
+    "name": "room-008.jpg",
+    "hash": "80d17d4e3f4c681e9c0b94ae6c5986f864ebce2143ea3d6243e7c6df20bc653a",
+    "title": "File:Kitchen, Interior of apartment in Brisbane, 2025, 03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kitchen,_Interior_of_apartment_in_Brisbane,_2025,_03.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Chris Olszewski",
+    "bytes": 28313
+  },
+  {
+    "name": "room-009.jpg",
+    "hash": "1011a21a53301717128f57bca396f053b6edb3d2dee8ca8273e208d21414fc6c",
+    "title": "File:Lima Peru city - Modern Apartment - interior.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lima_Peru_city_-_Modern_Apartment_-_interior.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Protontorniyo",
+    "bytes": 19798
+  },
+  {
+    "name": "room-010.jpg",
+    "hash": "d62f1a9bb4bb683c0adee19290bf4a56dfa25f56fa36fcd93c796e7a66480aa2",
+    "title": "File:Living room in apartment of Condomínio do Edifício Zaher, Le Blond, Rio de Janeiro, Brazil.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher,_Le_Blond,_Rio_de_Janeiro,_Brazil.jpg",
+    "license": "CC0",
+    "artist": "Wilfredor",
+    "bytes": 31618
+  },
+  {
+    "name": "room-011.jpg",
+    "hash": "501243976196dcd73726e66c96e07f0c263a63c45df463e69e351e19882d6112",
+    "title": "File:Lounge, Interior of apartment in Brisbane, 2025,.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lounge,_Interior_of_apartment_in_Brisbane,_2025,.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Chris Olszewski",
+    "bytes": 36649
+  },
+  {
+    "name": "room-012.jpg",
+    "hash": "2104f761991781023856f9e554a3f62169007e23bf05c3e982a2f152fcc7cbe3",
+    "title": "File:Riverside Plaza 2014-08-26 - apartment interior 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Riverside_Plaza_2014-08-26_-_apartment_interior_1.jpg",
+    "license": "CC BY 4.0",
+    "artist": "August Schwerdfeger",
+    "bytes": 14866
+  },
+  {
+    "name": "room-013.jpg",
+    "hash": "8bbc762a29d29fe67eca44c28d9857531b7a9ab609910a6136c6c1fe4eba6f04",
+    "title": "File:198b-Interior of an Apartment in the Palace of Mitla.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:198b-Interior_of_an_Apartment_in_the_Palace_of_Mitla.jpg",
+    "license": "Public domain",
+    "artist": "Lewis Spence",
+    "bytes": 77981
+  },
+  {
+    "name": "room-014.jpg",
+    "hash": "ed569c108bf4c36b338c12f7f17a00cbe6e6e159301ac080d31ba4f4b59b367c",
+    "title": "File:Apartment (2547140324).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_(2547140324).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Randal Sheppard",
+    "bytes": 28257
+  },
+  {
+    "name": "room-015.jpg",
+    "hash": "375066420cf77c21a633a5f97cf41ff7651af7d07ffd35da54edac8b831980a4",
+    "title": "File:Apartment hotel Nice.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_hotel_Nice.jpg",
+    "license": "CC0",
+    "artist": "Paikan06",
+    "bytes": 32651
+  },
+  {
+    "name": "room-016.jpg",
+    "hash": "07330233222aab075c1925059154ea126c6d98ec91c46fe69d5aa28ad2ea06e7",
+    "title": "File:Bedroom of 1940s-style apartment at Nordiska museet.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_of_1940s-style_apartment_at_Nordiska_museet.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "JIP",
+    "bytes": 22868
+  },
+  {
+    "name": "room-017.jpg",
+    "hash": "f605e77e69bc375039d33222f100f84ad24d36aee3d461d2dd0a2a5bce5f6c6b",
+    "title": "File:Christian IXs Chapel Dome Interior 2015-03-31-4812.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Christian_IXs_Chapel_Dome_Interior_2015-03-31-4812.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Slaunger",
+    "bytes": 46073
+  },
+  {
+    "name": "room-018.jpg",
+    "hash": "486877c33281e284c6aa8fe107fa6664c5fb4000f590babe1a3439577cf76584",
+    "title": "File:Empty apartment room with corner windows.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Empty_apartment_room_with_corner_windows.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "aismallard",
+    "bytes": 17392
+  },
+  {
+    "name": "room-019.jpg",
+    "hash": "bf3239dd6672164aca5fb25e40ea7145bd2107b34f96613a625c853bb1c2602c",
+    "title": "File:Empty apartment room with extension cord.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Empty_apartment_room_with_extension_cord.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "aismallard",
+    "bytes": 17190
+  },
+  {
+    "name": "room-020.jpg",
+    "hash": "841cea26ac0eb7573a4258e112bec6f920141469c0867eeaec7eb710cc46f9ce",
+    "title": "File:Folding wall in an apartment in New York City 2018.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Folding_wall_in_an_apartment_in_New_York_City_2018.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Nicolás Boullosa",
+    "bytes": 24732
+  },
+  {
+    "name": "room-021.jpg",
+    "hash": "4bc818424b858cbaf03562688980fd1c16fd5234b4f041b8fe38c98e763ae420",
+    "title": "File:Hotel room interior at apartment hotel Ona Cala Pí Club, Mallorca, Spain.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hotel_room_interior_at_apartment_hotel_Ona_Cala_P%C3%AD_Club,_Mallorca,_Spain.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "JIP",
+    "bytes": 18244
+  },
+  {
+    "name": "room-022.jpg",
+    "hash": "965cc0d3bc69f485b94f14b56d66c1fb0a67875cf1c8ee49f2e9698ee5f86358",
+    "title": "File:Interior of San Thome Basilica.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_San_Thome_Basilica.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Joe Ravi",
+    "bytes": 61228
+  },
+  {
+    "name": "room-023.jpg",
+    "hash": "a60cae092b98ed05c5821642b9285c543533559fe64935f3f4006473a4669dc4",
+    "title": "File:Interior of William Barak Apartment.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_William_Barak_Apartment.JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "AnyaLee",
+    "bytes": 38419
+  },
+  {
+    "name": "room-024.jpg",
+    "hash": "d7dfaf9bc3c77207d085cac1cd8f7202f6aed13c0bbc732f6ffe50f4fe588d1f",
+    "title": "File:Interior view of Landmark Trust apartment - Beckford's Tower - Bath, England - DSC09655.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_view_of_Landmark_Trust_apartment_-_Beckford%27s_Tower_-_Bath,_England_-_DSC09655.jpg",
+    "license": "CC0",
+    "artist": "Daderot",
+    "bytes": 50484
+  },
+  {
+    "name": "room-025.jpg",
+    "hash": "d9713ee186cb3f6e9ad4beb374f22f37913797aeca83cf245141a5a8b54981a9",
+    "title": "File:Interior view of Landmark Trust apartment - Beckford's Tower - Bath, England - DSC09661.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_view_of_Landmark_Trust_apartment_-_Beckford%27s_Tower_-_Bath,_England_-_DSC09661.jpg",
+    "license": "CC0",
+    "artist": "Daderot",
+    "bytes": 50131
+  },
+  {
+    "name": "room-026.jpg",
+    "hash": "02fd1ae8ff6f8dacf0c32593f8f4de84ed4f7f88cc72aa60f1d8845649b9c6ff",
+    "title": "File:Jan Bułhak - Tadeusz Wróblewski apartment library interior 1 (1912-1913, LMAVB).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jan_Bu%C5%82hak_-_Tadeusz_Wr%C3%B3blewski_apartment_library_interior_1_(1912-1913,_LMAVB).jpg",
+    "license": "Public domain",
+    "artist": "Jan Bułhak",
+    "bytes": 31537
+  },
+  {
+    "name": "room-027.jpg",
+    "hash": "abe0276e555e4770215dc81086ecafb83dcdf458f029eb68b7803b21312f2784",
+    "title": "File:Jan Bułhak - Tadeusz Wróblewski apartment library interior 2 (1912-1913, LMAVB).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jan_Bu%C5%82hak_-_Tadeusz_Wr%C3%B3blewski_apartment_library_interior_2_(1912-1913,_LMAVB).jpg",
+    "license": "Public domain",
+    "artist": "Jan Bułhak",
+    "bytes": 28889
+  },
+  {
+    "name": "room-028.jpg",
+    "hash": "c0672a28b244df775b40999ae22fffaaf449e23271a8dfcfbfb6e460d91ff07e",
+    "title": "File:John Brooke Fieldhouse interior in West London maximising use of flexible space in a studio apartment.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:John_Brooke_Fieldhouse_interior_in_West_London_maximising_use_of_flexible_space_in_a_studio_apartment.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Duncan McNeill",
+    "bytes": 16629
+  },
+  {
+    "name": "room-029.jpg",
+    "hash": "003f14e8d9b8635d02b7223eb8209d087c1c7a2906afd02fdd72764177cd7696",
+    "title": "File:Lobby Interior of William Barak Apartment.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_Interior_of_William_Barak_Apartment.JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "AnyaLee",
+    "bytes": 38762
+  },
+  {
+    "name": "room-030.jpg",
+    "hash": "35035693c72adb2e9b1ef83dfe075bef8a664262ce94076f33b4bf38fe8bccca",
+    "title": "File:Petrovsky Passage interior 06-2015.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Petrovsky_Passage_interior_06-2015.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "A.Savin",
+    "bytes": 76981
+  },
+  {
+    "name": "room-031.jpg",
+    "hash": "1f133594fd00ce18c857815d5508a4b786545995a941e5c7b2531a3f2b3d5b0c",
+    "title": "File:Riverside Plaza 2014-08-26 - apartment interior 4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Riverside_Plaza_2014-08-26_-_apartment_interior_4.jpg",
+    "license": "CC BY 4.0",
+    "artist": "August Schwerdfeger",
+    "bytes": 19794
+  },
+  {
+    "name": "room-032.jpg",
+    "hash": "dbe291c48e84575aad5932db8c00df5043d16c49ee104d74e4744b697f65d5e9",
+    "title": "File:Studio apartment in Finland.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Studio_apartment_in_Finland.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Aaaatu",
+    "bytes": 44901
+  },
+  {
+    "name": "room-033.jpg",
+    "hash": "7dfefaa4df4f4eef7551e809639daa9874d93cf0b98962c7132269c981f99a4a",
+    "title": "File:Šiauliai Cathedral Interior 1, Šiauliai, Lithuania - Diliff.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%C5%A0iauliai_Cathedral_Interior_1,_%C5%A0iauliai,_Lithuania_-_Diliff.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Diliff",
+    "bytes": 40293
+  },
+  {
+    "name": "room-034.jpg",
+    "hash": "ad0f07b0d407a74d3f7456cd31a6426ffde8c1e43f0c69dcb43f03ec0c789a34",
+    "title": "File:Artchapiz1 artchapiz.es apartment rental granada 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Artchapiz1_artchapiz.es_apartment_rental_granada_01.jpg",
+    "license": "CC0",
+    "artist": "Artchapiz",
+    "bytes": 38867
+  },
+  {
+    "name": "room-035.jpg",
+    "hash": "155ce64c8d9c7effd5e0725fbfa75a68673f41c0f1ff197431bdfab083f95559",
+    "title": "File:Artchapiz2 artchapiz.es apartment rental granada 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Artchapiz2_artchapiz.es_apartment_rental_granada_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Artchapiz",
+    "bytes": 46032
+  },
+  {
+    "name": "room-036.jpg",
+    "hash": "693523ef1da33730917b68274b7ac41c6ce35431aa927db69381533bb94970ed",
+    "title": "File:Empty apartment in Berlin with fitted kitchen and chair.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Empty_apartment_in_Berlin_with_fitted_kitchen_and_chair.jpg",
+    "license": "CC0",
+    "artist": "SmashingIt99",
+    "bytes": 21366
+  },
+  {
+    "name": "room-040.jpg",
+    "hash": "717a14e157ea8efc25aed1b1d158af7102f73649dea2672d036c065c3299c7a3",
+    "title": "File:Governors apartment in Chambord Castle France.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Governors_apartment_in_Chambord_Castle_France.jpg",
+    "license": "CC BY 3.0",
+    "artist": "Tim Adams",
+    "bytes": 53298
+  },
+  {
+    "name": "room-041.jpg",
+    "hash": "89973847d073e7199147d53ab5a644879bf4652eb9aeb88f9e5dee69e1f6dec4",
+    "title": "File:Interior detail, 2013.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_detail,_2013.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Gerarus",
+    "bytes": 24822
+  },
+  {
+    "name": "room-042.jpg",
+    "hash": "418b5c93d72538334ff81a01429adbd2223f2f1b2c7cbbb1d71d1f35022a4f55",
+    "title": "File:Interior of Apartment 2 (3af717a3-cbd3-4c87-9044-4a1c803590fc).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Apartment_2_(3af717a3-cbd3-4c87-9044-4a1c803590fc).jpg",
+    "license": "Public domain",
+    "artist": "NPS",
+    "bytes": 42237
+  },
+  {
+    "name": "room-043.jpg",
+    "hash": "d97fc2222131e332eeac1a3ebb85e040a49385078518fa4ab00e0b977d219fba",
+    "title": "File:Interior voids.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_voids.JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "امیر درویش نژاد",
+    "bytes": 54663
+  },
+  {
+    "name": "room-044.jpg",
+    "hash": "e4996e3fdee1565ff8738660f9b938a17867b6ba5329496a46b52429c88df763",
+    "title": "File:Interior Árbol de Navidad -- 2013 -- Puerta del Sol, Madrid, España.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_%C3%81rbol_de_Navidad_--_2013_--_Puerta_del_Sol,_Madrid,_Espa%C3%B1a.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Jose María Ligero Loarte",
+    "bytes": 132196
+  },
+  {
+    "name": "room-045.jpg",
+    "hash": "f1480f48addd6a9a69a41cf8c13052deb185e9ecfc35e7e10a87a69bfefefe15",
+    "title": "File:Kitchen of 1940s apartment at Nordiska museet.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kitchen_of_1940s_apartment_at_Nordiska_museet.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "JIP",
+    "bytes": 28961
+  },
+  {
+    "name": "room-046.jpg",
+    "hash": "789444379247da590a2431fdaf1d09629c107f5c5f879225081773232569b1ab",
+    "title": "File:Kitchen sink of a 1940s Swedish apartment at Nordiska museet.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kitchen_sink_of_a_1940s_Swedish_apartment_at_Nordiska_museet.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "JIP",
+    "bytes": 28536
+  },
+  {
+    "name": "room-047.jpg",
+    "hash": "7a56feb55f826d3744272074739dfcec400aab5821129d61d3d3ceb94761f350",
+    "title": "File:Long Room Interior, Trinity College Dublin, Ireland - Diliff.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Diliff",
+    "bytes": 67573
+  },
+  {
+    "name": "room-048.jpg",
+    "hash": "5e102dbdca83db394cd21018de7acf2b231326b9c45e3a1d28b82cb6b528280d",
+    "title": "File:2007-02-26 apartment bedroom (on display) in Zuoying District, Kaohsiung.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2007-02-26_apartment_bedroom_(on_display)_in_Zuoying_District,_Kaohsiung.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Joe Lewis",
+    "bytes": 31786
+  },
+  {
+    "name": "room-049.jpg",
+    "hash": "2eba5d8dd8c79e28660deb17050377123de5d3b00ca8ba6001430d3609deb69f",
+    "title": "File:2007-02-26 apartment bedroom (on display) in Zuoying District, Kaohsiung 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2007-02-26_apartment_bedroom_(on_display)_in_Zuoying_District,_Kaohsiung_01.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Joe Lewis",
+    "bytes": 33340
+  },
+  {
+    "name": "room-050.jpg",
+    "hash": "702fafb69af74634bdeae77527cc78572541a9ff77a93f523d996439589f9a50",
+    "title": "File:Apartment bedroom with parquet wood flooring.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_bedroom_with_parquet_wood_flooring.jpg",
+    "license": "CC0",
+    "artist": "Kurt Kaiser",
+    "bytes": 22774
+  },
+  {
+    "name": "room-051.jpg",
+    "hash": "a863e7a9a75a3f49c518d340b05c9fe43fe23cf004fa6e01d69663e32e696c90",
+    "title": "File:Apartment bedroom with parquet wood flooring side 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_bedroom_with_parquet_wood_flooring_side_2.jpg",
+    "license": "CC0",
+    "artist": "Kurt Kaiser",
+    "bytes": 22363
+  },
+  {
+    "name": "room-052.jpg",
+    "hash": "0b51f45ee9e0c5c4de6eae129efedaaba63b1da231e43efd4ed724e8c05cbd00",
+    "title": "File:Bedroom 0927.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_0927.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Chris Light",
+    "bytes": 17760
+  },
+  {
+    "name": "room-053.jpg",
+    "hash": "7585a901658d5bbe13f8715cef0c4ec6378c0877eb108a3c8445a94eac97ccfa",
+    "title": "File:Bedroom Queen Amalie, Prince-Bishop’s Apartment, New Residence Bamberg 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_Queen_Amalie,_Prince-Bishop%E2%80%99s_Apartment,_New_Residence_Bamberg_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Nemracc",
+    "bytes": 59101
+  },
+  {
+    "name": "room-054.jpg",
+    "hash": "3ad7cc131213eab71222d1e109bae607724f364f7800ee5a946faac0079c3d5a",
+    "title": "File:Bedroom Queen Amalie, Prince-Bishop’s Apartment, New Residence Bamberg 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_Queen_Amalie,_Prince-Bishop%E2%80%99s_Apartment,_New_Residence_Bamberg_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Nemracc",
+    "bytes": 49139
+  },
+  {
+    "name": "room-055.jpg",
+    "hash": "8b6ad625c3d300ec9e85480555843b9db46ebc2bcee10c89912d38f64fbc27e9",
+    "title": "File:Bedroom big bed.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_big_bed.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "IFERREIRO",
+    "bytes": 29543
+  },
+  {
+    "name": "room-056.jpg",
+    "hash": "41d6a065ebdaec15690c794989b46272a284ff329e7451fc65ddd100f58b440f",
+    "title": "File:Bedroom in Roxy Beach Apartment.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_in_Roxy_Beach_Apartment.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Cerevisae",
+    "bytes": 27954
+  },
+  {
+    "name": "room-057.jpg",
+    "hash": "e9e39ea02e298ba4e2d0db09ca89fe4868edc752cb956a01eb8ea920390a4377",
+    "title": "File:Bedroom in a serviced apartment in London.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_in_a_serviced_apartment_in_London.jpg",
+    "license": "CC0",
+    "artist": "Mx. Granger",
+    "bytes": 24824
+  },
+  {
+    "name": "room-058.jpg",
+    "hash": "4c28fa2fe2715ce224d0ee53dce23bf16f3b80f208d2492ba63263e6692ca20a",
+    "title": "File:Bedroom in apartment; Dnipro, Ukraine; 05.09.19.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_in_apartment;_Dnipro,_Ukraine;_05.09.19.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "VKras",
+    "bytes": 40215
+  },
+  {
+    "name": "room-059.jpg",
+    "hash": "607d3ad05589665f8f3c0a49507d068bfd40d20872842cd454ecc90f3f4f8a45",
+    "title": "File:Bedroom in apartment; Dnipro, Ukraine; 15.12.19.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_in_apartment;_Dnipro,_Ukraine;_15.12.19.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "VKras",
+    "bytes": 23913
+  },
+  {
+    "name": "room-060.jpg",
+    "hash": "f81364bfa0a2f18be51d4fc36b8a21a3a8a2b3970ca8f5808bcf234fced97d1a",
+    "title": "File:Bedroom in loft apt 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_in_loft_apt_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kotivalo",
+    "bytes": 31807
+  },
+  {
+    "name": "room-061.jpg",
+    "hash": "751f6eec436ee447954718ce121decf411774c8f7274af011b4498e564805d48",
+    "title": "File:Bedroom king size.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_king_size.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "IFERREIRO",
+    "bytes": 29198
+  },
+  {
+    "name": "room-064.jpg",
+    "hash": "174e629d482e832089b2c44dbe96df95f0e8c05e69d62f8fbe3c34693db9103e",
+    "title": "File:Fortress Louisbourg DSC02447 - Governor's Bedroom (8176632171).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fortress_Louisbourg_DSC02447_-_Governor%27s_Bedroom_(8176632171).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Dennis G. Jarvis",
+    "bytes": 63933
+  },
+  {
+    "name": "room-065.jpg",
+    "hash": "b6b804922f5c9d6704e7e08aa62111bbd2d7ca3216851ef6d43ea1ec7ef4fce5",
+    "title": "File:Fortress Louisbourg DSC02448 - Governor's Bedroom (8176669056).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fortress_Louisbourg_DSC02448_-_Governor%27s_Bedroom_(8176669056).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Dennis G. Jarvis",
+    "bytes": 58948
+  },
+  {
+    "name": "room-066.jpg",
+    "hash": "209791aa237ce1085c90476a067ecdc47ed9856e7c088a320e68a1352878e268",
+    "title": "File:Fortress Louisbourg DSC02450 - Governor's Bedroom (8623307019).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fortress_Louisbourg_DSC02450_-_Governor%27s_Bedroom_(8623307019).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Dennis G. Jarvis",
+    "bytes": 54859
+  },
+  {
+    "name": "room-067.jpg",
+    "hash": "31f618697ee211ff2f2d2d89bbd121ffee62c80fec26e9527c9d0aff05460235",
+    "title": "File:Kids' bedroom Apartment Efteling Bosrijk 2019.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kids%27_bedroom_Apartment_Efteling_Bosrijk_2019.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Eliedion",
+    "bytes": 33710
+  },
+  {
+    "name": "room-068.jpg",
+    "hash": "b3ffcfb37ac6576906df17591132fd3e44491c7079e629d483a78f01fbc7b2e4",
+    "title": "File:Living room facing bedroom at a typical 1940s apartment at Nordiska museet in October 2023.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_facing_bedroom_at_a_typical_1940s_apartment_at_Nordiska_museet_in_October_2023.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "JIP",
+    "bytes": 23889
+  },
+  {
+    "name": "room-070.jpg",
+    "hash": "a46cde0f00fed8a3c92eb0a0f30eaeb0bdc67cb4a4ca298cca42b076dd7a7565",
+    "title": "File:Queen's Bedroom Kronborg 2018.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Queen%27s_Bedroom_Kronborg_2018.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Antony-22",
+    "bytes": 34022
+  },
+  {
+    "name": "room-071.jpg",
+    "hash": "bf45cae47e04e0528fa3f78487689795931cb56ef2bb5191a9e498484a0c75f4",
+    "title": "File:The Bedroom (4522955767).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Bedroom_(4522955767).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Alex Proimos from Sydney, Australia",
+    "bytes": 27298
+  },
+  {
+    "name": "room-072.jpg",
+    "hash": "d45bf5845638462f2c76f7239c18c11cb80677fdde667931d8f16e24b4750ae5",
+    "title": "File:Two bedroom apartment at Grafton Central Motel, Grafton, NSW, 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Two_bedroom_apartment_at_Grafton_Central_Motel,_Grafton,_NSW,_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kgbo",
+    "bytes": 25879
+  },
+  {
+    "name": "room-073.jpg",
+    "hash": "507fa637e7bbde719610d6ec3e29381ca37567d9a6b224e22119322324c19151",
+    "title": "File:Two bedroom apartment at Grafton Central Motel, Grafton, NSW, 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Two_bedroom_apartment_at_Grafton_Central_Motel,_Grafton,_NSW,_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kgbo",
+    "bytes": 28405
+  },
+  {
+    "name": "room-074.jpg",
+    "hash": "49082130c94353d89e16e534c204c50fd2cab4ded4fe0533f97dba299d8f6e4c",
+    "title": "File:Two bedroom apartment at Grafton Central Motel, Grafton, NSW, 03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Two_bedroom_apartment_at_Grafton_Central_Motel,_Grafton,_NSW,_03.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kgbo",
+    "bytes": 36970
+  },
+  {
+    "name": "room-075.jpg",
+    "hash": "265784ee00932a928a69d5005a8f373a1e456ef6a032b69fa9ce893aece0bceb",
+    "title": "File:Two bedroom apartment at Grafton Central Motel, Grafton, NSW, 04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Two_bedroom_apartment_at_Grafton_Central_Motel,_Grafton,_NSW,_04.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kgbo",
+    "bytes": 27110
+  },
+  {
+    "name": "room-076.jpg",
+    "hash": "63ce7f96b2cf362e7554405a85f36f1838c9c9e1e42f847dc3cf9edeac9756c8",
+    "title": "File:Two bedrooms of the grand apartment at Château de Dampierre (Aube) – La Vie à la campagne, 1924.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Two_bedrooms_of_the_grand_apartment_at_Ch%C3%A2teau_de_Dampierre_(Aube)_%E2%80%93_La_Vie_%C3%A0_la_campagne,_1924.jpg",
+    "license": "Public domain",
+    "artist": "La Vie à la campagne (photographic reproduction)",
+    "bytes": 45375
+  },
+  {
+    "name": "room-077.jpg",
+    "hash": "f53101d4c450a9df5582bb56187a865b593d848c8bee200161536fb6ff213e42",
+    "title": "File:Bedroom Drapes.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bedroom_Drapes.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Sarah_Ackerman",
+    "bytes": 53177
+  },
+  {
+    "name": "room-078.jpg",
+    "hash": "02319e1c1d175efb95ce3c7bba8c716e1e0d30900a3a01d2c9354de86c256762",
+    "title": "File:Keskuse 14 bedroom is ready.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Keskuse_14_bedroom_is_ready.JPG",
+    "license": "Public domain",
+    "artist": "Dmitry G",
+    "bytes": 10847
+  },
+  {
+    "name": "room-079.jpg",
+    "hash": "21b36e8b0afdbb800dbcbda38d94c71260ea7e5ac76f414ff89ce9746e6a60e8",
+    "title": "File:Paekaare 24 - bedroom left.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Paekaare_24_-_bedroom_left.JPG",
+    "license": "Public domain",
+    "artist": "Dmitry G",
+    "bytes": 10174
+  },
+  {
+    "name": "room-080.jpg",
+    "hash": "b60cde3ce243a16ab85a1981d143366fd67205654c4c641b5c36d95964cee5df",
+    "title": "File:Paekaare 24 - bedroom right.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Paekaare_24_-_bedroom_right.JPG",
+    "license": "Public domain",
+    "artist": "Dmitry G",
+    "bytes": 8275
+  },
+  {
+    "name": "room-081.jpg",
+    "hash": "1e639ee21a2052f46e8a58ca8a7a63767f8fa1fc35f106423a4aa52a3230e401",
+    "title": "File:Keskuse 14 bedroom during rewiring.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Keskuse_14_bedroom_during_rewiring.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Dmitry G",
+    "bytes": 30886
+  },
+  {
+    "name": "room-082.jpg",
+    "hash": "126343d97ea8e00dee6e515fe19d029e3270baf0bf523017404dcc2dd99d7cc0",
+    "title": "File:Twin Dolphin Hall new studio apartment 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Twin_Dolphin_Hall_new_studio_apartment_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Orderinchaos",
+    "bytes": 29866
+  },
+  {
+    "name": "room-083.jpg",
+    "hash": "da539087c4bc368e9adef68e268261d04f1c49a27c62b2cc615b855a0b2e3275",
+    "title": "File:Apartment Living Room 1 2018-09-28.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_Living_Room_1_2018-09-28.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "FASTILY",
+    "bytes": 23009
+  },
+  {
+    "name": "room-084.jpg",
+    "hash": "e367197f1a2b7266ac7ad45759c688173c45781d355e5c468026bc90bc131538",
+    "title": "File:Apartment Living Room 2 2018-09-28.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_Living_Room_2_2018-09-28.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "FASTILY",
+    "bytes": 10793
+  },
+  {
+    "name": "room-085.jpg",
+    "hash": "49e7b193f39fd0e88f6626b7ab82a154ddfe93f7cac65ec3e663e86a18aa748a",
+    "title": "File:Apartment Living Room 4 2018-09-28.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_Living_Room_4_2018-09-28.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "FASTILY",
+    "bytes": 17643
+  },
+  {
+    "name": "room-086.jpg",
+    "hash": "b78dbee35f57f8fa536443643474e486b06f261a3d8090e4938cd938055e87ac",
+    "title": "File:Bregenz-Cluttered interiors (compulsive hoarding)-living room-02ASD.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bregenz-Cluttered_interiors_(compulsive_hoarding)-living_room-02ASD.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Asurnipal",
+    "bytes": 51778
+  },
+  {
+    "name": "room-087.jpg",
+    "hash": "edddb220977f8ea976c574a8d724ed5e0c35db6982bcd72858a6b7c34191df05",
+    "title": "File:Bregenz-Cluttered interiors (compulsive hoarding)-living room-04ASD.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bregenz-Cluttered_interiors_(compulsive_hoarding)-living_room-04ASD.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Asurnipal",
+    "bytes": 50310
+  },
+  {
+    "name": "room-088.jpg",
+    "hash": "3c2a4f17763824d68e311ec89d17ee728706b8a381ab013f8c61b002e6924b1e",
+    "title": "File:Empty apartment living room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Empty_apartment_living_room.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Downtowngal",
+    "bytes": 55343
+  },
+  {
+    "name": "room-090.jpg",
+    "hash": "9061bdcf54dd7dc1ad98f899c7032ceaed9b661f2ea5bd1c65d68ebbeedff862",
+    "title": "File:Living room Germany 2006.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_Germany_2006.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Reiner Kraft from Gilroy, USA",
+    "bytes": 27912
+  },
+  {
+    "name": "room-092.jpg",
+    "hash": "7d7b3aff98a41563f93cfce60e71122de227acce9b26ca7c5a4bfc00ad590629",
+    "title": "File:Living room with 1960s objects.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kotivalo",
+    "bytes": 40891
+  },
+  {
+    "name": "room-093.jpg",
+    "hash": "527b599a7c5cd0a9e1c57c3637ce2d543c455ea4ce26ff9701a3e8521f0192c5",
+    "title": "File:Modern living room with stylish furniture and a view of the outdoors in a cozy apartment setting.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Shixart1985",
+    "bytes": 38970
+  },
+  {
+    "name": "room-096.jpg",
+    "hash": "2381d0c6b141b8a47ec62615f4c80573a65d7ac17df4ad37ac03a147f003215a",
+    "title": "File:New Orleans French Quarter Apartment Living Room 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:New_Orleans_French_Quarter_Apartment_Living_Room_2.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Corey Taratuta",
+    "bytes": 38087
+  },
+  {
+    "name": "room-097.jpg",
+    "hash": "e0119c77259ac3ef5085f5d48dba383f48c85ca353c977054ef9e889f0e9619f",
+    "title": "File:Ovolo 2AR living room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ovolo_2AR_living_room.jpg",
+    "license": "Public domain",
+    "artist": "Home2home",
+    "bytes": 31311
+  },
+  {
+    "name": "room-098.jpg",
+    "hash": "56c6e5a105ee211c2eea647996f3dd1e771fd271fe40bc09903afc26ff02605b",
+    "title": "File:Personal apartment of Simone Guillissen Hoa - Living Room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Personal_apartment_of_Simone_Guillissen_Hoa_-_Living_Room.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Linsy Raaffels",
+    "bytes": 31873
+  },
+  {
+    "name": "room-099.jpg",
+    "hash": "d41d9b119576421843d39508fd4b484d7f1e0e0333e815faa387fd688e494d68",
+    "title": "File:Section of a luxury living room area belonging to Shortlethomes.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Section_of_a_luxury_living_room_area_belonging_to_Shortlethomes.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "DBTechnology",
+    "bytes": 47865
+  },
+  {
+    "name": "room-100.jpg",
+    "hash": "8e7fa7caa1c7b5d08c7d723a4a364122d9354a92107681263bc21b6fe2365e34",
+    "title": "File:White living room furniture, Governor's Palace (2023-03-07) 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:White_living_room_furniture,_Governor%27s_Palace_(2023-03-07)_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Vyacheslav Kirillin",
+    "bytes": 23495
+  },
+  {
+    "name": "room-101.jpg",
+    "hash": "a07dfaa6cdfd9840935f5a1da5b5312dc138c765b3f4a2bd4f113e7dbffbc39c",
+    "title": "File:White living room furniture, Governor's Palace (2023-03-07) 04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:White_living_room_furniture,_Governor%27s_Palace_(2023-03-07)_04.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Vyacheslav Kirillin",
+    "bytes": 31141
+  },
+  {
+    "name": "room-102.jpg",
+    "hash": "f73459975b6d0b647049f20c238be730b4b51438dc964d34749a6fbb26a5c502",
+    "title": "File:White living room furniture, Governor's Palace (2023-03-07) 05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:White_living_room_furniture,_Governor%27s_Palace_(2023-03-07)_05.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Vyacheslav Kirillin",
+    "bytes": 25257
+  },
+  {
+    "name": "room-103.jpg",
+    "hash": "c56a94eff4ceb73887c539695372c0557aeb9fdf3a58777d08f119ed6a8a92ae",
+    "title": "File:Apartment 218 kitchen 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_218_kitchen_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Apartman 218",
+    "bytes": 32217
+  },
+  {
+    "name": "room-104.jpg",
+    "hash": "8a56f706558805543c43bdc82fcddb8bea1725959215334e39430bcf16f1d979",
+    "title": "File:Apartment of a wealthy citizen of St. Petersburg (1).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_of_a_wealthy_citizen_of_St._Petersburg_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Vitold Muratov",
+    "bytes": 57415
+  },
+  {
+    "name": "room-106.jpg",
+    "hash": "63accf6794f095a469c5360a689a4aedface70b8217aa8c40b2a4e614e068f41",
+    "title": "File:Christmas room in Sweden.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Christmas_room_in_Sweden.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Rose Abrams",
+    "bytes": 46922
+  },
+  {
+    "name": "room-107.jpg",
+    "hash": "9e1a17fa5cc8cb482d15c4461a46059e2b5dcc728901aae2479bb13458c728bd",
+    "title": "File:Making hair-goods in the kitchen-living-room of H. Mowshowitz's, a contractor, 178 E. 2nd St., N.Y. The partly made puffs and switches were lying around on the floor. Apartment is small and LOC nclc.04199.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Making_hair-goods_in_the_kitchen-living-room_of_H._Mowshowitz%27s,_a_contractor,_178_E._2nd_St.,_N.Y._The_partly_made_puffs_and_switches_were_lying_around_on_the_floor._Apartment_is_small_and_LOC_nclc.04199.jpg",
+    "license": "Public domain",
+    "artist": "Hine, Lewis Wickes; National Child Labor Committee Collection",
+    "bytes": 32543
+  },
+  {
+    "name": "room-109.jpg",
+    "hash": "8fb7ad1401fbbba4a860cbc0cfef515b9f063cb5f9289b40810ecfebc32acddd",
+    "title": "File:Sunny Room in old Apartment.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunny_Room_in_old_Apartment.jpg",
+    "license": "CC BY 2.0",
+    "artist": "epSos.de",
+    "bytes": 35095
+  },
+  {
+    "name": "room-110.jpg",
+    "hash": "1aa471a2142ab54154f4b7fe5bad61ccd2ed9997d134c36c7e6f5f538a1fd9a6",
+    "title": "File:The airy salon. I really enjoy this apartment so far!.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_airy_salon._I_really_enjoy_this_apartment_so_far!.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Connie from United States of America",
+    "bytes": 33636
+  },
+  {
+    "name": "room-111.jpg",
+    "hash": "019b11b9380ac39613b1d485463ec5a3bcf402c7ca966dcfb0bd022aa7157015",
+    "title": "File:0046Hb. Санкт-Петербург. Мемориальная квартира А.А. Блока.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:0046Hb._%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3._%D0%9C%D0%B5%D0%BC%D0%BE%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0_%D0%90.%D0%90._%D0%91%D0%BB%D0%BE%D0%BA%D0%B0.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Александровы АГ",
+    "bytes": 49029
+  },
+  {
+    "name": "room-112.jpg",
+    "hash": "2a754845e143f72d6ce91a8ff971f5e3416fa41787cb42ba2fef5fe5d326a470",
+    "title": "File:Apartment-1851201 960 720.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment-1851201_960_720.jpg",
+    "license": "CC0",
+    "artist": "Scott Webb",
+    "bytes": 36971
+  },
+  {
+    "name": "room-113.jpg",
+    "hash": "9f51d46d7a0fd5827cee9cac7072bac3abebda47e5cd7d249c621037504cbff5",
+    "title": "File:Budapest Apartment (Unsplash).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Budapest_Apartment_(Unsplash).jpg",
+    "license": "CC0",
+    "artist": "Justin Schüler blacktakeover",
+    "bytes": 46435
+  },
+  {
+    "name": "room-114.jpg",
+    "hash": "57bc72978b657799ea0a74fa2ff31a88071a0be73284f492dc539a3461656019",
+    "title": "File:Flickr - ronsaunders47 - John Lennon's \"White Room\".jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_John_Lennon%27s_%22White_Room%22.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Ronald Saunders from Warrington, UK",
+    "bytes": 20318
+  },
+  {
+    "name": "room-115.jpg",
+    "hash": "574b23c5577b83259a71af14bceee7ba5962e2c9f443d2c0b69981b3f6309885",
+    "title": "File:High up on the top floor of a rickety tenement, 214 Elizabeth St., N.Y., this mother and her two children, boy 10 years old and the girl 12, were living in a tiny one room, and were LOC cph.3b03540.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:High_up_on_the_top_floor_of_a_rickety_tenement,_214_Elizabeth_St.,_N.Y.,_this_mother_and_her_two_children,_boy_10_years_old_and_the_girl_12,_were_living_in_a_tiny_one_room,_and_were_LOC_cph.3b03540.jpg",
+    "license": "Public domain",
+    "artist": "Hine, Lewis Wickes; National Child Labor Committee Collection",
+    "bytes": 49347
+  },
+  {
+    "name": "room-116.jpg",
+    "hash": "da71fecbfd531e842d1c78e2b5092ee7c4e0055996b1a5d3006cead37c689739",
+    "title": "File:Image o.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Image_o.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Oli kore",
+    "bytes": 24877
+  },
+  {
+    "name": "room-118.jpg",
+    "hash": "30de4a1b37b6ac93964343dd64268503e28bee54066d95f56d741dd17a33188b",
+    "title": "File:Meredith-Kercher-Apartment.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Meredith-Kercher-Apartment.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Maximilian Schönherr",
+    "bytes": 13510
+  },
+  {
+    "name": "room-119.jpg",
+    "hash": "a3210169a9dd26fc110a705e95d7bec82b97940362e7dadbab372f0dff008e35",
+    "title": "File:Stafford livingroom.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stafford_livingroom.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Aimcotest",
+    "bytes": 33686
+  },
+  {
+    "name": "room-121.jpg",
+    "hash": "a1ce466245dfb0aa00fd7996ad48f8ded68194e6fa9371bde09c0f619b3118d4",
+    "title": "File:American homes and gardens (1911) (18154677882).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1911)_(18154677882).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 53780
+  },
+  {
+    "name": "room-122.jpg",
+    "hash": "023ce7800dd2185d50e061f95e5c98e417cf3cd2a366fdf00a1d766ad760efcd",
+    "title": "File:Cmglee Container City Studio 12.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cmglee_Container_City_Studio_12.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Cmglee",
+    "bytes": 28934
+  },
+  {
+    "name": "room-123.jpg",
+    "hash": "094759018010ce314121bdea7543014a6be9f1d0fd67cd5124cb874dc124c1bd",
+    "title": "File:Courtyard, Fisher Studio Houses, State Parkway, Gold Coast, Chicago, IL (54876991312).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Courtyard,_Fisher_Studio_Houses,_State_Parkway,_Gold_Coast,_Chicago,_IL_(54876991312).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Warren LeMay from Chicago, IL, United States",
+    "bytes": 87569
+  },
+  {
+    "name": "room-124.jpg",
+    "hash": "56be2e1c75ae572209305457c799152fc917e80df00f25b9309e1b98a3bb1651",
+    "title": "File:Courtyard, Fisher Studio Houses, State Parkway, Gold Coast, Chicago, IL (54878083208).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Courtyard,_Fisher_Studio_Houses,_State_Parkway,_Gold_Coast,_Chicago,_IL_(54878083208).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Warren LeMay from Chicago, IL, United States",
+    "bytes": 73910
+  },
+  {
+    "name": "room-125.jpg",
+    "hash": "38e48d223c79e251ed916ab39df11cc05f10e66938f171ae8e6993f734fd35bc",
+    "title": "File:Fisher Studio Houses, State Parkway, Gold Coast, Chicago, IL (54877859321).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fisher_Studio_Houses,_State_Parkway,_Gold_Coast,_Chicago,_IL_(54877859321).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Warren LeMay from Chicago, IL, United States",
+    "bytes": 59832
+  },
+  {
+    "name": "room-126.jpg",
+    "hash": "c54eef778457d12b135a457a9d668c7432b50f9bd440b61e80402540dd959c0e",
+    "title": "File:Fisher Studio Houses, State Parkway, Gold Coast, Chicago, IL (54878082733).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fisher_Studio_Houses,_State_Parkway,_Gold_Coast,_Chicago,_IL_(54878082733).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Warren LeMay from Chicago, IL, United States",
+    "bytes": 95494
+  },
+  {
+    "name": "room-127.jpg",
+    "hash": "68a1000d1451b02c80e22ac249ad448490ee3be1603a0b05bbe96b89c0e871a9",
+    "title": "File:GG02-1994-The Artists Vincenne Studio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:GG02-1994-The_Artists_Vincenne_Studio.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Richard Rappaport [1] [2]",
+    "bytes": 32429
+  },
+  {
+    "name": "room-128.jpg",
+    "hash": "4afd542beedf34e9379cf4f1921f9de10677073fb2765c64c50b4058679e7fe0",
+    "title": "File:Long exposure shot of a nearly static cat in a studio apartment (DSCF4117).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Long_exposure_shot_of_a_nearly_static_cat_in_a_studio_apartment_(DSCF4117).jpg",
+    "license": "CC BY 4.0",
+    "artist": "Trougnouf (Benoit Brummer)",
+    "bytes": 46375
+  },
+  {
+    "name": "room-130.jpg",
+    "hash": "ffa5be0bd310d146f1e8ad6eb4d9fa0da56c51fa9a18297fb78ae6e71a6b5f1d",
+    "title": "File:Montpellier studio icade.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Montpellier_studio_icade.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Icade",
+    "bytes": 30869
+  },
+  {
+    "name": "room-131.jpg",
+    "hash": "58c4081d1a1458eea757c26126dfc04bc984a2b1509a9cc3c3ce59a6c32ad796",
+    "title": "File:Panoramic-windows-with-dark-profile-high-floor-interior-before-finishing.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panoramic-windows-with-dark-profile-high-floor-interior-before-finishing.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "WorkerDi",
+    "bytes": 39372
+  },
+  {
+    "name": "room-132.jpg",
+    "hash": "d2b8f93fbef13e4b4f023c0d5781f0fbe9bf41624ae7d1f92fe702fcf15bb24b",
+    "title": "File:Studio Overview (5531853072).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Studio_Overview_(5531853072).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Matt @ PEK from Taipei, Taiwan",
+    "bytes": 29133
+  },
+  {
+    "name": "room-133.jpg",
+    "hash": "6a1ec5c218008ed7bf6734a42851246d7181676de8ecf3c2f8cd5c97fedfd90e",
+    "title": "File:Studio meublé à Saint-Louis non loin de la frontière de Bâle ville.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Studio_meubl%C3%A9_%C3%A0_Saint-Louis_non_loin_de_la_fronti%C3%A8re_de_B%C3%A2le_ville.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Gootroom",
+    "bytes": 31946
+  },
+  {
+    "name": "room-134.jpg",
+    "hash": "9b1089c196fec8cd7dc2fd265ac2bc72bc41ba0375ac7ed5442bdfcd77428115",
+    "title": "File:16. Kunsttage in der Innenstadt, Arany János Straße 10, Band von Lajos Sárközy, 2026 Lipótváros.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:16._Kunsttage_in_der_Innenstadt,_Arany_J%C3%A1nos_Stra%C3%9Fe_10,_Band_von_Lajos_S%C3%A1rk%C3%B6zy,_2026_Lip%C3%B3tv%C3%A1ros.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Globetrotter19",
+    "bytes": 27292
+  },
+  {
+    "name": "room-135.jpg",
+    "hash": "7909da63928559406ba35d9ba95e4216e75ab15bee83a5a251b3fdb0a5f42ddd",
+    "title": "File:LawrenceScarpa Cherokee 007780-2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LawrenceScarpa_Cherokee_007780-2.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Calderoliver",
+    "bytes": 33027
+  },
+  {
+    "name": "room-136.jpg",
+    "hash": "1c312871b3a477e5845c69fae2b0d541bc225221aa4a4775a33a5504673d6125",
+    "title": "File:LawrenceScarpa Cherokee 8268.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LawrenceScarpa_Cherokee_8268.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Calderoliver",
+    "bytes": 33159
+  },
+  {
+    "name": "room-137.jpg",
+    "hash": "7dd6b3182bc48bde56b1ceb2de40c39edfac1002055d2ea18259a9f6359386ee",
+    "title": "File:Nefelejcs Straße 26, Esszimmer, 2025 Erzsébetváros.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nefelejcs_Stra%C3%9Fe_26,_Esszimmer,_2025_Erzs%C3%A9betv%C3%A1ros.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Globetrotter19",
+    "bytes": 33215
+  },
+  {
+    "name": "room-138.jpg",
+    "hash": "2c3de4a3e2eea139d4b753df3549e59aadac623bc10d326d6e8572ecbd9c1497",
+    "title": "File:Nefelejcs Straße 26, Esszimmer, N, 2025 Erzsébetváros.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nefelejcs_Stra%C3%9Fe_26,_Esszimmer,_N,_2025_Erzs%C3%A9betv%C3%A1ros.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Globetrotter19",
+    "bytes": 34967
+  },
+  {
+    "name": "room-139.jpg",
+    "hash": "dd9a7fdfe3dace3870e566cafdb5184813fdc5c82d63de00d8d25b528eabcafe",
+    "title": "File:Nefelejcs Straße 26, Zimmer, 2025 Erzsébetváros.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nefelejcs_Stra%C3%9Fe_26,_Zimmer,_2025_Erzs%C3%A9betv%C3%A1ros.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Globetrotter19",
+    "bytes": 31163
+  },
+  {
+    "name": "room-140.jpg",
+    "hash": "1267b6f8267a1dd47f0fcca737fc79bca1ffefe7bd9d47df43281e5b85b670b5",
+    "title": "File:Vuillard - Romain Coolus and Mme Hessel - with frame.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vuillard_-_Romain_Coolus_and_Mme_Hessel_-_with_frame.jpg",
+    "license": "Public domain",
+    "artist": "Édouard Vuillard",
+    "bytes": 66438
+  },
+  {
+    "name": "room-141.jpg",
+    "hash": "a509455fa7fab8e6a5abcee79520aa3daff27b130358df70838eb934db88cb34",
+    "title": "File:Édouard Vuillard, Jos and Lucie Hessel in the Small Salon, Rue de Rivoli, ca. 1900–1905.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%C3%89douard_Vuillard,_Jos_and_Lucie_Hessel_in_the_Small_Salon,_Rue_de_Rivoli,_ca._1900%E2%80%931905.jpg",
+    "license": "Public domain",
+    "artist": "Édouard Vuillard",
+    "bytes": 53529
+  },
+  {
+    "name": "room-142.jpg",
+    "hash": "d8178b6bb2a22315d7f5f10541dcc30157bd17c4604ec26e12a175a5a2f6f67b",
+    "title": "File:1940 Census Enumeration District Descriptions - New York - New York County - ED 31-1375, ED 31-1376, ED 31-1377, ED 31-1378, ED 31-1379 - NARA - 5853885.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:1940_Census_Enumeration_District_Descriptions_-_New_York_-_New_York_County_-_ED_31-1375,_ED_31-1376,_ED_31-1377,_ED_31-1378,_ED_31-1379_-_NARA_-_5853885.jpg",
+    "license": "Public domain",
+    "artist": "\nUnknown authorUnknown author or not provided",
+    "bytes": 39925
+  },
+  {
+    "name": "room-143.jpg",
+    "hash": "242593c92473af6ab3b5f283616b4199429f928c97a104ed44503f297eeea15f",
+    "title": "File:American homes and gardens (1910) (18158622351).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1910)_(18158622351).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 57880
+  },
+  {
+    "name": "room-144.jpg",
+    "hash": "d8abf9a706a73f3587f5b1677b02f9a8ca588ac63ae147107c1ab757fd0e6e86",
+    "title": "File:Brasserie Dumesnil (C.1908-1910) - Amadeo de Souza-Cardoso (1887-1918) (49584667381).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brasserie_Dumesnil_(C.1908-1910)_-_Amadeo_de_Souza-Cardoso_(1887-1918)_(49584667381).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Amadeo de Souza Cardoso",
+    "bytes": 45543
+  },
+  {
+    "name": "room-145.jpg",
+    "hash": "97b9750f2ec74e3d72a1918e3c20ac1f2f0b60055f7724a2ff5d99e4aa1f7714",
+    "title": "File:Homes and their decoration (1903) (14762154034).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Homes_and_their_decoration_(1903)_(14762154034).jpg",
+    "license": "No restrictions",
+    "artist": "French, Lillie Hamilton, 1854-1939",
+    "bytes": 51756
+  },
+  {
+    "name": "room-147.jpg",
+    "hash": "71457f00d74183d7f7320bd15a98e45a3629004f0be2f0291c66c938ba0551b7",
+    "title": "File:Title unknown (Clown, Horse, Salamander) (1911) - Amadeu de Souza Cardoso (1887 - 1918) (45089021254).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Title_unknown_(Clown,_Horse,_Salamander)_(1911)_-_Amadeu_de_Souza_Cardoso_(1887_-_1918)_(45089021254).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Pedro Ribeiro Simões from Lisboa, Portugal",
+    "bytes": 54850
+  },
+  {
+    "name": "room-148.jpg",
+    "hash": "3030855dd832b7a766244da62ac942f0541b34e0fd32695513934b58cf023d7a",
+    "title": "File:Elegant dining area in a modern apartment with wooden accents and stylish decor.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Elegant_dining_area_in_a_modern_apartment_with_wooden_accents_and_stylish_decor.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Shixart1985",
+    "bytes": 36120
+  },
+  {
+    "name": "room-149.jpg",
+    "hash": "7d0a5a4a54ef3e0bafc83c93842796c1a638fb0a9f3930654b9344c481e19257",
+    "title": "File:Mexico, its ancient and modern civilisation, history and political conditions, topography and natural resources, industries and general development; (1909) (14758822266).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mexico,_its_ancient_and_modern_civilisation,_history_and_political_conditions,_topography_and_natural_resources,_industries_and_general_development;_(1909)_(14758822266).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 56819
+  },
+  {
+    "name": "room-150.jpg",
+    "hash": "6d5f08bcfe86561981753dd92b5a27e25a61889368b70092a60c5fe94a3c3bcf",
+    "title": "File:Mexico, its ancient and modern civilisation, history and political conditions, topography and natural resources, industries and general development; (1910) (14755759906).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mexico,_its_ancient_and_modern_civilisation,_history_and_political_conditions,_topography_and_natural_resources,_industries_and_general_development;_(1910)_(14755759906).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 59604
+  },
+  {
+    "name": "room-151.jpg",
+    "hash": "74177ddd54554c2632a0c314760184a0aa6ea51894c13da987729c6a459f8cb9",
+    "title": "File:Sauna room next to a bedroom in a modern apartment.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sauna_room_next_to_a_bedroom_in_a_modern_apartment.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Shixart1985",
+    "bytes": 25964
+  },
+  {
+    "name": "room-152.jpg",
+    "hash": "14b57828c4e3f304a5a02d71e57b0389c7b7675cf147709842065ea316202f65",
+    "title": "File:Stove Apartment Ceiling.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Stove_Apartment_Ceiling.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "MumblerJamie",
+    "bytes": 33355
+  },
+  {
+    "name": "room-153.jpg",
+    "hash": "22b332783b49a1f75095b6a68b185ca6ee385c92df12f69b97e3333fbea7a64d",
+    "title": "File:Pushkinskaya-8-8.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pushkinskaya-8-8.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Alex Levitsky &amp; Dmitry Shamatazhi",
+    "bytes": 47635
+  },
+  {
+    "name": "room-154.jpg",
+    "hash": "317b0e7478454bf1336c1ea7444ab1e115e9a9fb281158388f8e50af860a0212",
+    "title": "File:Plate 29—Elders' Room.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Plate_29%E2%80%94Elders%27_Room.png",
+    "license": "Public domain",
+    "artist": "C. R. Savage Co.",
+    "bytes": 52449
+  },
+  {
+    "name": "room-156.jpg",
+    "hash": "45ea6b827ed8aeea7ac2301697d15fe6a6590deec77e5588d514a58334c0ba93",
+    "title": "File:Spitalfields London Flat April 2021.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spitalfields_London_Flat_April_2021.jpg",
+    "license": "CC0",
+    "artist": "SallyKerr",
+    "bytes": 47893
+  },
+  {
+    "name": "room-157.jpg",
+    "hash": "43b6da10635761d5713335fb024de0896dba58bc93746a037638d2a2dc8199ee",
+    "title": "File:At New York City 2024 111.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:At_New_York_City_2024_111.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+    "bytes": 57815
+  },
+  {
+    "name": "room-158.jpg",
+    "hash": "29906ce1ff0e4311efaf096f2fb8712b3407f6859e471312ba42f88712ae3691",
+    "title": "File:Vnitrek Jeskyne Stare Casy.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vnitrek_Jeskyne_Stare_Casy.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Mojmir Churavy",
+    "bytes": 45441
+  },
+  {
+    "name": "room-159.jpg",
+    "hash": "23e1f87b4d9339b641175f3b9ea67a2edbcdb4952517e50cce6fe9e0a118e954",
+    "title": "File:American homes and gardens (1905) (17528521854).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1905)_(17528521854).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 54624
+  },
+  {
+    "name": "room-160.jpg",
+    "hash": "cd05599d029081f253f06d2b22d2b51fb9d03c21a3781eeb1f9a90d43b1955f9",
+    "title": "File:American homes and gardens (1905) (17529054734).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1905)_(17529054734).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 52836
+  },
+  {
+    "name": "room-161.jpg",
+    "hash": "2ea4c987c488450e7ba70a799bf9aa877a71108297a5521f6e1125f0f810ef0f",
+    "title": "File:American homes and gardens (1905) (18124877916).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1905)_(18124877916).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 69748
+  },
+  {
+    "name": "room-162.jpg",
+    "hash": "6b1b5de27dea37ba21e173bd7033d1eb86e8961a83c76ab63979a0b1fc31f8b6",
+    "title": "File:Ansteth Flats, Buffalo, New York - 20221028.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ansteth_Flats,_Buffalo,_New_York_-_20221028.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Andre Carrotflower",
+    "bytes": 48871
+  },
+  {
+    "name": "room-163.jpg",
+    "hash": "8c538d866e9035de54cb528011ba8345422ec0afc8b7e76ccc4e79a321d36471",
+    "title": "File:Petit Trianon (24007466150).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Petit_Trianon_(24007466150).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Jorge Láscar from Melbourne, Australia",
+    "bytes": 36435
+  },
+  {
+    "name": "room-164.jpg",
+    "hash": "b9264af1ccffbeaeb133b9641497fc143e0aa1d585fc9031998d61c2e25375f6",
+    "title": "File:Petit Trianon (24194880042).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Petit_Trianon_(24194880042).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Jorge Láscar from Melbourne, Australia",
+    "bytes": 28642
+  },
+  {
+    "name": "room-165.jpg",
+    "hash": "ceefc1271a2a3f7b78aa4cb6b3d0f27a727e1ff31a90f3c9318256c5963101be",
+    "title": "File:Petit Trianon (24220770761).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Petit_Trianon_(24220770761).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Jorge Láscar from Melbourne, Australia",
+    "bytes": 21027
+  },
+  {
+    "name": "room-166.jpg",
+    "hash": "24cef98feecec38b7a400845fcdd379426e9f874cd9f888dd439367fd77922e7",
+    "title": "File:Petit Trianon (24276941946).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Petit_Trianon_(24276941946).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Jorge Láscar from Melbourne, Australia",
+    "bytes": 43708
+  },
+  {
+    "name": "room-167.jpg",
+    "hash": "be7cccd7563ad63405c7a1ebf3d082810b30781f544a790c600f7c86fb340298",
+    "title": "File:The Petit Trianon (24277087246).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Petit_Trianon_(24277087246).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Jorge Láscar from Melbourne, Australia",
+    "bytes": 25998
+  },
+  {
+    "name": "room-168.jpg",
+    "hash": "c78954d1fa8bd2597ad324207abba8bb35cd9e038f0eecd8198a77af14453556",
+    "title": "File:The Petit Trianon (24303254105).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Petit_Trianon_(24303254105).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Jorge Láscar from Melbourne, Australia",
+    "bytes": 32224
+  },
+  {
+    "name": "room-169.jpg",
+    "hash": "9690acfcaea9753c8879a05a9a08bc4d8e2f8e49d7499df0610b20c17e75176b",
+    "title": "File:Vintage Flats Apartments - fmr Visco-Meter Corporation, Buerk Tool et al. - Buffalo, New York - 20230204.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vintage_Flats_Apartments_-_fmr_Visco-Meter_Corporation,_Buerk_Tool_et_al._-_Buffalo,_New_York_-_20230204.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Andre Carrotflower",
+    "bytes": 50229
+  },
+  {
+    "name": "room-170.jpg",
+    "hash": "0ca6f0600315f9d50074ad6f6e0d4f0e4e645bc834fefd5bf41b5b332a14abf5",
+    "title": "File:Worker home from 1911 in Helsinki.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Worker_home_from_1911_in_Helsinki.jpg",
+    "license": "CC0",
+    "artist": "Tungsten",
+    "bytes": 47728
+  },
+  {
+    "name": "room-171.jpg",
+    "hash": "5a0ea4102f4ae191a815e0786768aa966ae0274516824b052f4fe5ba21e6086a",
+    "title": "File:Worker home from 1927 in Helsinki.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Worker_home_from_1927_in_Helsinki.jpg",
+    "license": "CC0",
+    "artist": "Tungsten",
+    "bytes": 62290
+  },
+  {
+    "name": "room-172.jpg",
+    "hash": "92702f061865676a3ce79eed4473d30699c5ad302923ec886ad7de8d485434b9",
+    "title": "File:Quisling Towers Apartments.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Quisling_Towers_Apartments.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "James Steakley",
+    "bytes": 61080
+  },
+  {
+    "name": "room-173.jpg",
+    "hash": "231bd51f590e41dd5e3aefe705c3c848e80c6934dee5147b65031178765ace8d",
+    "title": "File:Minidoka Relocation Center. This picture shows other view of apartment. War Relocation Authority f . . . - NARA - 536576.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Minidoka_Relocation_Center._This_picture_shows_other_view_of_apartment._War_Relocation_Authority_f_._._._-_NARA_-_536576.jpg",
+    "license": "Public domain",
+    "artist": "Francis Stewart",
+    "bytes": 33884
+  },
+  {
+    "name": "room-174.jpg",
+    "hash": "a175e897143e2e831eedf6caee9f1f6c231007ac009683c223fb689b76c77268",
+    "title": "File:American homes and gardens (1905) (18148652172).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1905)_(18148652172).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 67617
+  },
+  {
+    "name": "room-175.jpg",
+    "hash": "f5bae282e99cfcdacd4488431b2da7ed272dfaad694579aed410a8ddc2724fb6",
+    "title": "File:American homes and gardens (1907) (17535583074).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1907)_(17535583074).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 67952
+  },
+  {
+    "name": "room-176.jpg",
+    "hash": "095972ecb66dc5e9f54ed5b7012d3f266fe072d03a5f60a2fbb3f423ce3d03b7",
+    "title": "File:American homes and gardens (1913) (14784433902).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1913)_(14784433902).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 71564
+  },
+  {
+    "name": "room-177.jpg",
+    "hash": "26c334111a9f691daa97d3dabc2d30306302ade3e8fedb122b96faccdd7deda8",
+    "title": "File:Architect and engineer (1947) (14578870090).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Architect_and_engineer_(1947)_(14578870090).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 35028
+  },
+  {
+    "name": "room-178.jpg",
+    "hash": "eef6dcf4fbe9e35145d97b3c00589cc798415e9baf2410cd2babbc61962e012d",
+    "title": "File:Yellowstone National Park - America's only geyser land (1913) (14763326774).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Yellowstone_National_Park_-_America%27s_only_geyser_land_(1913)_(14763326774).jpg",
+    "license": "No restrictions",
+    "artist": "Northern Pacific Railway Company",
+    "bytes": 45930
+  },
+  {
+    "name": "room-179.jpg",
+    "hash": "4141f135bf5e277bc1efc553c439d1283d6ff5ee1cfd2288f1c658ffcaf6c3d1",
+    "title": "File:American homes and gardens (1905) (17530219123).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1905)_(17530219123).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 55612
+  },
+  {
+    "name": "room-180.jpg",
+    "hash": "618de90f403fc4cdc57bbe305065ce9b66d6ef8e4cf38f93b87636c4b7d60ddb",
+    "title": "File:American homes and gardens (1907) (17534306573).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1907)_(17534306573).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 89219
+  },
+  {
+    "name": "room-181.jpg",
+    "hash": "ba8abd3163ce071ad7a3a1b102f05ed851f5b8281063a34cbf46c1c27b3deaa8",
+    "title": "File:American homes and gardens (1910) (18130195076).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:American_homes_and_gardens_(1910)_(18130195076).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 77057
+  },
+  {
+    "name": "room-182.jpg",
+    "hash": "370b9c54b0bf40f0fa8761cc8ad2e9d619d857138b03c1ede74060f254f6506a",
+    "title": "File:Homes and their decoration (1903) (14784402143).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Homes_and_their_decoration_(1903)_(14784402143).jpg",
+    "license": "No restrictions",
+    "artist": "French, Lillie Hamilton, 1854-1939",
+    "bytes": 53492
+  },
+  {
+    "name": "room-183.jpg",
+    "hash": "c9595aedb6526eb94c883265724deaf1f6c4739e531556fa1e6f54563dfe4c8d",
+    "title": "File:Ohio, the future great state, her manufacturers, and a history of her commercial cities, Cincinnati and Cleveland (1875) (14784680332).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ohio,_the_future_great_state,_her_manufacturers,_and_a_history_of_her_commercial_cities,_Cincinnati_and_Cleveland_(1875)_(14784680332).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 73363
+  },
+  {
+    "name": "room-184.jpg",
+    "hash": "43dbc0c729efa2d0587a8c2e165ac0eaec6cc8416a3f7117149a4dc2f71fdc42",
+    "title": "File:The five great monarchies of the ancient eastern world; or, The history, geography, and antiquites of Chaldaea, Assyria, Babylon, Media, and Persia (1862) (14781534784).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_five_great_monarchies_of_the_ancient_eastern_world;_or,_The_history,_geography,_and_antiquites_of_Chaldaea,_Assyria,_Babylon,_Media,_and_Persia_(1862)_(14781534784).jpg",
+    "license": "No restrictions",
+    "artist": "Internet Archive Book Images",
+    "bytes": 91115
+  },
+  {
+    "name": "room-185.jpg",
+    "hash": "c62ad37091b5e79a3a26b3dc166ebaddd035c7fc48edbe2801f015e66b5b22b5",
+    "title": "File:2021 Tortilla Flat Superstition Saloon interior 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Tortilla_Flat_Superstition_Saloon_interior_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Beyond My Ken",
+    "bytes": 63922
+  },
+  {
+    "name": "room-186.jpg",
+    "hash": "62c7b3c1f96285e59c8997d9200066d9d89e31ddf635ef4cc7634f067df04f50",
+    "title": "File:2021 Tortilla Flat Superstition Saloon interior 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Tortilla_Flat_Superstition_Saloon_interior_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Beyond My Ken",
+    "bytes": 75789
+  },
+  {
+    "name": "room-187.jpg",
+    "hash": "180f0f5837ba33476014494b53aa5ada8594defe006fbcc52be99283635bc579",
+    "title": "File:2021 Tortilla Flat Superstition Saloon interior dollar bills 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Tortilla_Flat_Superstition_Saloon_interior_dollar_bills_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Beyond My Ken",
+    "bytes": 84330
+  },
+  {
+    "name": "room-188.jpg",
+    "hash": "85bf1e28d856625961f6eeef5c2f05812753d47499e2ad997c3e9e5064eae94c",
+    "title": "File:2021 Tortilla Flat Superstition Saloon interior saddle bar 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Tortilla_Flat_Superstition_Saloon_interior_saddle_bar_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Beyond My Ken",
+    "bytes": 57749
+  },
+  {
+    "name": "room-189.jpg",
+    "hash": "8b5bfefa79541d6f2c67ecdb1f34bde34e96643245d5a1278fa2644cae51ffee",
+    "title": "File:2021 Tortilla Flat Superstition Saloon interior saddle bar 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Tortilla_Flat_Superstition_Saloon_interior_saddle_bar_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Beyond My Ken",
+    "bytes": 61143
+  },
+  {
+    "name": "room-190.jpg",
+    "hash": "7384772b52cdd6b420af5b8c41ee9923c33d50c1f722c75fc49c697f552fd241",
+    "title": "File:2021 Tortilla Flat Superstition Saloon interior saddle bar 3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Tortilla_Flat_Superstition_Saloon_interior_saddle_bar_3.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Beyond My Ken",
+    "bytes": 48794
+  },
+  {
+    "name": "room-192.jpg",
+    "hash": "f6ac973fc44adb3770c00858ada752a8dd9a5cce17965b08249371703ad4c256",
+    "title": "File:Dülmen, Alte Brennerei Löhning -- 2015 -- 8677-81.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Alte_Brennerei_L%C3%B6hning_--_2015_--_8677-81.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 41941
+  },
+  {
+    "name": "room-193.jpg",
+    "hash": "47a36eea19ef0dfb3de2f70339ffa1959fe75dcacf6afb32dfd9e13f8079b814",
+    "title": "File:Dülmen, Heilig-Kreuz-Kirche, Innenansicht -- 2019 -- 3022-6.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Heilig-Kreuz-Kirche,_Innenansicht_--_2019_--_3022-6.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 37022
+  },
+  {
+    "name": "room-194.jpg",
+    "hash": "d1c7cd4771430c6bd54bd0f7ee7340066f69b1cdd670af7dd1d56c274d796f95",
+    "title": "File:Dülmen, St.-Viktor-Kirche, Innenansicht, Altar -- 2018 -- 0552-6.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche,_Innenansicht,_Altar_--_2018_--_0552-6.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 49328
+  },
+  {
+    "name": "room-195.jpg",
+    "hash": "a227ba3de838742de1d39a02056498fd4b74ee7a6bafde914de7b99981317ecd",
+    "title": "File:Dülmen, St.-Viktor-Kirche, Innenansicht -- 2020 -- 6115.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche,_Innenansicht_--_2020_--_6115.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 48966
+  },
+  {
+    "name": "room-196.jpg",
+    "hash": "efdd22f01bc4624b7cc489155d5e5ac5eeb02e42662fecc482164ee1de8adde3",
+    "title": "File:Flat Holm Castle Rock Battery (interior).JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Flat_Holm_Castle_Rock_Battery_(interior).JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Cardiff Council Flat Holm Project",
+    "bytes": 67499
+  },
+  {
+    "name": "room-197.jpg",
+    "hash": "6bb767b87a11c8580346a4fa2e63484ab92af4f1035802b159264487144ad1fb",
+    "title": "File:Flat interior of Tiree - geograph.org.uk - 7629413.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flat_interior_of_Tiree_-_geograph.org.uk_-_7629413.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Alan Reid ",
+    "bytes": 48671
+  },
+  {
+    "name": "room-198.jpg",
+    "hash": "0183885e8d45817076e90e3c6e324244e43f2fe96496a1499a99dff71e81f8b5",
+    "title": "File:Heiligengrabe, Kloster Stift zum Heiligengrabe, Abtei, Appartement im Dormitorium -- 2017 -- 7254-60.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Heiligengrabe,_Kloster_Stift_zum_Heiligengrabe,_Abtei,_Appartement_im_Dormitorium_--_2017_--_7254-60.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 30037
+  },
+  {
+    "name": "room-199.jpg",
+    "hash": "3b3164af50aaa8e2146356188db6ebf41c9b41efa3d6fce66fa7cbfaddbe9ebb",
+    "title": "File:Heiligengrabe, Kloster Stift zum Heiligengrabe, Abtei, Dachgeschoss -- 2017 -- 9904-10 (bw).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Heiligengrabe,_Kloster_Stift_zum_Heiligengrabe,_Abtei,_Dachgeschoss_--_2017_--_9904-10_(bw).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 48294
+  },
+  {
+    "name": "room-200.jpg",
+    "hash": "c54eb2112ad9613ab94dd37f623db1d5793b5caf4d7bfd7a33d88d3cf8325fb2",
+    "title": "File:Heiligengrabe, Kloster Stift zum Heiligengrabe, Abtei, Dachgeschoss -- 2017 -- 9918-24 (bw).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Heiligengrabe,_Kloster_Stift_zum_Heiligengrabe,_Abtei,_Dachgeschoss_--_2017_--_9918-24_(bw).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 59949
+  },
+  {
+    "name": "room-201.jpg",
+    "hash": "e02fb2d741957153252b8c603fd124111f7d17dcf46fa63be051255359f8afb2",
+    "title": "File:Heiligengrabe, Kloster Stift zum Heiligengrabe, Abtei, Fenster im Dormitorium -- 2017 -- 9972.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Heiligengrabe,_Kloster_Stift_zum_Heiligengrabe,_Abtei,_Fenster_im_Dormitorium_--_2017_--_9972.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 59438
+  },
+  {
+    "name": "room-202.jpg",
+    "hash": "431d28a71d439e44c1af333590170914c2fdf7b86bb7f74e6865d56c84dc42c7",
+    "title": "File:Helicopter Flat Hut interior, Wangapeka Track, Kahurangi National Park, New Zealand.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Helicopter_Flat_Hut_interior,_Wangapeka_Track,_Kahurangi_National_Park,_New_Zealand.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Michal Klajban",
+    "bytes": 32474
+  },
+  {
+    "name": "room-203.jpg",
+    "hash": "860a022055698cca4b5251e3256d9d587cb12f59267551e2b831550376b6844a",
+    "title": "File:Interior Flat Iron Cooperative 51 Square downtown Bellows Falls VT November 2024 03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_Flat_Iron_Cooperative_51_Square_downtown_Bellows_Falls_VT_November_2024_03.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Artaxerxes",
+    "bytes": 48296
+  },
+  {
+    "name": "room-204.jpg",
+    "hash": "b23ec5e2728c5dc959730c8117fa8cae02f0625d3cd981c29cdf21f2009ffb08",
+    "title": "File:Interior Flat Iron Cooperative 51 Square downtown Bellows Falls VT November 2024 04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_Flat_Iron_Cooperative_51_Square_downtown_Bellows_Falls_VT_November_2024_04.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Artaxerxes",
+    "bytes": 46235
+  },
+  {
+    "name": "room-205.jpg",
+    "hash": "28b0528d9d88c9f2971a2427779385281687bef87040d18a445224d0ee55aee4",
+    "title": "File:Spongy bone - Trabecular bone -- Smart-Servier.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spongy_bone_-_Trabecular_bone_--_Smart-Servier.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Laboratoires Servier\n",
+    "bytes": 22515
+  },
+  {
+    "name": "room-206.jpg",
+    "hash": "68d61901ba06395c7e6343a0f685f7037450969423c6a991eb15cc6ab779d814",
+    "title": "File:Spongy bone - Trabecular bone - Normal trabecular bone -- Smart-Servier.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Spongy_bone_-_Trabecular_bone_-_Normal_trabecular_bone_--_Smart-Servier.png",
+    "license": "CC BY-SA 3.0",
+    "artist": "Laboratoires Servier\n",
+    "bytes": 34505
+  },
+  {
+    "name": "room-207.jpg",
+    "hash": "4fe6085ac4e445bb1637318978f250d2383eb2b01e0af9d91fba6b23e96484fd",
+    "title": "File:Spongy bone - Trabecular bone - Normal trabecular bone Trabecular bone etc -- Smart-Servier.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spongy_bone_-_Trabecular_bone_-_Normal_trabecular_bone_Trabecular_bone_etc_--_Smart-Servier.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Laboratoires Servier\n",
+    "bytes": 45250
+  },
+  {
+    "name": "room-208.jpg",
+    "hash": "0fcfabb13f43980c244ecd26c288b285c552e933f66ffa613a2710d8e8a87e86",
+    "title": "File:Spongy bone - Trabecular bone - Normal trabecular bone Trabecular bone etc -- Smart-Servier (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spongy_bone_-_Trabecular_bone_-_Normal_trabecular_bone_Trabecular_bone_etc_--_Smart-Servier_(cropped).jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Laboratoires Servier\n",
+    "bytes": 59885
+  },
+  {
+    "name": "room-209.jpg",
+    "hash": "7869c47edfb16efc8d457233e017d917093ee8343f23f2e2bc711058fe5a3cee",
+    "title": "File:Spongy bone - Trabecular bone - Osteoporotic trabecular bone -- Smart-Servier.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Spongy_bone_-_Trabecular_bone_-_Osteoporotic_trabecular_bone_--_Smart-Servier.png",
+    "license": "CC BY-SA 3.0",
+    "artist": "Laboratoires Servier\n",
+    "bytes": 31909
+  },
+  {
+    "name": "room-210.jpg",
+    "hash": "e2ae1a489929ba97174277eee50b476bf846f57c4947131c5fff914516c6eee7",
+    "title": "File:Spongy bone - Trabecular bone - Trabecular bone with microcracks -- Smart-Servier.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Spongy_bone_-_Trabecular_bone_-_Trabecular_bone_with_microcracks_--_Smart-Servier.png",
+    "license": "CC BY-SA 3.0",
+    "artist": "Laboratoires Servier\n",
+    "bytes": 40420
+  },
+  {
+    "name": "room-211.jpg",
+    "hash": "9268d31522c5eefefe9ed1b9c460b90d0f01ffad6490362b52b56037c737dc09",
+    "title": "File:Spongy bone - Trabecular bone - Trabecular bone with resorption areas -- Smart-Servier.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Spongy_bone_-_Trabecular_bone_-_Trabecular_bone_with_resorption_areas_--_Smart-Servier.png",
+    "license": "CC BY-SA 3.0",
+    "artist": "Laboratoires Servier\n",
+    "bytes": 35509
+  },
+  {
+    "name": "room-212.jpg",
+    "hash": "88ab2903a37252511a061bb7438c0c3aedff757eb0f2c77b0cad1c4be642bb05",
+    "title": "File:Spongy bone in polarized light.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spongy_bone_in_polarized_light.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Nataliia Maryenko",
+    "bytes": 66727
+  },
+  {
+    "name": "room-214.jpg",
+    "hash": "fe9ee86382a2050678fec33ba125cb66297fcbb19f26c50e19a38ef0ad43b168",
+    "title": "File:Ardtornish House - interior, detail of billiard room flat master bedroom chimneypiece.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ardtornish_House_-_interior,_detail_of_billiard_room_flat_master_bedroom_chimneypiece.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tom Parnell",
+    "bytes": 39046
+  },
+  {
+    "name": "room-215.jpg",
+    "hash": "a288386f7f8cb7e95d2892b3ed98d4b3e6e991093be738cfb4b189f3040f9c56",
+    "title": "File:Ardtornish House - interior, view of billiard room flat master bedroom.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ardtornish_House_-_interior,_view_of_billiard_room_flat_master_bedroom.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tom Parnell",
+    "bytes": 55137
+  },
+  {
+    "name": "room-216.jpg",
+    "hash": "2f793919880876c200261dfc72242fe6870769ba8b75a28ec5f98aaee9ebfa61",
+    "title": "File:Ardtornish House - interior, view of billiard room flat twin bedroom.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ardtornish_House_-_interior,_view_of_billiard_room_flat_twin_bedroom.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tom Parnell",
+    "bytes": 47068
+  },
+  {
+    "name": "room-217.jpg",
+    "hash": "518acdf77aecd7c3f3c231fa29dd23992a75ff3e1a2c37a7461186bf2db9d2ae",
+    "title": "File:Bibliothèque humaniste de Sélestat 21 janvier 2014-97.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_humaniste_de_S%C3%A9lestat_21_janvier_2014-97.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Photo Claude TRUONG-NGOC",
+    "bytes": 54857
+  },
+  {
+    "name": "room-218.jpg",
+    "hash": "23263961eb91c4f060699bac21939ac90c96d2de1f4b3bcd634dd48894e18dbb",
+    "title": "File:Carr-Saunders Hall Flats Interior, c1972.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Carr-Saunders_Hall_Flats_Interior,_c1972.jpg",
+    "license": "No restrictions",
+    "artist": "Unknown",
+    "bytes": 24704
+  },
+  {
+    "name": "room-219.jpg",
+    "hash": "269ab35edb28316aa64e2d1f07f3d04d4caa996d74e71464c99a8e1ff5a9d9c5",
+    "title": "File:Dülmen, Heilig-Kreuz-Kirche, Altar -- 2019 -- 3113-7.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Heilig-Kreuz-Kirche,_Altar_--_2019_--_3113-7.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 40019
+  },
+  {
+    "name": "room-220.jpg",
+    "hash": "5c13b522a240d062bf32e63fdf6fdf1269cd1c47194854e7cbfbd968ad96e343",
+    "title": "File:Dülmen, Heilig-Kreuz-Kirche, Uhrwerk -- 2019 -- 3056.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Heilig-Kreuz-Kirche,_Uhrwerk_--_2019_--_3056.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 53487
+  },
+  {
+    "name": "room-221.jpg",
+    "hash": "cddbd20cf2d8c8954fc66f2dc7aa6db8b12b87864dd35e2a2d9314cfaae18e8f",
+    "title": "File:Dülmen, Kirchspiel, St.-Jakobus-Kirche, Chor und Altar -- 2022 -- 4184-8.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_St.-Jakobus-Kirche,_Chor_und_Altar_--_2022_--_4184-8.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 66421
+  },
+  {
+    "name": "room-222.jpg",
+    "hash": "f5f54f42dac316b2f624dcafd119ca0a4589eb3d221027baff276fa8174bbaaf",
+    "title": "File:Dülmen, Kirchspiel, ehem. Sondermunitionslager Visbeck, Beobachtungsturm der US Army -- 2022 -- 4452 (bw).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_ehem._Sondermunitionslager_Visbeck,_Beobachtungsturm_der_US_Army_--_2022_--_4452_(bw).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 60135
+  },
+  {
+    "name": "room-223.jpg",
+    "hash": "c3b77d6506076ed63105526804adf51548918129b2685f7d95cfb980cbdb4e4b",
+    "title": "File:Dülmen, Kreuzkapelle, Bänke -- 2021 -- 7365.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kreuzkapelle,_B%C3%A4nke_--_2021_--_7365.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 61133
+  },
+  {
+    "name": "room-224.jpg",
+    "hash": "d6066f154652031923e12dd2ff9dab1dc6078ba7021ab6d0983a31a976755936",
+    "title": "File:Dülmen, Kreuzkapelle, Treppe zur Empore -- 2021 -- 7409.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kreuzkapelle,_Treppe_zur_Empore_--_2021_--_7409.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 29876
+  },
+  {
+    "name": "room-225.jpg",
+    "hash": "d848a5152ee22904d2879cddaa312776000227a6178945c8416977085f65ca1a",
+    "title": "File:Dülmen, Privatrösterei Schröer, Kaffeebehälter -- 2018 -- 0529.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Privatr%C3%B6sterei_Schr%C3%B6er,_Kaffeebeh%C3%A4lter_--_2018_--_0529.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 41965
+  },
+  {
+    "name": "room-226.jpg",
+    "hash": "115f38ffa63d8e17502d3207551d606e5c985ef3c597ddf4d49a3d007f48b26d",
+    "title": "File:Dülmen, St.-Viktor-Kirche, Innenansicht, Krippe -- 2018 -- 0614.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche,_Innenansicht,_Krippe_--_2018_--_0614.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 66146
+  },
+  {
+    "name": "room-227.jpg",
+    "hash": "650033b518fbfd2a7a36b02a116d0dd84606cac4b42a90ac390e8aaa7235693c",
+    "title": "File:Dülmen, St.-Viktor-Kirche, Innenansicht -- 2018 -- 0596-8.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche,_Innenansicht_--_2018_--_0596-8.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 75076
+  },
+  {
+    "name": "room-228.jpg",
+    "hash": "8768eb0dcc3adddc3f84fc1619c228701a3c33f2affa132cb3811aba58696d45",
+    "title": "File:Dülmen, St.-Viktor-Kirche, Innenansicht -- 2018 -- 0773.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche,_Innenansicht_--_2018_--_0773.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 15874
+  },
+  {
+    "name": "room-229.jpg",
+    "hash": "dcbefabe56205a7a4ec576126925ca630d2f369be1e3169e6d35d9486f9e242b",
+    "title": "File:Flat white Cafe Liya Ranelagh Gardens Fulham London England.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flat_white_Cafe_Liya_Ranelagh_Gardens_Fulham_London_England.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Acabashi",
+    "bytes": 23831
+  },
+  {
+    "name": "room-230.jpg",
+    "hash": "f7099ec006c006a4f1d032a6b0068aa733d516f1dcb918b06595fb158e234c2c",
+    "title": "File:HK Central IFC 21th Floor - Double Cove Show Flat bathroom interior bathtub Oct-2012.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HK_Central_IFC_21th_Floor_-_Double_Cove_Show_Flat_bathroom_interior_bathtub_Oct-2012.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Famrnylongras",
+    "bytes": 13500
+  },
+  {
+    "name": "room-231.jpg",
+    "hash": "a8b9fbad62900b3e44104d6c7ed012956ab265b18db4a1a4fcd21f7f3cd54bd9",
+    "title": "File:HK North Point Mid-Levels Braemar Hill Viking Villas flat interior Sep 2015 DSC.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:HK_North_Point_Mid-Levels_Braemar_Hill_Viking_Villas_flat_interior_Sep_2015_DSC.JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "Simoneou Madeon",
+    "bytes": 22962
+  },
+  {
+    "name": "room-232.jpg",
+    "hash": "5de2fc583db45b5a5a576aab0bf1488381272fb440f71b6ef40b5e641544f80f",
+    "title": "File:Haltern am See, Sythen, Quarzwerke, Werkzeughalle -- 2014 -- 4050-4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Sythen,_Quarzwerke,_Werkzeughalle_--_2014_--_4050-4.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 54430
+  },
+  {
+    "name": "room-233.jpg",
+    "hash": "6e68898523e998b265cf5c6014f9cbaffed701051675ac0a4e5f63be5f6f701d",
+    "title": "File:Haltern am See, Sythen, Werkzeughalle der Quarzwerke -- 2015 -- 4433.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Sythen,_Werkzeughalle_der_Quarzwerke_--_2015_--_4433.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 27234
+  },
+  {
+    "name": "room-234.jpg",
+    "hash": "d2f007ffa9560b93aece0f10c1a54a2e27ae224ae63facaba835aa7fbd9c0bb9",
+    "title": "File:Haltern am See, Sythen, Werkzeughalle der Quarzwerke -- 2015 -- 5012.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Sythen,_Werkzeughalle_der_Quarzwerke_--_2015_--_5012.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 52592
+  },
+  {
+    "name": "room-235.jpg",
+    "hash": "5852ee4280afa50354662186c96dd35a14ee6aa17ff3665d1e475e261fc3ab2b",
+    "title": "File:Heiligengrabe, Kloster Stift zum Heiligengrabe, Heiliggrabkapelle -- 2017 -- 0008-14.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Heiligengrabe,_Kloster_Stift_zum_Heiligengrabe,_Heiliggrabkapelle_--_2017_--_0008-14.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 73549
+  },
+  {
+    "name": "room-236.jpg",
+    "hash": "252f98b301c7d53f7ed6e261bdfe16513182ab931eed392ad3ee5cfd2cf3f264",
+    "title": "File:Heiligengrabe, Kloster Stift zum Heiligengrabe, Stiftskirche -- 2017 -- 9969.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Heiligengrabe,_Kloster_Stift_zum_Heiligengrabe,_Stiftskirche_--_2017_--_9969.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 41399
+  },
+  {
+    "name": "room-237.jpg",
+    "hash": "ce0868e371643e73ee82bfdf8189dc64df0a675f432f9c8fd015d84a8b423f6b",
+    "title": "File:Interior of Yarrabee Flats.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Yarrabee_Flats.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Yarabee F",
+    "bytes": 17168
+  },
+  {
+    "name": "room-238.jpg",
+    "hash": "55ecdd088f85e860409b8e3bc7096145cb3e4e93c59c0a22fce81d243d1d00e5",
+    "title": "File:Münster, St.-Paulus-Dom, Altarinsel -- 2019 -- 3815-9.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_St.-Paulus-Dom,_Altarinsel_--_2019_--_3815-9.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 47644
+  },
+  {
+    "name": "room-239.jpg",
+    "hash": "090e6a9d35e2a7c98309238f89b8ff68efcdfae337a7eb8aae77f929e7c04383",
+    "title": "File:Münster, St.-Paulus-Dom, nördliches Seitenschiff -- 2019 -- 3934-8.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_St.-Paulus-Dom,_n%C3%B6rdliches_Seitenschiff_--_2019_--_3934-8.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 59700
+  },
+  {
+    "name": "room-240.jpg",
+    "hash": "188b0c6d806235b30d881caac2f05df56ad569f20d3943cb0317a13bb7065f05",
+    "title": "File:Tübingen - Altstadt - Stiftskirche - Sakristei - Gewölbe mit Marien-Schlussstein - Detail.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:T%C3%BCbingen_-_Altstadt_-_Stiftskirche_-_Sakristei_-_Gew%C3%B6lbe_mit_Marien-Schlussstein_-_Detail.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Roman Eisele",
+    "bytes": 66293
+  },
+  {
+    "name": "room-241.jpg",
+    "hash": "ddba758fa08ac8473086aae48d4e4c9791a068c873b9d4431eac0989c084c859",
+    "title": "File:11 Moulting Flat by Husos.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:11_Moulting_Flat_by_Husos.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Husos arquitecturas",
+    "bytes": 42737
+  },
+  {
+    "name": "room-242.jpg",
+    "hash": "d58ec4e3841f6acd9094fcf4fb56c62d636ee332934700ea66def583c6d7b440",
+    "title": "File:A tabernacle in a Jer. (i.e., Jerusalem) Quarter of European Jews. Rehavia, Mr. Bassam's flat, interior LOC matpc.19886.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_tabernacle_in_a_Jer._(i.e.,_Jerusalem)_Quarter_of_European_Jews._Rehavia,_Mr._Bassam%27s_flat,_interior_LOC_matpc.19886.jpg",
+    "license": "Public domain",
+    "artist": "Matson Collection",
+    "bytes": 73139
+  },
+  {
+    "name": "room-243.jpg",
+    "hash": "3abc056571aa578b5fc1a900df8d64c721df537f1d24517031060ca8a8ba082b",
+    "title": "File:Brügge (B), St.-Salvator-Kathedrale -- 2018 -- 8559.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Br%C3%BCgge_(B),_St.-Salvator-Kathedrale_--_2018_--_8559.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 41930
+  },
+  {
+    "name": "room-244.jpg",
+    "hash": "e59f63cf8c74b6e4ff0c9425f61d89b15dd1e253ff7bfa9571de4b8a202dca38",
+    "title": "File:Dülmen, Dülmener Sommer, Open-Air-Konzert -- 2018 -- 9701-3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_D%C3%BClmener_Sommer,_Open-Air-Konzert_--_2018_--_9701-3.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 41849
+  },
+  {
+    "name": "room-245.jpg",
+    "hash": "e86256c5a463e7ddc3df20c6d96e1e5e11ed35bc9a2828d3c7260252ea168549",
+    "title": "File:Dülmen, Kirchspiel, VW 1303 -- 2017 -- 2279.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_VW_1303_--_2017_--_2279.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 53595
+  },
+  {
+    "name": "room-246.jpg",
+    "hash": "5cc94b1e9c51a91b2a0f827e70f6a1deeefccae97a31deffa86048af3cc8948a",
+    "title": "File:Eberbach - Hebert - Heiligkreuzkapelle - Innenansicht zum Dachstuhl (RQCD3332).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eberbach_-_Hebert_-_Heiligkreuzkapelle_-_Innenansicht_zum_Dachstuhl_(RQCD3332).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Roman Eisele",
+    "bytes": 69227
+  },
+  {
+    "name": "room-247.jpg",
+    "hash": "374deffa2384493a58942dca83e5bea4d4099e1269fd46e26570241a6607eaa5",
+    "title": "File:Flat in the suburbs, 1837.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flat_in_the_suburbs,_1837.jpg",
+    "license": "Public domain",
+    "artist": "Unknown authorUnknown author",
+    "bytes": 37953
+  },
+  {
+    "name": "room-248.jpg",
+    "hash": "02206c27ed76b6085c7b4ca3765188aad956205d75a034624681c6d9ea5945d9",
+    "title": "File:Flat tint colors... to dramatize you -- Odorless Six Star Flat-Tint (85487).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flat_tint_colors..._to_dramatize_you_--_Odorless_Six_Star_Flat-Tint_(85487).jpg",
+    "license": "Public domain",
+    "artist": "Tichnor Bros. Inc., Boston, Mass.",
+    "bytes": 52135
+  },
+  {
+    "name": "room-249.jpg",
+    "hash": "739217e2ba82528d650811700da9fb2bca8f0b7b275f74a005a26dff4c4141ca",
+    "title": "File:Kopenhagen (DK), Nyhavn -- 2017 -- 1711.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Nyhavn_--_2017_--_1711.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 93027
+  },
+  {
+    "name": "room-250.jpg",
+    "hash": "dfe1dcc91520151fec4a70b52ca5f6f873511a8c5ab2bd80600549527a86a54a",
+    "title": "File:Korfu (GR), Korfu, Alte Festung -- 2018 -- 1137.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Korfu_(GR),_Korfu,_Alte_Festung_--_2018_--_1137.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 13098
+  },
+  {
+    "name": "room-251.jpg",
+    "hash": "b8ce91a5f26ba66331ceb1e287be9e3cf53b8580fb40995f0893c2c2b39b164c",
+    "title": "File:Marbach a.N. - Altstadt - Alexanderkirche - Langhaus - Gewölbe 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Marbach_a.N._-_Altstadt_-_Alexanderkirche_-_Langhaus_-_Gew%C3%B6lbe_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Roman Eisele",
+    "bytes": 58840
+  },
+  {
+    "name": "room-252.jpg",
+    "hash": "b8d86287def88d8a8ea568c73a9727a2ef27d360a6af878cbeaccd374cf44dc7",
+    "title": "File:Münster, Freiherr-vom-Stein-Haus -- 2021 -- 9042-6.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Freiherr-vom-Stein-Haus_--_2021_--_9042-6.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 70153
+  },
+  {
+    "name": "room-253.jpg",
+    "hash": "d884e2d46676a6f1a1809416277695ca7cdb7ecd196506f24b73a0be9337b906",
+    "title": "File:Münster, WestLotto -- 2013 -- 3296.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_WestLotto_--_2013_--_3296.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 60369
+  },
+  {
+    "name": "room-254.jpg",
+    "hash": "2ed5635d9ccef30e914638f58e4994a6806729432e96f873ccea6276bb656bc2",
+    "title": "File:Münster, Westdeutsche Lotterie -- 2018 -- 0417.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Westdeutsche_Lotterie_--_2018_--_0417.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 29190
+  },
+  {
+    "name": "room-255.jpg",
+    "hash": "79d31423493238c42cd4f68e34d352307c4b119e62d02d9eabe75d6f2a13538d",
+    "title": "File:Neo Geo Pocket Flat Back Interior.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Neo_Geo_Pocket_Flat_Back_Interior.jpg",
+    "license": "Public domain",
+    "artist": "Evan-Amos",
+    "bytes": 22699
+  },
+  {
+    "name": "room-256.jpg",
+    "hash": "f03c37e352aada0f4332db8500a51334ef449f7ed32bff3d8513039c8399d7cb",
+    "title": "File:Neo Geo Pocket Flat Front Interior.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Neo_Geo_Pocket_Flat_Front_Interior.jpg",
+    "license": "Public domain",
+    "artist": "Evan-Amos",
+    "bytes": 37843
+  },
+  {
+    "name": "room-257.jpg",
+    "hash": "3b143b06dab04d6c9b74abb677b92872151439939f9b5c146978211bfdf392c5",
+    "title": "File:Panorama 360 of Basilique Saint-Patrick, Montreal, Quebec, Canada.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_360_of_Basilique_Saint-Patrick,_Montreal,_Quebec,_Canada.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Wilfredor",
+    "bytes": 59448
+  },
+  {
+    "name": "room-258.jpg",
+    "hash": "4bdcada0dda2ae606deae2e4742622e8ccfeea388c6a0221bfff98af04a0a4b7",
+    "title": "File:Paris, Eiffelturm, Teleskop -- 2014 -- 1272.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Paris,_Eiffelturm,_Teleskop_--_2014_--_1272.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 39691
+  },
+  {
+    "name": "room-259.jpg",
+    "hash": "d7034fc632b67b5b756c63ff837ab2ae3e5f99afd7911c4c5193b6bc2a27bc9d",
+    "title": "File:Schwäbisch Hall - Altstadt - St. Michael - Chor - Gewölbe (2).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Schw%C3%A4bisch_Hall_-_Altstadt_-_St._Michael_-_Chor_-_Gew%C3%B6lbe_(2).jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Roman Eisele",
+    "bytes": 63742
+  },
+  {
+    "name": "room-260.jpg",
+    "hash": "f0db2663c6d8404a1cbea2e07bd02d2b25915057f2aba42a388b2ecd3b174d2b",
+    "title": "File:Smelting tower interior – Panorama (Savva Zakharov via Poly Haven).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Smelting_tower_interior_%E2%80%93_Panorama_(Savva_Zakharov_via_Poly_Haven).jpg",
+    "license": "CC0",
+    "artist": "Savva Zakharov",
+    "bytes": 63563
+  },
+  {
+    "name": "room-262.jpg",
+    "hash": "8bc689916319ff2e59d9db367465174448b9f4e0818087ab0933fac150c66e10",
+    "title": "File:Speyer - Altstadt - Gedächtniskirche der Protestation - Erdgeschossfenster - Der zwölfjährige Jesus im Tempel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Speyer_-_Altstadt_-_Ged%C3%A4chtniskirche_der_Protestation_-_Erdgeschossfenster_-_Der_zw%C3%B6lfj%C3%A4hrige_Jesus_im_Tempel.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Roman Eisele",
+    "bytes": 66692
+  },
+  {
+    "name": "room-263.jpg",
+    "hash": "643d5208170e529803251c1e6987618ff8cc3438da314d5759bf8b5fa25972c8",
+    "title": "File:Tübingen - Altstadt - Stiftskirche - Chorgestühl - König David (weiches Licht).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:T%C3%BCbingen_-_Altstadt_-_Stiftskirche_-_Chorgest%C3%BChl_-_K%C3%B6nig_David_(weiches_Licht).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Roman Eisele",
+    "bytes": 39831
+  },
+  {
+    "name": "room-264.jpg",
+    "hash": "e58af47bea1effe5e68ed08b56b5a3424c9dba149cd01a8f310c50724819b1db",
+    "title": "File:Tübingen - Altstadt - Stiftskirche - Chorraum - Chorscheitelfenster unten.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:T%C3%BCbingen_-_Altstadt_-_Stiftskirche_-_Chorraum_-_Chorscheitelfenster_unten.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Roman Eisele",
+    "bytes": 93468
+  },
+  {
+    "name": "room-265.jpg",
+    "hash": "86e10b551efb47812f4d547999f03b16e7c27c71e16a48358d6a70bf19947d30",
+    "title": "File:Église Saint-Charles-Borromée de Québec.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Charles-Borrom%C3%A9e_de_Qu%C3%A9bec.jpg",
+    "license": "CC0",
+    "artist": "Wilfredor",
+    "bytes": 59332
+  },
+  {
+    "name": "room-267.jpg",
+    "hash": "2ad8277c0647b4762c13dfc61ae153edd082878fc03724e5e42396043a306580",
+    "title": "File:Bayerische Oberlandbahn Integral interior 1st class.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bayerische_Oberlandbahn_Integral_interior_1st_class.jpg",
+    "license": "Public domain",
+    "artist": "User:Mattes",
+    "bytes": 32248
+  },
+  {
+    "name": "room-268.jpg",
+    "hash": "eecc3092d4463df626263206ed50e723cd828fd6e82b767adca70a9422ce299f",
+    "title": "File:Camembert, Chicken & Bacon Flat Grill, The Coffee Club Carousel WA, 2026 (02).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Camembert,_Chicken_%26_Bacon_Flat_Grill,_The_Coffee_Club_Carousel_WA,_2026_(02).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Bahnfrend",
+    "bytes": 52524
+  },
+  {
+    "name": "room-270.jpg",
+    "hash": "a1716e5075217b8b949fbd14123e27bebdf7c36cc1f7214af10ab400e02ce039",
+    "title": "File:Diversion Dam and Deer Flat Embankments.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Diversion_Dam_and_Deer_Flat_Embankments.jpg",
+    "license": "Public domain",
+    "artist": "Glade Walker",
+    "bytes": 41219
+  },
+  {
+    "name": "room-271.jpg",
+    "hash": "058f04472796d0f4181882756ab726474ccde74a18b20c85c94e40a16c3e645c",
+    "title": "File:Dülmen, Heilig-Kreuz-Kirche, The Cast Whale Project -- 2022 -- 0624.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Heilig-Kreuz-Kirche,_The_Cast_Whale_Project_--_2022_--_0624.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "bytes": 24308
+  },
+  {
+    "name": "room-272.jpg",
+    "hash": "be30bb2be2bc4f317a9420b9e95e7281582a4337772685834e42908a961a902d",
+    "title": "File:Frenchman Flat Underground Garage 004.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Frenchman_Flat_Underground_Garage_004.jpg",
+    "license": "Public domain",
+    "artist": "National Nuclear Security Administration / Nevada Site Office",
+    "bytes": 28096
+  },
+  {
+    "name": "room-273.jpg",
+    "hash": "8f6cdeae4217d9100459ef928f3dba915deb51e51e30d112ceff8f9004d333fc",
+    "title": "File:Frenchman Flat Underground Garage 008.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Frenchman_Flat_Underground_Garage_008.jpg",
+    "license": "Public domain",
+    "artist": "National Nuclear Security Administration / Nevada Site Office",
+    "bytes": 25808
+  },
+  {
+    "name": "room-274.jpg",
+    "hash": "b914d76c848e13eea80064b31cee599eaeab77a258f04ba6ee1d5f0947399383",
+    "title": "File:HK SYP 西營盤 Sai Ying Pun 德輔道西 345 Des Voeux Road West FV duplex Flat 40A 40B Upton room interior January 2016 DSC 06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_345_Des_Voeux_Road_West_FV_duplex_Flat_40A_40B_Upton_room_interior_January_2016_DSC_06.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "HUONGCH RAITAOW woo",
+    "bytes": 28351
+  },
+  {
+    "name": "room-275.jpg",
+    "hash": "ca519016e670fc4a0021a467429384ad4632c3ce0a872fa81f63ea51c9bfd33c",
+    "title": "File:HK SYP 西營盤 Sai Ying Pun 德輔道西 345 Des Voeux Road West FV duplex Flat 40A 40B Upton room interior January 2016 DSC 13.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_%E5%BE%B7%E8%BC%94%E9%81%93%E8%A5%BF_345_Des_Voeux_Road_West_FV_duplex_Flat_40A_40B_Upton_room_interior_January_2016_DSC_13.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "HUONGCH RAITAOW woo",
+    "bytes": 14698
+  },
+  {
+    "name": "room-276.jpg",
+    "hash": "6f86f265b23a6af284bb5bcb4e64b3d86d23d002991636b1a3c6f01ff66a1fc2",
+    "title": "File:High Level Bridge, Edmonton, Alberta, 2026-09-27 03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:High_Level_Bridge,_Edmonton,_Alberta,_2026-09-27_03.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Chris Woodrich",
+    "bytes": 58054
+  },
+  {
+    "name": "room-278.jpg",
+    "hash": "3f8dadf1ed3a642c283022f7df3db2e8511b963a4c9e2235d8e4fc522007a0d1",
+    "title": "File:(Barcelona) Dining Room by Pere Torné Esquius - Museu Nacional d'Art de Catalunya.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:(Barcelona)_Dining_Room_by_Pere_Torn%C3%A9_Esquius_-_Museu_Nacional_d%27Art_de_Catalunya.jpg",
+    "license": "Public domain",
+    "artist": "Didier Descouens",
+    "bytes": 55780
+  },
+  {
+    "name": "room-279.jpg",
+    "hash": "50f211673f58974c2ee95d07eb3cc8ca688924a82c0151993250119f8470e2ca",
+    "title": "File:19th century Victorian living room, Auckland - 0825.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:19th_century_Victorian_living_room,_Auckland_-_0825.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Jorge Royan",
+    "bytes": 50835
+  },
+  {
+    "name": "room-280.jpg",
+    "hash": "21150e4c747f6d0406548d7e702e1accefacabb6327eb6cb6af06af6be9ca915",
+    "title": "File:Carrollton New Orleans Living Room - Dana Corner.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Carrollton_New_Orleans_Living_Room_-_Dana_Corner.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Infrogmation of New Orleans",
+    "bytes": 30903
+  },
+  {
+    "name": "room-281.jpg",
+    "hash": "87117d347497368f4a1da6bb14a85b845e4d488e1a16bb1df84264e561d340b7",
+    "title": "File:Coughton Court living room 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Coughton_Court_living_room_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tristan Surtel",
+    "bytes": 54925
+  },
+  {
+    "name": "room-283.jpg",
+    "hash": "0c7cadc055216293a840d6557fa2bcb6f0966b1a4eab11dddceffc36aeb1880a",
+    "title": "File:Hester Diamond Living Room 2 by Rachel Kaminsky.9.2020 03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hester_Diamond_Living_Room_2_by_Rachel_Kaminsky.9.2020_03.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Rachel Kaminsky",
+    "bytes": 37928
+  },
+  {
+    "name": "room-288.jpg",
+    "hash": "df683a2e6eafbf81739d5f07d4e264dbb41a8253aa5941c8832def6a5c3cacd8",
+    "title": "File:Interior of a house showing a kitchen and a woman seated in a living room (1564058).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_a_house_showing_a_kitchen_and_a_woman_seated_in_a_living_room_(1564058).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Geoff Charles",
+    "bytes": 35777
+  },
+  {
+    "name": "room-289.jpg",
+    "hash": "12e6c3d355dd8a5a032af1720a658ef7a67d2b2fd116e73c1b0eaabf0aec7de7",
+    "title": "File:Interior of a house showing a kitchen and a woman seated in a living room (1564059).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_a_house_showing_a_kitchen_and_a_woman_seated_in_a_living_room_(1564059).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Geoff Charles",
+    "bytes": 22317
+  },
+  {
+    "name": "room-290.jpg",
+    "hash": "8f6642a431eb39ef4144d5136a3ed9298ab0beec973031ce05031f8deacb8ad0",
+    "title": "File:Interior of a house showing a kitchen and a woman seated in a living room (1564061).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_a_house_showing_a_kitchen_and_a_woman_seated_in_a_living_room_(1564061).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Geoff Charles",
+    "bytes": 28850
+  },
+  {
+    "name": "room-291.jpg",
+    "hash": "43eab8fa6a00b6b4302ad4eb7d6f596dc8b0822f022612247ce1c269db09031c",
+    "title": "File:Interior of living room 01.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_living_room_01.JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "Andrey Korzun",
+    "bytes": 37867
+  },
+  {
+    "name": "room-292.jpg",
+    "hash": "c92f162605335015714470f353aa1b7a0b162a85e23018c1b8af21761512cc7d",
+    "title": "File:Living Room 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_2.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Deavmi",
+    "bytes": 38205
+  },
+  {
+    "name": "room-293.jpg",
+    "hash": "4d82fb2f46669093112ed6fa0920fd2825607990de7e5bbe7e7969684719d9d2",
+    "title": "File:Living Room Interior Designer - Picker Online.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_Interior_Designer_-_Picker_Online.jpg",
+    "license": "CC0",
+    "artist": "This is the CC0 Creative Commons Image taken from the Pixabay.",
+    "bytes": 26146
+  },
+  {
+    "name": "room-294.jpg",
+    "hash": "6ff690879a6146608295a2140fd7f257649a7cdad947b334cda589faf321122e",
+    "title": "File:Living Room Interior of Joglo Singodikoro.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_Interior_of_Joglo_Singodikoro.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Sam Hidayat",
+    "bytes": 46735
+  },
+  {
+    "name": "room-295.jpg",
+    "hash": "057d7019597e6ca3336e9058868e3862e4eaab8430a3b23f1a2d4104790c2168",
+    "title": "File:Living Room Interior of Joglo Suyadi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_Interior_of_Joglo_Suyadi.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Sam Hidayat",
+    "bytes": 47537
+  },
+  {
+    "name": "room-296.jpg",
+    "hash": "9aa8792d657b5f72c5f47346381f5261ad685453a82711b46d584462b4a00468",
+    "title": "File:Living Room Mid-City New Orleans.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_Mid-City_New_Orleans.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Bart Everson",
+    "bytes": 44734
+  },
+  {
+    "name": "room-297.jpg",
+    "hash": "03a68f61c60ef9046b84b072725bb8f888417eeb535042ab22a654806e7b49f0",
+    "title": "File:Living Room Sauer Beckmann Farm Texas 2023.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_Sauer_Beckmann_Farm_Texas_2023.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Larry D. Moore",
+    "bytes": 48367
+  },
+  {
+    "name": "room-298.jpg",
+    "hash": "39bd0fc7adb174e6650db996272c5aa81f6f00b0efe93cd34956951ec90eb505",
+    "title": "File:Living Room with Pooja Niche Interior Design in Kolkata by Estate Lookup Interiors.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_with_Pooja_Niche_Interior_Design_in_Kolkata_by_Estate_Lookup_Interiors.png",
+    "license": "CC0",
+    "artist": "Estate Lookup Interiors",
+    "bytes": 35698
+  },
+  {
+    "name": "room-299.jpg",
+    "hash": "96d753cd5d4d64c78c1f2f528a4f3c53536e1c4e7cc924b32e3f52f4f6eeb20f",
+    "title": "File:Living room interior, ca. 1910-1920 (33412923222).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_interior,_ca._1910-1920_(33412923222).jpg",
+    "license": "No restrictions",
+    "artist": "Fylkesarkivet i Sogn og Fjordane",
+    "bytes": 31832
+  },
+  {
+    "name": "room-300.jpg",
+    "hash": "6c97f5fd6acbf349828677d452fe497fea5c7978a2f3242e8f9415ed14b274df",
+    "title": "File:Living room of 34988 Crows Nest Drive, Sea Ranch-1397.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_of_34988_Crows_Nest_Drive,_Sea_Ranch-1397.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Frank Schulenburg",
+    "bytes": 46972
+  },
+  {
+    "name": "room-301.jpg",
+    "hash": "37899bc387765edb093dee243af8f54477b0cf14f3ff3b49ef3de6a65034aefd",
+    "title": "File:Living room of a typical rural house in northeast Brazil.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_of_a_typical_rural_house_in_northeast_Brazil.jpg",
+    "license": "CC0",
+    "artist": "Wilfredor",
+    "bytes": 74011
+  },
+  {
+    "name": "room-302.jpg",
+    "hash": "83133d5b0e32c00750636e27d4d7472b19301491a4894aa33fca31af3ecfcdc7",
+    "title": "File:Modern luxury living room with kitchen interior.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Modern_luxury_living_room_with_kitchen_interior.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Shixart1985",
+    "bytes": 33525
+  },
+  {
+    "name": "room-303.jpg",
+    "hash": "eb0c5a82326c4be2b9c1a9b2b7bc9c59dc40da2cddba56ba4392fa852b8c2577",
+    "title": "File:Moqueur Lane Living Room New Orleans 2016.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Moqueur_Lane_Living_Room_New_Orleans_2016.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Infrogmation of New Orleans",
+    "bytes": 32302
+  },
+  {
+    "name": "room-304.jpg",
+    "hash": "c4911e0726f7e73b3c5285a72cab6cddc361d2f3e0415e85540399427214a6be",
+    "title": "File:Pere Torné Esquius - Living Room Interior - Google Art Project.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pere_Torn%C3%A9_Esquius_-_Living_Room_Interior_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "artist": "\nPere Torné Esquius (1879 - 1936)   Born in Barcelona. Died in Flavancourt. Details on Google Art Project",
+    "bytes": 35887
+  },
+  {
+    "name": "room-305.jpg",
+    "hash": "b668b5b9cbfb5e78c110e35bdb3e7e853b7ab38f191e19932bea0edc955fad68",
+    "title": "File:Photographs of Hvitträsk’s Interior - Living Room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Photographs_of_Hvittr%C3%A4sk%E2%80%99s_Interior_-_Living_Room.jpg",
+    "license": "CC BY 4.0",
+    "artist": "\nMarkku Haverinen",
+    "bytes": 41655
+  },
+  {
+    "name": "room-306.jpg",
+    "hash": "10ebff9b9143cc6a810b9f52f0a27b9d8afc20a59f2439f99f91e9c18213b5ae",
+    "title": "File:19th century Victorian living room, Auckland - 0816.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:19th_century_Victorian_living_room,_Auckland_-_0816.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Jorge Royan",
+    "bytes": 48148
+  },
+  {
+    "name": "room-307.jpg",
+    "hash": "926f381cd18a4065b1deeb0630c5c87a75a6dc2f218200458aea210c0d025406",
+    "title": "File:Ceiling in living room of Palazzina di Caccia of Stupinigi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ceiling_in_living_room_of_Palazzina_di_Caccia_of_Stupinigi.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Paris Orlando",
+    "bytes": 77511
+  },
+  {
+    "name": "room-308.jpg",
+    "hash": "890cac275cdfe2aeeae32ed085c7ba7e9fe646da0280aaadbff3c3f443983b9c",
+    "title": "File:Coughton Court living room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Coughton_Court_living_room.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Tristan Surtel",
+    "bytes": 55596
+  },
+  {
+    "name": "room-309.jpg",
+    "hash": "89188cef8ace8ce17d30c1103ce5405696dfd9ccceb15f6d6779439536ca10d3",
+    "title": "File:Culloden Tower living room dome 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Culloden_Tower_living_room_dome_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kognos",
+    "bytes": 26216
+  },
+  {
+    "name": "room-310.jpg",
+    "hash": "148cba210383ae3395a54b16d0d602f9c336a46a3f88137b5ab8b8f8159a7cd2",
+    "title": "File:Culloden Tower living room fireplace face.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Culloden_Tower_living_room_fireplace_face.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kognos",
+    "bytes": 28164
+  },
+  {
+    "name": "room-311.jpg",
+    "hash": "9959ed3b151d33071703f9c600f8621c1bfd0ddbb3995c68be5cf402e6585ed5",
+    "title": "File:Frank Lloyd Wright - Spring Green, WI - Taliesin (Taliesin III - Living Room) (1).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Frank_Lloyd_Wright_-_Spring_Green,_WI_-_Taliesin_(Taliesin_III_-_Living_Room)_(1).jpg",
+    "license": "CC BY 4.0",
+    "artist": "Bmzuckerman",
+    "bytes": 39488
+  },
+  {
+    "name": "room-312.jpg",
+    "hash": "6734a4e009f6ad5bffa359535c68f01b380159def1875fa426750ef7edc14a16",
+    "title": "File:Frank Lloyd Wright - Spring Green, WI - Taliesin (Taliesin III - Living Room) (2).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Frank_Lloyd_Wright_-_Spring_Green,_WI_-_Taliesin_(Taliesin_III_-_Living_Room)_(2).jpg",
+    "license": "CC BY 4.0",
+    "artist": "Bmzuckerman",
+    "bytes": 42371
+  },
+  {
+    "name": "room-313.jpg",
+    "hash": "77d511472c1b15aaee1239dcf7d7cd7e42d8645dd7945dae5270813b51e413c4",
+    "title": "File:Glenmont, interior, second floor, Family Living Room, living and sitting room, facing windows. (d575674ae559458d9bd079cc8f47d5c9).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Glenmont,_interior,_second_floor,_Family_Living_Room,_living_and_sitting_room,_facing_windows._(d575674ae559458d9bd079cc8f47d5c9).jpg",
+    "license": "Public domain",
+    "artist": "\nUnknown authorUnknown author",
+    "bytes": 73626
+  },
+  {
+    "name": "room-314.jpg",
+    "hash": "4dfbd826327e7709351918a34c3f45067c4b6db96506a41bf6211503e24c8d92",
+    "title": "File:HK 銅鑼灣 CWB 宜家家居 IKEA shop living room interior design July 2017 IX1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HK_%E9%8A%85%E9%91%BC%E7%81%A3_CWB_%E5%AE%9C%E5%AE%B6%E5%AE%B6%E5%B1%85_IKEA_shop_living_room_interior_design_July_2017_IX1.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Ausi TCHEm Lamiw",
+    "bytes": 34869
+  },
+  {
+    "name": "room-316.jpg",
+    "hash": "865f2cf5548e781c3df930fc3db831ad088e22b4503df921f5a8716b82ed5e8f",
+    "title": "File:Interior of a house showing a kitchen and a woman seated in a living room (1564060).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_of_a_house_showing_a_kitchen_and_a_woman_seated_in_a_living_room_(1564060).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Geoff Charles",
+    "bytes": 24266
+  },
+  {
+    "name": "room-318.jpg",
+    "hash": "9f0bf8fcd869a6847ce67055f7708669305a76ba4375c7c33ccbb621b3a891af",
+    "title": "File:Knut A. Aaning Living room interior ca. 1900-1922..jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Knut_A._Aaning_Living_room_interior_ca._1900-1922..jpg",
+    "license": "Public domain",
+    "artist": "Fylkesarkivet i Sogn og Fjordane",
+    "bytes": 33181
+  },
+  {
+    "name": "room-319.jpg",
+    "hash": "41e49c705438c15dd6dce58ae4633a000bcac9fe491ac8a210b8d8d6aecf7a58",
+    "title": "File:LVG House Living Room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:LVG_House_Living_Room.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "7moxy7",
+    "bytes": 41730
+  },
+  {
+    "name": "room-320.jpg",
+    "hash": "a833713e01859b411204dbb19297f654806c40cd642cdc8055016eb8114454a4",
+    "title": "File:Living Room, Green Gables (3640354830).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room,_Green_Gables_(3640354830).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "CP Hoffman from Washington, DC, United States",
+    "bytes": 34173
+  },
+  {
+    "name": "room-321.jpg",
+    "hash": "3affc10204bca096de35822c4dd504522eb012a087680a7633840e80e1137602",
+    "title": "File:Living Room (6950338449).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_(6950338449).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Martin Cathrae from Charlottetown, PE, Canada",
+    "bytes": 46119
+  },
+  {
+    "name": "room-322.jpg",
+    "hash": "1aac4c7c3c9c81eea114247a07ddfec7650758087c3d7491a9c5714fd1fb88f4",
+    "title": "File:Living Room (7855997098).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_(7855997098).jpg",
+    "license": "CC BY 2.0",
+    "artist": "Ozzy Delaney",
+    "bytes": 52273
+  },
+  {
+    "name": "room-323.jpg",
+    "hash": "d1478ea1ef96abc1c9a9cf189a06f4904981403b08d1301a079037ad509e93d6",
+    "title": "File:Living Room - Day Trip to New Orleans April 2024.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_-_Day_Trip_to_New_Orleans_April_2024.jpg",
+    "license": "Public domain",
+    "artist": "abbeyprivate",
+    "bytes": 32659
+  },
+  {
+    "name": "room-324.jpg",
+    "hash": "a7767c66757016ddc71fc07039f6c1b478e813af869f833d524ea49b9dd3972c",
+    "title": "File:Living room (Unsplash).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg",
+    "license": "CC0",
+    "artist": "Jarosław Ceborski jarson",
+    "bytes": 33264
+  },
+  {
+    "name": "room-325.jpg",
+    "hash": "56781594f1581f2edee084ac01f5960a5892d28e44f36dd5ccc9cb6c103eb24c",
+    "title": "File:Living room interior (SM 9758z).png",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_interior_(SM_9758z).png",
+    "license": "PDM-owner",
+    "artist": "Carl Theodor Reiffenstein",
+    "bytes": 15900
+  },
+  {
+    "name": "room-326.jpg",
+    "hash": "3001cf0581859a4992eaab48a7be9dff141c30122fa48e7854a41b509d9dcc75",
+    "title": "File:Living room interior ca 1910-1920 (4598352868).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room_interior_ca_1910-1920_(4598352868).jpg",
+    "license": "No restrictions",
+    "artist": "Fylkesarkivet i Sogn og Fjordane",
+    "bytes": 41295
+  },
+  {
+    "name": "room-327.jpg",
+    "hash": "a307b311785ef9baf9a30449bed3ad0348c3a8987c2370e84ac3375dcc131d6a",
+    "title": "File:Louis Penfield House Living Room 4.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Louis_Penfield_House_Living_Room_4.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Stilfehler",
+    "bytes": 58048
+  },
+  {
+    "name": "room-328.jpg",
+    "hash": "24b04818c339af26bef84766c4c17a59d785e728fbd75cbd05a609a70b2ce482",
+    "title": "File:Louis Penfield House Living Room 5.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Louis_Penfield_House_Living_Room_5.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Stilfehler",
+    "bytes": 49055
+  },
+  {
+    "name": "room-329.jpg",
+    "hash": "bf3dfdd88bf3941fa051d92f5db5ebd4f234fc7ee8ce9f75f5b05bc3966cdfef",
+    "title": "File:Nathan Cobb Cottage - Interior 2nd Floor Loft Looking Down to Living Room - photograph ca. 2021.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nathan_Cobb_Cottage_-_Interior_2nd_Floor_Loft_Looking_Down_to_Living_Room_-_photograph_ca._2021.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Happy-J",
+    "bytes": 39622
+  },
+  {
+    "name": "room-330.jpg",
+    "hash": "684a4067aa2f9aece52be935aaf07f713235b3b5f9608e8865317fb968c886d2",
+    "title": "File:Orange living room at Winchester Mystery House.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Orange_living_room_at_Winchester_Mystery_House.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Sgerbic",
+    "bytes": 49641
+  },
+  {
+    "name": "room-331.jpg",
+    "hash": "9208da781f94c75c9ad4c1d631f028d1cd1e4237ce32c46168454039de509b73",
+    "title": "File:Pittock Mansion (gatehouse living room) (2026).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pittock_Mansion_(gatehouse_living_room)_(2026).jpg",
+    "license": "CC0",
+    "artist": "ProfReader",
+    "bytes": 38431
+  },
+  {
+    "name": "room-332.jpg",
+    "hash": "a62d9882d9cb67d0c788ae095db37a1deb3a6d0b09e60eac7a96cc5ad6c9f009",
+    "title": "File:S. Tolstoi - Interior of a Man's Living Room - Google Art Project.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:S._Tolstoi_-_Interior_of_a_Man%27s_Living_Room_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "artist": "\nS. Tolstoi (1850 - 1899)",
+    "bytes": 53342
+  },
+  {
+    "name": "room-334.jpg",
+    "hash": "aadc0b53780008aa754a840f43600fb2aa19c6d788ea7e58af675670a36e77ee",
+    "title": "File:Cozy cabin living room with wooden interior.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cozy_cabin_living_room_with_wooden_interior.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Shixart1985",
+    "bytes": 47129
+  },
+  {
+    "name": "room-335.jpg",
+    "hash": "27ee5649dfda47e121a7abc70f8a2868381ed856d3382e7172640e5bc65b3b73",
+    "title": "File:Gordon House living room interior 2007-12-23 16-02-26 0108.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gordon_House_living_room_interior_2007-12-23_16-02-26_0108.jpeg",
+    "license": "CC BY-SA 4.0",
+    "artist": "EncMstr",
+    "bytes": 40525
+  },
+  {
+    "name": "room-336.jpg",
+    "hash": "c15e38e93a546091d0509294d727b13abc7ff08ffd33f9d8ceb7ff6114ede1b6",
+    "title": "File:Home interior, living room furniture LCCN2016825250.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Home_interior,_living_room_furniture_LCCN2016825250.jpg",
+    "license": "Public domain",
+    "artist": "National Photo Company Collection",
+    "bytes": 53457
+  },
+  {
+    "name": "room-337.jpg",
+    "hash": "2c2a5159519ea8eeba0ee8d14bc6198ffda6d44506aa6e52c59c0deb6424941f",
+    "title": "File:Interior, living room, family Fortepan 60522.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior,_living_room,_family_Fortepan_60522.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "FOTO:Fortepan — ID 60522: Adományozó/Donor: Gárdos György. archive copy at the Wayback Machine",
+    "bytes": 46958
+  },
+  {
+    "name": "room-339.jpg",
+    "hash": "26aa53990814ece1d642dc063b1369a9bff49595a6588bec2695c656d027ce29",
+    "title": "File:Large Living Room of Shilin Official Residence 02 20250723.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Large_Living_Room_of_Shilin_Official_Residence_02_20250723.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "阿道",
+    "bytes": 43411
+  },
+  {
+    "name": "room-340.jpg",
+    "hash": "0e70d1d8c9efc6b786a2a2202475716059194028594b03c811e3da4e3ab1f869",
+    "title": "File:Large Living Room of Shilin Official Residence 06 20250723.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Large_Living_Room_of_Shilin_Official_Residence_06_20250723.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "阿道",
+    "bytes": 41977
+  },
+  {
+    "name": "room-341.jpg",
+    "hash": "13553a8ee0b3e566cc05a11abee4c408e7c63e200e367cfcda35c3220acf902b",
+    "title": "File:Large Living Room of Shilin Official Residence 07 20250723.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Large_Living_Room_of_Shilin_Official_Residence_07_20250723.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "阿道",
+    "bytes": 54044
+  },
+  {
+    "name": "room-342.jpg",
+    "hash": "21d5914608e4d0aab8008d180cf5eca2846963cf7df43d912aaf0d3be1224fc2",
+    "title": "File:Living room, interior, couple, bookshelf, drinking Fortepan 60521.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_room,_interior,_couple,_bookshelf,_drinking_Fortepan_60521.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "FOTO:Fortepan — ID 60521: Adományozó/Donor: Gárdos György. archive copy at the Wayback Machine",
+    "bytes": 51467
+  },
+  {
+    "name": "room-343.jpg",
+    "hash": "361690f77743f8c32138873e9a33e0161f40d7b85dc59cf05b33053bdde7717b",
+    "title": "File:Lochkelden 16 - living room detail.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lochkelden_16_-_living_room_detail.jpg",
+    "license": "CC BY 4.0",
+    "artist": "Joe Mabel",
+    "bytes": 28740
+  },
+  {
+    "name": "room-344.jpg",
+    "hash": "331fd4051c9bc6429d95b6357d828036096c67011595e2a9e0d6e9331ffcf2a1",
+    "title": "File:Louis Penfield House Living Room West&North.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Louis_Penfield_House_Living_Room_West%26North.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Stilfehler",
+    "bytes": 56092
+  },
+  {
+    "name": "room-345.jpg",
+    "hash": "6142fd7c44ac71b5d79935e0ac0de8294c2cfced18b7281c0054e98d805ae9e3",
+    "title": "File:Modern living room with large windows showing view of trees and lake in daylight.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Modern_living_room_with_large_windows_showing_view_of_trees_and_lake_in_daylight.jpg",
+    "license": "CC BY 2.0",
+    "artist": "Shixart1985",
+    "bytes": 38658
+  },
+  {
+    "name": "room-347.jpg",
+    "hash": "52750f51246dd32e6d981c9bdbc2de417d2999cca4aafbe9bbbe63b3fbf61086",
+    "title": "File:Small Living Room of Shilin Official Residence 20250723.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Small_Living_Room_of_Shilin_Official_Residence_20250723.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "阿道",
+    "bytes": 32726
+  },
+  {
+    "name": "room-348.jpg",
+    "hash": "aa03792ee423334610fa5ae69242940ccf081623f23fa6f666bfe1f26212baa9",
+    "title": "File:Dickens-living-room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dickens-living-room.jpg",
+    "license": "Public domain",
+    "artist": "Jack1956 (talk) 11:01, 27 October 2008 (UTC)",
+    "bytes": 41658
+  },
+  {
+    "name": "room-349.jpg",
+    "hash": "151fdfa4d4c3e79d8fc9ce1401eac872e6a9ebe4719d81119d7f2d02b85d3d70",
+    "title": "File:Embraer Lineage 1000 interior living room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Embraer_Lineage_1000_interior_living_room.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "JetRequest.com",
+    "bytes": 27589
+  },
+  {
+    "name": "room-351.jpg",
+    "hash": "e3374d8b1040d31fdf209bf40d664a7f6f9b46e22ed3ba983fa347fe536400a2",
+    "title": "File:Funchal, Museu Quinta das Cruzes (living room).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Funchal,_Museu_Quinta_das_Cruzes_(living_room).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dr. Thomas Liptak",
+    "bytes": 50376
+  },
+  {
+    "name": "room-352.jpg",
+    "hash": "237b7ecbbb5657d7e508e2dcfc8ac6155f0317208d4d741390ead6298770ab10",
+    "title": "File:Hoarding living room.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hoarding_living_room.jpg",
+    "license": "CC BY 3.0",
+    "artist": "Shadwwulf at English Wikipedia",
+    "bytes": 47442
+  },
+  {
+    "name": "room-353.jpg",
+    "hash": "17585a9e9837c83c6a461b0ecfc3e7bc783172c7db63f8ba1184f902a48bfb92",
+    "title": "File:Interior view of a living room, circa 1900 ATLIB 311320.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Interior_view_of_a_living_room,_circa_1900_ATLIB_311320.png",
+    "license": "Public domain",
+    "artist": "Godber, Albert Percy, 1875-1949",
+    "bytes": 50820
+  },
+  {
+    "name": "room-354.jpg",
+    "hash": "bc29857b81152c9b8c1e110f35fb2acae735b36ada11aa69edc1695feef9fbab",
+    "title": "File:Knaut-Rhuland House interior, Living room - Lunenburg, Nova Scotia, Canada.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Knaut-Rhuland_House_interior,_Living_room_-_Lunenburg,_Nova_Scotia,_Canada.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Marc-Lautenbacher",
+    "bytes": 44720
+  },
+  {
+    "name": "room-355.jpg",
+    "hash": "b3defc708dfc53709173c55a9e2006a228f291069f76dbaccca2e794e7ec0235",
+    "title": "File:Large Living Room of Shilin Official Residence 01 20250723.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Large_Living_Room_of_Shilin_Official_Residence_01_20250723.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "阿道",
+    "bytes": 36428
+  },
+  {
+    "name": "room-356.jpg",
+    "hash": "ad26b29015c0e4625499fe67784628acdb25bb143c62e7070c11e49d18c0d59e",
+    "title": "File:Large Living Room of Shilin Official Residence 03 20250723.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Large_Living_Room_of_Shilin_Official_Residence_03_20250723.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "阿道",
+    "bytes": 47602
+  },
+  {
+    "name": "room-357.jpg",
+    "hash": "51a0f515234156c7dfcb849366e788a958f85385735739cf33d9bb085c059dd4",
+    "title": "File:Large Living Room of Shilin Official Residence 05 20250723.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Large_Living_Room_of_Shilin_Official_Residence_05_20250723.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "阿道",
+    "bytes": 36749
+  },
+  {
+    "name": "room-358.jpg",
+    "hash": "9c1ce79f5600931d029d1560b686472c9fc0030ea89e2e05cbe20b4dddb4af25",
+    "title": "File:Living Room (2467044968).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_(2467044968).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Mack Male from Edmonton, AB, Canada",
+    "bytes": 33778
+  },
+  {
+    "name": "room-360.jpg",
+    "hash": "d1631717e013e72e3ceb3afacb244728bb1812d22a80452ef2090c4532a5cee9",
+    "title": "File:Living Room (8697519959).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Room_(8697519959).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "William J Sisti from Morristown, NJ, USA",
+    "bytes": 32334
+  }
+]

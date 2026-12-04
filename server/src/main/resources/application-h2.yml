@@ -1,0 +1,15 @@
+# 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27
+# H2 备用运行方式：mvn spring-boot:run -Dspring-boot.run.profiles=h2
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/yueju;MODE=MySQL;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+      encoding: UTF-8
+      continue-on-error: false

@@ -1,5 +1,23 @@
--- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
--- 悦居 · 大连租房平台 数据库结构（H2 MySQL 兼容模式 / MySQL 8 通用）
+-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27
+-- 悦居 · 全国租房平台 数据库结构（H2 MySQL 兼容模式 / MySQL 8 通用）
+CREATE TABLE IF NOT EXISTS city (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(20) NOT NULL UNIQUE,
+    name VARCHAR(40) NOT NULL,
+    pinyin VARCHAR(40),
+    province VARCHAR(40),
+    region VARCHAR(20),
+    tier VARCHAR(10),
+    lat DECIMAL(10,6),
+    lng DECIMAL(10,6),
+    districts VARCHAR(500),
+    hot TINYINT DEFAULT 0,
+    cover_img VARCHAR(255),
+    intro VARCHAR(500),
+    status TINYINT DEFAULT 1,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS admin (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
@@ -30,8 +48,11 @@ CREATE TABLE IF NOT EXISTS house_type (
 CREATE TABLE IF NOT EXISTS house (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     type_id BIGINT NOT NULL,
+    community_id BIGINT,
+    agent_id BIGINT,
     title VARCHAR(120) NOT NULL,
     subtitle VARCHAR(180),
+    city_code VARCHAR(20) DEFAULT 'dalian',
     district VARCHAR(40) NOT NULL,
     street VARCHAR(60),
     address VARCHAR(200),
@@ -56,6 +77,9 @@ CREATE TABLE IF NOT EXISTS house (
     highlights VARCHAR(500),
     lat DECIMAL(10,6),
     lng DECIMAL(10,6),
+    elevator TINYINT DEFAULT 1,
+    view_count INT DEFAULT 0,
+    available_date DATE,
     status TINYINT DEFAULT 1,
     featured TINYINT DEFAULT 0,
     publish_time DATE,
@@ -178,8 +202,88 @@ CREATE TABLE IF NOT EXISTS poi (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(60) NOT NULL,
     type VARCHAR(20),
+    city_code VARCHAR(20) DEFAULT 'dalian',
     district VARCHAR(40),
     lat DECIMAL(10,6),
     lng DECIMAL(10,6),
     remark VARCHAR(200)
+);
+
+CREATE TABLE IF NOT EXISTS community (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(60) NOT NULL UNIQUE,
+    city_code VARCHAR(20) DEFAULT 'dalian',
+    district VARCHAR(40) NOT NULL,
+    area VARCHAR(60),
+    address VARCHAR(200),
+    build_year INT,
+    building_count INT,
+    household_count INT,
+    green_rate DECIMAL(4,1),
+    parking_rate DECIMAL(4,1),
+    property_fee DECIMAL(5,2),
+    developer VARCHAR(100),
+    property_company VARCHAR(100),
+    avg_unit_price INT,
+    rent_avg INT,
+    metro_line VARCHAR(30),
+    metro_station VARCHAR(50),
+    metro_distance INT,
+    tags VARCHAR(255),
+    cover_img VARCHAR(255),
+    intro TEXT,
+    lat DECIMAL(10,6),
+    lng DECIMAL(10,6),
+    status TINYINT DEFAULT 1,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS agent (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(40) NOT NULL,
+    phone VARCHAR(20),
+    agency VARCHAR(80),
+    title VARCHAR(40),
+    city_code VARCHAR(20) DEFAULT 'dalian',
+    district VARCHAR(40),
+    years INT DEFAULT 1,
+    deals INT DEFAULT 0,
+    rating DECIMAL(3,1) DEFAULT 5.0,
+    tags VARCHAR(255),
+    intro VARCHAR(500),
+    status TINYINT DEFAULT 1,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS article (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(150) NOT NULL,
+    category VARCHAR(30) NOT NULL,
+    city_code VARCHAR(20) DEFAULT 'dalian',
+    cover_img VARCHAR(255),
+    summary VARCHAR(500),
+    content TEXT,
+    author VARCHAR(40),
+    views INT DEFAULT 0,
+    tags VARCHAR(255),
+    publish_time DATE,
+    status TINYINT DEFAULT 1,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS market_stat (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    city_code VARCHAR(20) DEFAULT 'dalian',
+    district VARCHAR(40) NOT NULL,
+    month VARCHAR(7) NOT NULL,
+    avg_unit_price INT,
+    rent_avg INT,
+    listing_count INT DEFAULT 0,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (district, month)
+);
+
+CREATE TABLE IF NOT EXISTS seed_meta (
+    seed_key VARCHAR(40) PRIMARY KEY,
+    applied_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

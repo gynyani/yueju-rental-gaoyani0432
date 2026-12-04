@@ -6,9 +6,13 @@ package com.yueju.service;
 
 import com.yueju.common.BusinessException;
 import com.yueju.common.PageResult;
+import com.yueju.model.Agent;
+import com.yueju.model.Community;
 import com.yueju.model.House;
 import com.yueju.model.HouseType;
+import com.yueju.model.Poi;
 import com.yueju.repository.BusinessRepository;
+import com.yueju.repository.CatalogRepository;
 import com.yueju.repository.HouseRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +20,7 @@ import javax.servlet.http.HttpServletRequest;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,19 +30,29 @@ public class HouseService {
 
     private final HouseRepository houseRepository;
     private final BusinessRepository businessRepository;
+    private final CatalogRepository catalogRepository;
     private final LogService logService;
 
-    public HouseService(HouseRepository houseRepository, BusinessRepository businessRepository, LogService logService) {
+    public HouseService(HouseRepository houseRepository, BusinessRepository businessRepository,
+                        CatalogRepository catalogRepository, LogService logService) {
         this.houseRepository = houseRepository;
         this.businessRepository = businessRepository;
+        this.catalogRepository = catalogRepository;
         this.logService = logService;
     }
 
-    public PageResult<House> portalPage(String keyword, String district, Integer roomCount,
+    public PageResult<House> portalPage(String city, String keyword, String district, Integer roomCount,
                                         Integer minRent, Integer maxRent, String metro, String tag,
-                                        Long typeId, String sort, long pageNum, long pageSize) {
-        return houseRepository.page(keyword, district, roomCount, minRent, maxRent, metro, tag,
-                typeId, House.STATUS_ONLINE, sort, pageNum, Math.min(pageSize, 24));
+                                        Long typeId, Long communityId, String orientation,
+                                        String decoration, Integer elevator, String sort,
+                                        long pageNum, long pageSize) {
+        return houseRepository.searchPage(city, keyword, district, roomCount, minRent, maxRent, metro, tag,
+                typeId, communityId, orientation, decoration, elevator, sort, pageNum, Math.min(pageSize, 24));
+    }
+
+    public Map<String, Object> portalDetail(Long id, Long userId) {
+        houseRepository.incrementView(id);
+        return detail(id, userId);
     }
 
     public Map<String, Object> detail(Long id, Long userId) {
@@ -53,11 +68,62 @@ public class HouseService {
         result.put("comments", businessRepository.commentsByHouse(id));
         result.put("avgScore", businessRepository.avgCommentScore(id));
         result.put("favorite", userId != null && businessRepository.existsFavorite(userId, id));
-        result.put("similar", houseRepository.findSimilar(id, house.getDistrict(), house.getMonthlyRent(), 3));
-        result.put("prev", houseRepository.findNeighbor(id, false));
-        result.put("next", houseRepository.findNeighbor(id, true));
+        result.put("similar", houseRepository.findSimilar(id, house.getCityCode(), house.getDistrict(), house.getMonthlyRent(), 3));
+        result.put("prev", houseRepository.findNeighbor(id, house.getCityCode(), false));
+        result.put("next", houseRepository.findNeighbor(id, house.getCityCode(), true));
         result.put("gallery", splitGallery(house.getGallery()));
+        Community community = house.getCommunityId() == null ? null : catalogRepository.findCommunity(house.getCommunityId());
+        Agent agent = house.getAgentId() == null ? null : catalogRepository.findAgent(house.getAgentId());
+        result.put("community", community);
+        result.put("agent", agent);
+        result.put("nearby", nearbyGroups(house));
         return result;
+    }
+
+    private Map<String, List<Map<String, Object>>> nearbyGroups(House house) {
+        Map<String, List<Map<String, Object>>> groups = new LinkedHashMap<>();
+        List<Poi> pois = houseRepository.listPois();
+        List<Map<String, Object>> items = new ArrayList<>();
+        for (Poi poi : pois) {
+            if (house.getDistrict() != null && poi.getDistrict() != null
+                    && !house.getDistrict().equals(poi.getDistrict())) {
+                continue;
+            }
+            if (distanceKm(house, poi) > 30) {
+                continue;
+            }
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("name", poi.getName());
+            item.put("type", poi.getType());
+            item.put("remark", poi.getRemark());
+            item.put("distance", distanceKm(house, poi));
+            item.put("lat", poi.getLat());
+            item.put("lng", poi.getLng());
+            items.add(item);
+        }
+        items.sort(Comparator.comparingDouble(item -> (Double) item.get("distance")));
+        for (Map<String, Object> item : items) {
+            String type = String.valueOf(item.get("type"));
+            List<Map<String, Object>> group = groups.computeIfAbsent(type, key -> new ArrayList<>());
+            if (group.size() < 4) {
+                group.add(item);
+            }
+        }
+        return groups;
+    }
+
+    private double distanceKm(House house, Poi poi) {
+        if (house.getLat() == null || poi.getLat() == null) {
+            return 9.9;
+        }
+        double lat1 = Math.toRadians(house.getLat().doubleValue());
+        double lat2 = Math.toRadians(poi.getLat().doubleValue());
+        double dLat = lat2 - lat1;
+        double dLng = Math.toRadians(poi.getLng().doubleValue() - house.getLng().doubleValue());
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+                + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        double km = 6371 * 2 * Math.asin(Math.sqrt(a));
+        return Math.round(km * 10) / 10.0;
     }
 
     public List<String> splitGallery(String gallery) {
@@ -68,25 +134,29 @@ public class HouseService {
     }
 
     public Map<String, Object> homeData() {
+        return homeData(null);
+    }
+
+    public Map<String, Object> homeData(String city) {
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("featured", houseRepository.findFeatured(6));
-        List<Map<String, Object>> districts = houseRepository.districtDistribution();
+        result.put("featured", houseRepository.findFeatured(6, city));
+        List<Map<String, Object>> districts = houseRepository.districtDistribution(city);
         result.put("districts", districts);
         Map<String, Object> stats = new LinkedHashMap<>();
-        stats.put("onlineHouses", houseRepository.countOnline());
+        stats.put("onlineHouses", houseRepository.countOnline(city));
         stats.put("districts", districts.size());
-        stats.put("avgRent", houseRepository.avgRent());
+        stats.put("avgRent", houseRepository.avgRent(city));
         stats.put("favorites", businessRepository.totalFavorites());
         result.put("stats", stats);
         result.put("types", houseRepository.listTypes());
         return result;
     }
 
-    public PageResult<House> adminPage(String keyword, String district, Integer roomCount, Integer minRent,
+    public PageResult<House> adminPage(String keyword, String city, String district, Integer roomCount, Integer minRent,
                                       Integer maxRent, Long typeId, Integer status, String sort,
                                       long pageNum, long pageSize) {
-        return houseRepository.page(keyword, district, roomCount, minRent, maxRent, null, null,
-                typeId, status, sort, pageNum, pageSize);
+        return houseRepository.page(keyword, city, district, roomCount, minRent, maxRent, null, null,
+                typeId, null, null, null, null, status, sort, pageNum, pageSize);
     }
 
     public House save(House house, Long adminId, HttpServletRequest request) {
@@ -170,6 +240,14 @@ public class HouseService {
 
     public List<HouseType> listTypes() {
         return houseRepository.listTypes();
+    }
+
+    public Map<String, Object> filterOptions() {
+        return filterOptions(null);
+    }
+
+    public Map<String, Object> filterOptions(String city) {
+        return houseRepository.filterOptions(city);
     }
 
     public HouseType saveType(HouseType type, Long adminId, HttpServletRequest request) {

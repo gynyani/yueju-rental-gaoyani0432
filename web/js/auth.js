@@ -49,7 +49,7 @@
           username.value = 'zhangsan';
           password.value = '123456';
         }
-        YJ.ui.toast('演示账号已填入，点击登录即可');
+        YJ.ui.toast('账号已填入，点击登录即可');
       });
     });
 
@@ -136,7 +136,7 @@
         return;
       }
       if (!document.getElementById('agreeTerms').checked) {
-        YJ.ui.toast('请先阅读并同意演示项目说明', 'error');
+        YJ.ui.toast('请先阅读并同意用户服务说明', 'error');
         return;
       }
       submit.classList.add('is-loading');

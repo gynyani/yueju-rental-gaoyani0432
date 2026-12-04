@@ -12,6 +12,7 @@ import com.yueju.ai.copy.ListingCopyService;
 import com.yueju.ai.insight.ReviewInsightService;
 import com.yueju.ai.prompt.PromptLibrary;
 import com.yueju.ai.rag.KnowledgeRetriever;
+import com.yueju.ai.vision.VisionInspectionService;
 import com.yueju.common.Result;
 import com.yueju.config.AuthInterceptor;
 import com.yueju.config.LlmProperties;
@@ -37,6 +38,7 @@ public class AiController {
     private final ListingCopyService listingCopyService;
     private final PromptLibrary promptLibrary;
     private final KnowledgeRetriever knowledgeRetriever;
+    private final VisionInspectionService visionInspectionService;
     private final LlmProperties llmProperties;
     private final ThreadPoolTaskExecutor aiExecutor;
     private final ObjectMapper objectMapper;
@@ -44,6 +46,7 @@ public class AiController {
     public AiController(AdvisorAgentService advisorAgentService, ContractReviewService contractReviewService,
                         ReviewInsightService reviewInsightService, ListingCopyService listingCopyService,
                         PromptLibrary promptLibrary, KnowledgeRetriever knowledgeRetriever,
+                        VisionInspectionService visionInspectionService,
                         LlmProperties llmProperties,
                         @Qualifier("aiExecutor") ThreadPoolTaskExecutor aiExecutor,
                         ObjectMapper objectMapper) {
@@ -53,6 +56,7 @@ public class AiController {
         this.listingCopyService = listingCopyService;
         this.promptLibrary = promptLibrary;
         this.knowledgeRetriever = knowledgeRetriever;
+        this.visionInspectionService = visionInspectionService;
         this.llmProperties = llmProperties;
         this.aiExecutor = aiExecutor;
         this.objectMapper = objectMapper;
@@ -67,8 +71,19 @@ public class AiController {
         result.put("baseUrl", llmProperties.getBaseUrl());
         result.put("promptVersions", promptLibrary.versions());
         result.put("knowledgeChunks", knowledgeRetriever.count());
-        result.put("features", new String[]{"advisor", "contract", "insight", "copy"});
+        result.put("visionModel", llmProperties.getVisionModel());
+        result.put("visionFallbackModel", llmProperties.getVisionFallbackModel());
+        result.put("capability", "text + image understanding (Qwen3-Omni / Qwen3-VL)");
+        result.put("features", new String[]{"advisor", "contract", "insight", "copy", "vision"});
         return Result.ok(result);
+    }
+
+    @PostMapping("/ai/vision/analyze")
+    public Result<Map<String, Object>> vision(@RequestBody Map<String, Object> body) {
+        String imageUrl = body == null ? "" : String.valueOf(body.getOrDefault("imageUrl", ""));
+        String question = body == null ? "" : String.valueOf(body.getOrDefault("question", ""));
+        String city = body == null ? "dalian" : String.valueOf(body.getOrDefault("city", "dalian"));
+        return Result.ok("图片理解完成", visionInspectionService.analyze(imageUrl, question, city));
     }
 
     @PostMapping("/ai/advisor/plan")

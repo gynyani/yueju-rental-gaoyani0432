@@ -535,7 +535,8 @@
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: 100vh;
-  background: #f3efe6;
+  /* 左列用渐变补满整页高度，侧栏 sticky 时下方不会露出纸色断层 */
+  background: linear-gradient(to right, var(--teal-deep) 232px, #f3efe6 232px);
 }
 
 .gao_admin__sidebar {
@@ -565,6 +566,7 @@
 
 .gao_admin__content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -587,6 +589,7 @@
   }
   .gao_admin {
     grid-template-columns: 1fr;
+    background: #f3efe6;
   }
   .gao_admin__sidebar {
     position: relative;

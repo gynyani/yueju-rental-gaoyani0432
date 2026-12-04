@@ -7,7 +7,10 @@ package com.yueju.controller;
 import com.yueju.common.PageResult;
 import com.yueju.common.Result;
 import com.yueju.config.AuthInterceptor;
+import com.yueju.model.Agent;
 import com.yueju.model.AiRun;
+import com.yueju.model.Article;
+import com.yueju.model.Community;
 import com.yueju.model.House;
 import com.yueju.model.HouseComment;
 import com.yueju.model.HouseType;
@@ -18,9 +21,12 @@ import com.yueju.model.TenantUser;
 import com.yueju.model.Viewing;
 import com.yueju.repository.AdminRepository;
 import com.yueju.repository.BusinessRepository;
+import com.yueju.repository.CatalogRepository;
 import com.yueju.service.AdminService;
 import com.yueju.service.AnalyticsService;
+import com.yueju.service.CatalogService;
 import com.yueju.service.HouseService;
+import com.yueju.service.RedisCacheService;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
@@ -37,15 +43,39 @@ public class AdminController {
     private final AdminService adminService;
     private final BusinessRepository businessRepository;
     private final AdminRepository adminRepository;
+    private final CatalogRepository catalogRepository;
+    private final CatalogService catalogService;
+    private final RedisCacheService cacheService;
 
     public AdminController(AnalyticsService analyticsService, HouseService houseService,
                            AdminService adminService, BusinessRepository businessRepository,
-                           AdminRepository adminRepository) {
+                           AdminRepository adminRepository, CatalogRepository catalogRepository,
+                           CatalogService catalogService, RedisCacheService cacheService) {
         this.analyticsService = analyticsService;
         this.houseService = houseService;
         this.adminService = adminService;
         this.businessRepository = businessRepository;
         this.adminRepository = adminRepository;
+        this.catalogRepository = catalogRepository;
+        this.catalogService = catalogService;
+        this.cacheService = cacheService;
+    }
+
+    @GetMapping("/cache/stats")
+    public Result<Map<String, Object>> cacheStats() {
+        Map<String, Object> result = cacheService.stats();
+        result.put("namespace", "yueju:cache:*");
+        result.put("ttl", "城市 30 分钟 / 首页 5 分钟");
+        return Result.ok(result);
+    }
+
+    @PostMapping("/cache/clear")
+    public Result<Map<String, Object>> clearCache() {
+        long removed = cacheService.evictPattern("*");
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("removed", removed);
+        result.put("message", "已清理城市、首页与详情缓存");
+        return Result.ok(result);
     }
 
     @GetMapping("/overview")
@@ -56,6 +86,7 @@ public class AdminController {
     // ==================== 房源 ====================
     @GetMapping("/houses")
     public Result<PageResult<House>> houses(@RequestParam(required = false) String keyword,
+                                            @RequestParam(required = false) String city,
                                             @RequestParam(required = false) String district,
                                             @RequestParam(required = false) Integer roomCount,
                                             @RequestParam(required = false) Integer minRent,
@@ -65,7 +96,7 @@ public class AdminController {
                                             @RequestParam(defaultValue = "default") String sort,
                                             @RequestParam(defaultValue = "1") long pageNum,
                                             @RequestParam(defaultValue = "10") long pageSize) {
-        return Result.ok(houseService.adminPage(keyword, district, roomCount, minRent, maxRent,
+        return Result.ok(houseService.adminPage(keyword, city, district, roomCount, minRent, maxRent,
                 typeId, status, sort, pageNum, pageSize));
     }
 
@@ -246,6 +277,65 @@ public class AdminController {
                                        @PathVariable Long id, HttpServletRequest request) {
         adminService.deleteDemand(id, adminId, request);
         return Result.ok("需求已删除", "ok");
+    }
+
+    // ==================== 内容与小区 ====================
+    @GetMapping("/communities")
+    public Result<PageResult<Community>> communities(@RequestParam(required = false) String keyword,
+                                                     @RequestParam(required = false) String district,
+                                                     @RequestParam(required = false) Integer status,
+                                                     @RequestParam(defaultValue = "1") long pageNum,
+                                                     @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(catalogRepository.pageCommunities(keyword, district, "default", status, pageNum, pageSize));
+    }
+
+    @PutMapping("/communities/{id}/status")
+    public Result<String> communityStatus(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                          @PathVariable Long id, @RequestBody Map<String, Integer> body,
+                                          HttpServletRequest request) {
+        catalogService.updateCommunityStatus(id, body.get("status"), adminId, request);
+        return Result.ok("小区状态已更新", "ok");
+    }
+
+    @GetMapping("/agents")
+    public Result<PageResult<Agent>> agents(@RequestParam(required = false) String keyword,
+                                            @RequestParam(required = false) String district,
+                                            @RequestParam(required = false) Integer status,
+                                            @RequestParam(defaultValue = "1") long pageNum,
+                                            @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(catalogRepository.pageAgents(keyword, district, status, pageNum, pageSize));
+    }
+
+    @PutMapping("/agents/{id}/status")
+    public Result<String> agentStatus(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                      @PathVariable Long id, @RequestBody Map<String, Integer> body,
+                                      HttpServletRequest request) {
+        catalogService.updateAgentStatus(id, body.get("status"), adminId, request);
+        return Result.ok("经纪人状态已更新", "ok");
+    }
+
+    @GetMapping("/articles")
+    public Result<PageResult<Article>> articles(@RequestParam(required = false) String keyword,
+                                                @RequestParam(required = false) String category,
+                                                @RequestParam(required = false) Integer status,
+                                                @RequestParam(defaultValue = "1") long pageNum,
+                                                @RequestParam(defaultValue = "10") long pageSize) {
+        return Result.ok(catalogRepository.pageArticlesAdmin(category, keyword, status, pageNum, pageSize));
+    }
+
+    @PutMapping("/articles/{id}/status")
+    public Result<String> articleStatus(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                        @PathVariable Long id, @RequestBody Map<String, Integer> body,
+                                        HttpServletRequest request) {
+        catalogService.updateArticleStatus(id, body.get("status"), adminId, request);
+        return Result.ok("文章状态已更新", "ok");
+    }
+
+    @DeleteMapping("/articles/{id}")
+    public Result<String> deleteArticle(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
+                                        @PathVariable Long id, HttpServletRequest request) {
+        catalogService.deleteArticle(id, adminId, request);
+        return Result.ok("文章已删除", "ok");
     }
 
     // ==================== 日志与 AI 审计 ====================

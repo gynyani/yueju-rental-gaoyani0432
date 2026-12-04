@@ -1,6 +1,6 @@
 /*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
- * house.js：详情按 id 加载、图集、配套、租金测算、预约与租房申请
+ * house.js：详情按 id 加载、图集（封面 + 厨卫卧与家电配套图）、配套实景、地图、租金测算、预约与租房申请
  */
 (function () {
   const id = Number(new URLSearchParams(location.search).get('id') || 1);
@@ -26,7 +26,10 @@
       ['building', '楼层', (house.floor || '—') + ' / ' + (house.totalFloor || '—') + ' 层'],
       ['compass', '朝向', house.orientation || '—'],
       ['leaf', '装修', house.decoration || '—'],
-      ['train', '地铁', (house.metroLine || '—') + ' · ' + (house.metroStation || '') + '（' + (house.metroDistance || 0) + ' 米）']
+      ['elevator', '电梯', house.elevator === 1 ? '有电梯' : '无电梯'],
+      ['train', '地铁', (house.metroLine || '—') + ' · ' + (house.metroStation || '') + '（' + (house.metroDistance || 0) + ' 米）'],
+      ['calendar', '可入住', house.availableDate ? String(house.availableDate).slice(0, 10) : '随时'],
+      ['clock', '浏览热度', (house.viewCount || 0) + ' 次']
     ];
     $('#detailMeta').innerHTML = items.map(item =>
       '<div class="gao_detail-meta__item">' + YJ.ui.icon(item[0]) + '<div><span>' + item[1] + '</span><strong>' +
@@ -34,17 +37,59 @@
     ).join('');
   }
 
+  const SHOT_LABELS = { kitchen: '厨房', bath: '卫生间', bedroom: '卧室', laundry: '洗衣机', fridge: '冰箱' };
+
+  function shotLabel(src, index, house) {
+    const m = /details\/([a-z]+)\//.exec(src);
+    if (m && SHOT_LABELS[m[1]]) return SHOT_LABELS[m[1]];
+    if (index === 0) return String(house.layout || '').includes('合租') ? '卧室' : '客厅';
+    return '图片 ' + (index + 1);
+  }
+
+  function renderShots(house) {
+    const shots = page.gallery.map((src, index) => ({ src, index, label: shotLabel(src, index, house) }))
+      .filter(item => /details\//.test(item.src));
+    $('#roomShots').hidden = !shots.length;
+    $('#roomShotGrid').innerHTML = shots.map(item =>
+      '<button class="yj-room-shot" type="button" data-gallery="' + item.index + '">' +
+      '<img src="' + YJ.ui.escapeHtml(item.src) + '" alt="' + YJ.ui.escapeHtml(house.title + ' ' + item.label) + '" loading="lazy">' +
+      '<span>' + item.label + '</span></button>'
+    ).join('');
+    $('#roomShotGrid').onclick = event => {
+      const btn = event.target.closest('[data-gallery]');
+      if (!btn) return;
+      switchGallery(Number(btn.dataset.gallery));
+      document.querySelector('.gao_gallery').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+  }
+
   function renderGallery(house) {
     const gallery = (house.gallery || house.coverImg || '').split(',').map(s => s.trim()).filter(Boolean);
-    page.gallery = gallery.length ? gallery : [house.coverImg || 'assets/images/house-01.jpg'];
+    page.gallery = gallery;
+    $('.gao_gallery__main').classList.toggle('is-empty', !gallery.length);
+    if (!gallery.length) {
+      $('#galleryMain').removeAttribute('src');
+      $('#galleryCount').textContent = '暂无图片';
+      $('#galleryLabel').textContent = '暂无封面图';
+      $('#galleryThumbs').innerHTML = '';
+      $('#galleryPrev').hidden = $('#galleryNext').hidden = true;
+      renderShots(house);
+      return;
+    }
     page.galleryIndex = 0;
     $('#galleryMain').src = page.gallery[0];
     $('#galleryMain').alt = house.title + ' 主图';
     $('#galleryCount').textContent = '1 / ' + page.gallery.length;
+    $('#galleryLabel').textContent = shotLabel(page.gallery[0], 0, house);
     $('#galleryThumbs').innerHTML = page.gallery.map((src, index) =>
       '<button class="gao_gallery__thumb' + (index === 0 ? ' is-active' : '') + '" type="button" data-gallery="' + index + '">' +
-      '<img src="' + YJ.ui.escapeHtml(src) + '" alt="' + YJ.ui.escapeHtml(house.title) + ' 图片 ' + (index + 1) + '" loading="lazy"></button>'
+      '<img src="' + YJ.ui.escapeHtml(src) + '" alt="' + YJ.ui.escapeHtml(house.title + ' ' + shotLabel(src, index, house)) + '" loading="lazy">' +
+      '<span class="gao_gallery__tag">' + shotLabel(src, index, house) + '</span></button>'
     ).join('');
+    $('#galleryPrev').hidden = $('#galleryNext').hidden = page.gallery.length < 2;
+    $('#galleryPrev').onclick = () => switchGallery(page.galleryIndex - 1);
+    $('#galleryNext').onclick = () => switchGallery(page.galleryIndex + 1);
+    renderShots(house);
     $('#galleryThumbs').onclick = event => {
       const btn = event.target.closest('[data-gallery]');
       if (!btn) return;
@@ -62,6 +107,7 @@
       main.classList.remove('is-switching');
     }, 220);
     $('#galleryCount').textContent = (page.galleryIndex + 1) + ' / ' + page.gallery.length;
+    $('#galleryLabel').textContent = shotLabel(page.gallery[page.galleryIndex], page.galleryIndex, page.house || {});
     document.querySelectorAll('.gao_gallery__thumb').forEach((thumb, i) => {
       thumb.classList.toggle('is-active', i === page.galleryIndex);
     });
@@ -74,11 +120,12 @@
       { icon: 'wifi', label: '宽带', on: true },
       { icon: 'ac', label: '空调', on: true },
       { icon: 'washer', label: '洗衣机', on: true },
+      { icon: 'kitchen', label: '冰箱', on: String(house.gallery || '').includes('details/fridge/') || highlights.includes('家电') },
       { icon: 'kitchen', label: '可做饭', on: tags.includes('可做饭') || highlights.includes('厨房') },
       { icon: 'balcony', label: '阳台 / 露台', on: highlights.includes('阳台') || highlights.includes('露台') || tags.includes('露台') },
-      { icon: 'elevator', label: '电梯', on: (house.totalFloor || 0) > 7 },
+      { icon: 'elevator', label: '电梯', on: house.elevator === 1 },
       { icon: 'car', label: '停车位', on: tags.includes('车位') || highlights.includes('停车') },
-      { icon: 'bath', label: '独立卫浴', on: String(house.layout || '').includes('1卫') }
+      { icon: 'bath', label: '独立卫浴', on: String(house.layout || '').includes('1卫') || String(house.gallery || '').includes('details/bath/') }
     ];
     $('#facilityGrid').innerHTML = list.map(item =>
       '<div class="gao_facility' + (item.on ? '' : ' is-off') + '">' + YJ.ui.icon(item.icon) + '<span>' + item.label + '</span></div>'
@@ -115,19 +162,70 @@
     ).join('') : '<div class="yj-empty" style="padding:28px">' + YJ.ui.icon('comment') + '<h3>还没有公开评价</h3><p>住过的人还没有留下文字，先去看看房。</p></div>';
   }
 
-  function renderPoi(house) {
-    const street = house.street || house.district || '房源所在地';
-    const poi = [
-      [house.metroStation ? house.metroStation + '站' : '地铁站', (house.metroDistance || 0) + ' 米', 'train'],
-      ['星海广场 / 最近商圈', '约 1.2 公里', 'mapPin'],
-      ['社区便利店', '约 200 米', 'home'],
-      ['社区医院 / 药店', '约 900 米', 'shield']
-    ];
+  function renderPoi(house, nearby) {
+    const street = house.communityName || house.street || house.district || '房源所在地';
     $('#mapLabel').textContent = street + ' · 悦居房源';
-    $('#poiList').innerHTML = poi.map(item =>
-      '<div class="gao_poi__row"><div class="flex gap-8" style="align-items:center">' + YJ.ui.icon(item[2]) +
-      '<strong>' + YJ.ui.escapeHtml(item[0]) + '</strong></div><span>' + item[1] + '</span></div>'
+    const groups = nearby && Object.keys(nearby).length ? nearby : {
+      '交通': [{ name: house.metroStation || '地铁站', remark: house.metroLine || '', distance: Number(house.metroDistance || 0) / 1000 }]
+    };
+    renderMap(house, groups, street);
+    $('#poiGroups').innerHTML = Object.keys(groups).map(type =>
+      '<div class="gao_poi-group"><h4>' + YJ.ui.escapeHtml(type) + '</h4><ul>' +
+      (groups[type] || []).map(item => '<li><strong>' + YJ.ui.escapeHtml(item.name) + '</strong>' +
+        '<span>' + Number(item.distance || 0).toFixed(1) + ' km</span>' +
+        '<small style="display:block;color:var(--moss);font-size:10px">' + YJ.ui.escapeHtml(item.remark || '') + '</small></li>').join('') +
+      '</ul></div>'
     ).join('');
+  }
+
+  function renderMap(house, groups, street) {
+    const host = $('#houseMap');
+    const lat = Number(house.lat);
+    const lng = Number(house.lng);
+    if (!host || !YJ.map || !Number.isFinite(lat) || !Number.isFinite(lng) || !lat || !lng) return;
+    const markers = [{ lng, lat, label: street, main: true }];
+    Object.keys(groups).forEach(type => (groups[type] || []).forEach(item => {
+      if (Number(item.lat) && Number(item.lng)) {
+        markers.push({ lng: Number(item.lng), lat: Number(item.lat), label: item.name, type });
+      }
+    }));
+    YJ.map.create(host, { lng, lat, zoom: 15, markers });
+  }
+
+  function renderCommunity(community) {
+    if (!community) return;
+    $('#communityBlock').hidden = false;
+    $('#communityLink').href = 'community.html?id=' + community.id;
+    $('#communityInline').innerHTML =
+      '<div class="gao_community-inline__media"><img src="' + YJ.ui.escapeHtml(community.coverImg || ('assets/images/house-0' + ((Number(community.id) || 0) % 8 + 1) + '.jpg')) +
+      '" alt="' + YJ.ui.escapeHtml(community.name) + '"></div>' +
+      '<div class="gao_community-inline__body"><h3><a href="community.html?id=' + community.id + '">' +
+      YJ.ui.escapeHtml(community.name) + '</a></h3>' +
+      '<p>' + YJ.ui.escapeHtml(community.intro) + '</p>' +
+      '<div class="gao_community-inline__stats">' +
+      '<span><b>' + YJ.ui.money(community.avgUnitPrice) + '</b> 元/㎡</span>' +
+      '<span><b>' + community.buildYear + '</b> 年建成</span>' +
+      '<span><b>' + community.buildingCount + '</b> 栋 / ' + community.householdCount + ' 户</span>' +
+      '<span><b>' + Number(community.propertyFee).toFixed(1) + '</b> 元/㎡·月</span>' +
+      '<span><b>' + YJ.ui.money(community.rentAvg) + '</b> 元/月套均</span>' +
+      '<span><b>' + YJ.ui.money(community.houseCount || 0) + '</b> 套在租</span></div></div>';
+  }
+
+  function renderAgent(agent) {
+    if (!agent) return;
+    $('#agentPanel').hidden = false;
+    $('#agentPanel').innerHTML =
+      '<span class="yj-eyebrow">专属经纪人</span>' +
+      '<div class="gao_agent-panel__head"><span class="gao_agent-card__avatar">' +
+      YJ.ui.escapeHtml(String(agent.name).slice(0, 1)) + '</span><div><h3>' + YJ.ui.escapeHtml(agent.name) + '</h3>' +
+      '<p>' + YJ.ui.escapeHtml(agent.title) + ' · ' + YJ.ui.escapeHtml(agent.agency) + '</p></div>' +
+      '<span class="gao_agent-card__score" style="margin-left:auto">★ ' + Number(agent.rating).toFixed(1) + '</span></div>' +
+      '<div class="gao_agent-panel__stats"><div><b>' + agent.years + '</b><small>从业年</small></div>' +
+      '<div><b>' + agent.deals + '</b><small>累计成交</small></div>' +
+      '<div><b>' + (agent.houseCount || 0) + '</b><small>在租房源</small></div></div>' +
+      '<div class="flex gap-8" style="margin-top:14px"><a class="yj-btn yj-btn--ghost yj-btn--sm" href="agent.html?id=' +
+      agent.id + '">查看主页</a><a class="yj-btn yj-btn--ghost yj-btn--sm" href="tel:' +
+      YJ.ui.escapeHtml(agent.phone || '') + '">拨打电话</a></div>';
   }
 
   function fillBookingUser() {
@@ -144,13 +242,12 @@
       $('#detailTitle').textContent = '房源编号不正确';
       return;
     }
-    $('#footerHouseId').textContent = id;
     try {
       const data = await YJ.api.get('/portal/houses/' + id);
       const house = data.house;
       page.house = house;
       page.comments = data.comments || [];
-      document.title = house.title + ' · 悦居大连租房 | 高亚妮 24001010432';
+      document.title = house.title + ' · 悦居租房';
       $('#detailCrumb').textContent = house.title;
       $('#detailTitle').textContent = house.title;
       $('#detailSubtitle').textContent = house.subtitle || '';
@@ -168,14 +265,26 @@
       renderGallery(house);
       renderFacilities(house);
       renderComments(page.comments, data.avgScore);
-      renderPoi(house);
+      renderPoi(house, data.nearby);
+      renderCommunity(data.community);
+      renderAgent(data.agent);
+      const compareBtn = $('#detailCompare');
+      if (compareBtn) {
+        compareBtn.dataset.compareId = house.id;
+        let compared = false;
+        try {
+          compared = JSON.parse(localStorage.getItem('yj_compare_v1') || '[]').map(String).indexOf(String(house.id)) >= 0;
+        } catch (err) { compared = false; }
+        compareBtn.classList.toggle('is-active', compared);
+        compareBtn.innerHTML = YJ.ui.icon('copy') + (compared ? '已对比' : '对比');
+      }
       $('#detailFav').dataset.favId = house.id;
       $('#calcDeposit').value = depositMonths(house.depositRule);
       renderCalc();
 
       $('#similarGrid').innerHTML = (data.similar || []).length
-        ? data.similar.map(item => YJ.ui.houseCard(item)).join('')
-        : YJ.ui.emptyState('暂时没有相似房源', '换一个区域看看，或让 AI 帮你找替代方案。', '<a class="yj-btn" href="houses.html">浏览全部</a>');
+        ? YJ.ui.houseCards(data.similar)
+        : YJ.ui.emptyState('暂时没有相似房源', '换一个区域看看，或帮你找替代方案。', '<a class="yj-btn" href="houses.html">浏览全部</a>');
       YJ.ui.syncFavorites();
       YJ.ui.initReveal();
       fillBookingUser();

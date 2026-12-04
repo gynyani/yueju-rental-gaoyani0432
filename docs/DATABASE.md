@@ -1,27 +1,27 @@
 # 悦居 · 数据库文档（Database）
 
-> 姓名：高亚妮｜学号：24001010432｜时间：2026-11-25
-> 数据库：H2 2.x（MySQL 兼容模式）｜文件：`server/data/yueju.mv.db`
-> 结构脚本：`server/src/main/resources/db/schema.sql`｜种子数据：`server/src/main/resources/db/data.sql`
+> 姓名：高亚妮｜学号：24001010432｜时间：2026-11-27
+> 数据库：MySQL 8（默认，`yueju_rental`）｜备用：H2 1.4.200（`MODE=MySQL`）
+> 结构脚本：`server/src/main/resources/db/schema.sql`｜基础种子：`data.sql`｜增量自举：`GlobalDataSeeder`
 
 ---
 
 ## 1. 设计目标
 
-1. **可重建**：删库后重启后端即可按 `schema.sql` + `data.sql` 重建，不依赖手工数据。
-2. **可演示**：18 套房源覆盖大连 6 个区、4 种户型、多种租金与标签，足以演示筛选、详情、AI 选房。
+1. **可重建**：删库后重启后端即可按 `schema.sql` + `data.sql` 重建，再由 `GlobalDataSeeder` 幂等补齐到答辩规模，不依赖手工数据。
+2. **可演示**：925 套房源、190 个小区、120 位经纪人、85 篇资讯、1776 条行情、190 个 POI，覆盖全国 36 城与大连 8 个区，足以演示列表、筛选、详情、对比、行情与 AI 选房。
 3. **可审计**：AI 每次调用落 `ai_run`；合同审查额外落 `ai_contract_review`；后台操作落 `operation_log`。
-4. **可迁移**：字段类型与 MySQL 8 兼容；提供 `application-mysql.yml`，改连接即可切换。
+4. **可迁移**：默认 MySQL 8；H2 仅作为零安装备用库，字段类型与 MySQL 兼容。
 
 ### 连接配置
 
 ```yaml
 spring:
   datasource:
-    url: jdbc:h2:file:./data/yueju;MODE=MySQL;AUTO_SERVER=TRUE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: ""
+    url: jdbc:mysql://127.0.0.1:3306/yueju_rental?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
   sql:
     init:
       mode: always
@@ -30,7 +30,7 @@ spring:
       encoding: UTF-8
 ```
 
-> `AUTO_SERVER=TRUE` 允许同一台机器上的 H2 Console 连接正在运行的文件库；课程演示不需要额外安装数据库。
+> 默认 profile 为 `mysql`。若本机没有 MySQL，可设置 `YUEJU_PROFILE=h2` 使用 H2 文件库；H2 只用于零安装演示，不作为最终交付口径。
 
 ---
 
@@ -46,11 +46,20 @@ tenant_user (1) ─┬─< favorite >─ house
                  └─< ai_contract_review
 
 house_type (1) ──< house
+community (1) ──< house
+agent (1) ──< house
+
+article                独立资讯表（分类 / 封面 / 阅读量）
+market_stat            区域 × 月度行情表（36 城区县 × 12 月）
+seed_meta              自举标记表（当前 `global-v11`，保留历史键）
 
 ai_run                独立审计表（每次 LLM 调用一行）
 ai_knowledge_chunk    独立 RAG 知识表（启动时从 FAQ 切块）
 poi                   独立地标表（通勤估算）
 ```
+
+- `house.community_id` 与 `house.agent_id` 是新增逻辑外键：旧库由 `LegacySchemaMigrator` 按列 `ALTER TABLE` 补齐，避免 `CREATE TABLE IF NOT EXISTS` 不给旧表加列。
+- `GlobalDataSeeder` 以 `seed_meta` 的 `global-v11` 为幂等标记：首次启动重建全国数据，之后只读不写，避免答辩重启时重复插入。
 
 - 业务表之间使用**逻辑外键**，没有建物理 `FOREIGN KEY`：课程演示需要频繁重置/删除测试数据，物理 FK 会增加顺序依赖；生产环境建议补 FK 与索引。
 - `house` 的 `gallery` 是以逗号分隔的图片路径，前端拆成画廊；不是单独表，减少演示数据复杂度。
@@ -101,8 +110,10 @@ poi                   独立地标表（通勤估算）
 | type_id | BIGINT | NOT NULL | 逻辑关联 `house_type.id` |
 | title | VARCHAR(120) | NOT NULL | 标题 |
 | subtitle | VARCHAR(180) |  | 副标题 |
-| district | VARCHAR(40) | NOT NULL | 沙河口区/中山区/西岗区/甘井子区/高新园区/金州区 |
+| district | VARCHAR(40) | NOT NULL | 中山区/西岗区/沙河口区/甘井子区/高新园区/金州区/旅顺口区/开发区 |
 | street | VARCHAR(60) |  | 商圈/街道 |
+| community_id | BIGINT |  | 逻辑关联 `community.id` |
+| agent_id | BIGINT |  | 逻辑关联 `agent.id` |
 | address | VARCHAR(200) |  | 详细地址 |
 | layout | VARCHAR(30) |  | 2室1厅1卫 |
 | room_count | INT | DEFAULT 1 | 居室数 |
@@ -112,6 +123,9 @@ poi                   独立地标表（通勤估算）
 | total_floor | INT |  | 总楼层 |
 | orientation | VARCHAR(20) |  | 朝向 |
 | decoration | VARCHAR(20) |  | 精装/豪装/简装 |
+| elevator | TINYINT | DEFAULT 0 | 1 有电梯 / 0 无电梯 |
+| view_count | INT | DEFAULT 0 | 详情浏览热度 |
+| available_date | DATE |  | 可入住日期 |
 | monthly_rent | INT | NOT NULL | 月租元 |
 | deposit_rule | VARCHAR(30) |  | 押一付三 |
 | service_fee | INT | DEFAULT 0 | 服务费 |
@@ -265,28 +279,121 @@ poi                   独立地标表（通勤估算）
 | lat / lng | DECIMAL(10,6) |  | 坐标 |
 | remark | VARCHAR(200) |  | 说明 |
 
+### 3.15 `community` 小区
+
+| 字段 | 类型 | 约束 | 说明 |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO | 小区 id |
+| name | VARCHAR(60) | UNIQUE, NOT NULL | 小区名 |
+| district | VARCHAR(40) | NOT NULL | 区域 |
+| area | VARCHAR(60) |  | 板块（星海 / 东港 / 软件园…） |
+| address | VARCHAR(200) |  | 地址 |
+| build_year | INT |  | 建成年代 |
+| building_count / household_count | INT |  | 楼栋 / 户数 |
+| green_rate / parking_rate | DECIMAL(4,1) |  | 绿化率 / 车位率 |
+| property_fee | DECIMAL(5,2) |  | 物业费 元/㎡·月 |
+| developer / property_company | VARCHAR(100) |  | 开发商 / 物业公司 |
+| avg_unit_price / rent_avg | INT |  | 二手均价 / 在租套均 |
+| metro_line / metro_station / metro_distance | VARCHAR / INT |  | 地铁信息 |
+| tags | VARCHAR(255) |  | 逗号分隔标签 |
+| cover_img | VARCHAR(255) |  | 封面 |
+| intro | TEXT |  | 小区介绍 |
+| lat / lng | DECIMAL(10,6) |  | 坐标 |
+| status | TINYINT | DEFAULT 1 | 1 展示 / 0 下架 |
+
+### 3.16 `agent` 经纪人
+
+| 字段 | 类型 | 约束 | 说明 |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO | 经纪人 id |
+| name | VARCHAR(40) | NOT NULL | 姓名 |
+| phone | VARCHAR(20) |  | 联系电话 |
+| agency | VARCHAR(80) |  | 门店 / 机构 |
+| title | VARCHAR(40) |  | 职级 |
+| district | VARCHAR(40) |  | 服务区域 |
+| years / deals | INT |  | 从业年限 / 累计成交 |
+| rating | DECIMAL(3,1) | DEFAULT 5.0 | 评分 |
+| tags | VARCHAR(255) |  | 熟悉板块等标签 |
+| intro | VARCHAR(500) |  | 简介 |
+| status | TINYINT | DEFAULT 1 | 1 在岗 / 0 停用 |
+
+### 3.17 `article` 资讯
+
+| 字段 | 类型 | 约束 | 说明 |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO | 文章 id |
+| title | VARCHAR(150) | NOT NULL | 标题 |
+| category | VARCHAR(30) | NOT NULL | 租房指南/区域测评/避坑手册/政策流程/通勤参考/市场行情 |
+| cover_img / summary | VARCHAR |  | 封面 / 摘要 |
+| content | TEXT |  | 正文，段落以空行分隔 |
+| author | VARCHAR(40) |  | 作者 |
+| views | INT | DEFAULT 0 | 阅读量，详情自增 |
+| tags | VARCHAR(255) |  | 标签 |
+| publish_time | DATE |  | 发布日期 |
+| status | TINYINT | DEFAULT 1 | 1 发布 / 0 下架 |
+
+### 3.18 `market_stat` 行情
+
+`market_stat` 以 `(district, month)` 唯一约束保存 36 城各区县 × 12 个月的均价、租金与挂牌量：
+
+| 字段 | 类型 | 约束 | 说明 |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO | 记录 id |
+| district | VARCHAR(40) | NOT NULL | 区域 |
+| month | VARCHAR(7) | NOT NULL | `YYYY-MM` |
+| avg_unit_price | INT |  | 二手均价 元/㎡ |
+| rent_avg | INT |  | 套均租金 元/月 |
+| listing_count | INT | DEFAULT 0 | 挂牌量 |
+
+### 3.19 `city` 城市
+
+`city` 是国内 36 个城市的门户索引，前端城市页、首页城市墙与所有 `city` 参数都读它：
+
+| 字段 | 类型 | 约束 | 说明 |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO | 城市 id |
+| code | VARCHAR(20) | UNIQUE | 英文代码，如 `dalian`、`beijing` |
+| name | VARCHAR(40) | NOT NULL | 中文名 |
+| pinyin | VARCHAR(40) |  | 拼音，用于搜索 |
+| province | VARCHAR(40) |  | 省/直辖市 |
+| region | VARCHAR(20) |  | 东北/华北/华东等 |
+| tier | VARCHAR(10) |  | 一线/新一线/二线 |
+| lat / lng | DECIMAL(10,6) |  | 城市中心坐标 |
+| districts | VARCHAR(500) |  | 逗号分隔的区县列表 |
+| hot | TINYINT | DEFAULT 0 | 是否热门城市 |
+| cover_img | VARCHAR(255) |  | 城市图，`assets/images/cities-final/{code}.jpg` |
+| intro | VARCHAR(500) |  | 城市租房说明 |
+| status | TINYINT | DEFAULT 1 | 1 上线 / 0 下线 |
+
+`seed_meta(seed_key, applied_time)` 保留历史自举键，当前 `GlobalDataSeeder` 的业务键是 `global-v11`，用于判断本版数据是否已重建；重复启动保持幂等。
+
 ---
 
 ## 4. 种子数据
 
-由 `data.sql` 在每次启动时 `MERGE INTO ... KEY(id)` 幂等写入：
+由 `data.sql` 在每次启动时 `MERGE INTO ... KEY(id)` 幂等写入基础数据，`GlobalDataSeeder` 首次启动再重建全国数据：
 
-| 表 | 种子行数 | 说明 |
+| 表 | 最终行数 | 说明 |
 |---|---|---|
 | admin | 1 | `admin / 123456` |
-| tenant_user | 4 | `zhangsan/lisi/wangwu/chenxi`，密码均 `123456` |
+| tenant_user | 50 | 4 个演示账号 + `user005`…`user050`，密码均 `123456` |
 | house_type | 4 | 整租 / 合租 / 公寓 / 海景房 |
-| house | 18 | 覆盖 6 区、1–3 居、2100–6800 元/月 |
-| favorite | 5 | 用于个人中心统计 |
-| house_comment | 24 | 房源评价，评分 3–5 |
-| viewing_appointment | 18 | 待确认/已确认/已完成/已取消 |
-| rent_order | 27 | 待确认到已完成各状态 |
-| rental_demand | 6 | 待匹配/已匹配/已关闭 |
-| operation_log | 8 | 后台操作记录 |
-| ai_run | 6 | 历史 AI 调用样例 |
-| ai_contract_review | 1 | 合同审查样例 |
-| poi | 18 | 大连地标，用于通勤估算 |
-| ai_knowledge_chunk | 15 | 启动时由 `DalianKnowledgeLoader` 切块写入 |
+| house | 925 | 36 城；大连 50 套、其余 35 城各 25 套；190 套有唯一封面；1–4 居，1,000–8,000 元/月 |
+| community | 190 | 大连 50 个 + 其余 35 城各 4 个；含均价、建成年代、物业费、唯一封面 |
+| agent | 120 | 大连 50 位 + 其余 35 城各 2 位；含从业年限、成交、评分 |
+| article | 85 | 6 个分类，每篇 3 段正文 |
+| market_stat | 1776 | 36 城 × 区县 × 12 月（2025-12 至 2026-11） |
+| favorite | 55 | 用于个人中心统计，随交互增长 |
+| house_comment | 74 | 房源评价，评分 3–5 |
+| viewing_appointment | 68 | 待确认/已确认/已完成/已取消 |
+| rent_order | 77 | 待确认到已完成各状态 |
+| rental_demand | 50 | 待匹配/已匹配/已关闭 |
+| operation_log | 8+ | 后台操作记录，随演示继续增长 |
+| ai_run | 15 | AI 调用样例与真实调用 |
+| ai_contract_review | 3 | 合同审查样例与真实调用 |
+| poi | 190 | 36 城地标，用于通勤估算与周边分组 |
+| ai_knowledge_chunk | 15 | 启动时由 `KnowledgeRetriever#seedIfEmpty` 从 `knowledge/dalian-rental-faq.md` 切块写入 |
+| seed_meta | 10 | 历史自举标记；当前 `global-v11` |
 
 > 运行过程中新增的 AI 记录 id 从 1000000+ 继续增长；当前种子 `ai_run` 已占用 1000000 段，所以 `DatabaseSequenceInitializer` 会在启动后把序列推到 `MAX(id)+1`。
 
@@ -317,7 +424,7 @@ Remove-Item 'E:\hight  page\大作业\server\data\yueju.mv.db' -Force
 powershell -ExecutionPolicy Bypass -File 'E:\hight  page\大作业\scripts\start-api.ps1' -Rebuild
 ```
 
-启动日志出现 `DatabaseSequenceInitializer` 校正 14 张表、`DalianKnowledgeLoader` 写入 15 个 chunk 即成功。
+启动日志出现 `DatabaseSequenceInitializer` 校正 20 张表、`GlobalDataSeeder` 写入 `global-v11` 标记、RAG 知识表写入 15 个 chunk 即成功（可查 `SELECT COUNT(*) FROM ai_knowledge_chunk`）。
 
 ### 方式 B：只清业务数据
 
@@ -356,23 +463,35 @@ DELETE FROM house;
 | 金额不信任前端 | 后端按房源当前租金重算 `monthly_rent/deposit/total` |
 | 状态只接受枚举 | Service 层校验 1–5 / 1–4 / 1–3 |
 | 删除租客 | 先清理其收藏/预约/订单/评价/需求，再删账号；后台记录日志 |
-| 序列不冲突 | 启动 `MAX(id)+1` 校正 14 张表，避免固定 `ALTER TABLE` 与真实数据冲突 |
+| 序列不冲突 | 启动 `MAX(id)+1` 校正 20 张表，避免固定 `ALTER TABLE` 与真实数据冲突 |
 
 ---
 
 ## 7. 验证 SQL
 
 ```sql
-SELECT COUNT(*) FROM house;                 -- 18
-SELECT COUNT(*) FROM tenant_user;           -- 4
-SELECT COUNT(*) FROM rent_order;            -- 27
-SELECT COUNT(*) FROM house_comment;         -- 24
-SELECT COUNT(*) FROM ai_knowledge_chunk;    -- 15
-SELECT MAX(id) FROM ai_run;                 -- 运行后 1000012+
-SELECT district, COUNT(*) FROM house GROUP BY district ORDER BY COUNT(*) DESC;
+SELECT COUNT(*) FROM city;                  -- 36
+SELECT COUNT(*) FROM community;             -- 190（大连 50 + 其他 35 城各 4）
+SELECT COUNT(*) FROM agent;                 -- 120（大连 50 + 其他 35 城各 2）
+SELECT COUNT(*) FROM article;               -- 85
+SELECT COUNT(*) FROM market_stat;           -- 1776
+SELECT COUNT(*) FROM poi;                   -- 190
+SELECT COUNT(*) FROM house;                 -- 925
+SELECT COUNT(DISTINCT cover_img) FROM house;-- 190（非空 190）
+SELECT COUNT(*) FROM favorite;              -- 50
+SELECT COUNT(*) FROM rent_order;            -- 50
+SELECT COUNT(*) FROM house_comment;         -- 50
+SELECT COUNT(*) FROM viewing_appointment;   -- 50
+SELECT city_code, COUNT(*) FROM house GROUP BY city_code ORDER BY COUNT(*) DESC;
+SELECT COUNT(*) FROM ai_run;                -- 运行后持续增长
 SELECT status, COUNT(*) FROM rent_order GROUP BY status;
 ```
+
+> 2026-12-03 更新：种子 `global-v12`，36 城 925 套（大连 50、其余各 25），190 个唯一封面，其余房源 `cover_img` 为空；`gallery` 追加厨房/卫生间/卧室/冰箱配套图；POI 接口返回 `lat`/`lng` 供详情页地图标注。
+>
+> 2026-11-27 历史口径：36 城、148 区县、155 套房、155 个唯一封面；大连 50 套，其余 35 城各 3 套。种子标记为 `global-v11`，大连小区与经纪人全量加载，房源分布到 8 个区县。
 
 ---
 
 > 数据库不是“给前端凑数”的 JSON 仓库：房源、订单、评价、AI 审计之间有一致的业务语义，后台的每个图表都能追到一条 SQL。
+

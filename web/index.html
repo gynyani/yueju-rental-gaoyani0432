@@ -1,35 +1,44 @@
 <!DOCTYPE html>
-<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25 -->
+<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="悦居 · 大连租房平台，真实房源、AI 选房顾问与合同风险审查。">
-  <title>悦居 · 大连租房 | 高亚妮 24001010432</title>
+  <meta name="description" content="悦居租房：全国 36 城在租房源、城市行情、在线预约与 照片看房。">
+  <title>悦居租房 · 全国租房</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/city-data.js"></script>
+  <script src="js/city.js"></script>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/friendly-base.css">
+  <link rel="stylesheet" href="css/friendly.css">
 </head>
 <body>
-  <!-- 顶部导航：布局选择器使用 gao_ 前缀 -->
   <header class="gao_nav">
     <div class="gao_nav__inner">
       <a class="gao_brand" href="index.html" aria-label="悦居首页">
         <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M6 19.5 20 7l14 12.5" stroke="#0E3B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M10 18v15h20V18" stroke="#0E3B36" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M5 30c4-2.6 7 2.2 11 0s7 2.4 11 0 7 2.2 8 1" stroke="#7C8F86" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M6 19.5 20 7l14 12.5" stroke="#0f6b5b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 18v15h20V18" stroke="#0f6b5b" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16 33V23h8v10" stroke="#e6532f" stroke-width="1.8" stroke-linejoin="round"/>
         </svg>
-        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · DALIAN</span></span>
+        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span>
       </a>
       <nav class="gao_menu" aria-label="主导航">
-        <a href="index.html">首页</a>
+        <a href="index.html" class="is-active">首页</a>
+        <a href="cities.html">城市</a>
         <a href="houses.html">找房</a>
-        <a href="ai-advisor.html">AI 选房</a>
-        <a href="ai-contract.html">合同审查</a>
+        <a href="communities.html">小区</a>
+        <a href="market.html">行情</a>
+        <a href="articles.html">资讯</a>
+        <a href="ai-advisor.html">帮你选房</a>
+        <a href="ai-contract.html">合同检查</a>
         <a href="favorites.html">收藏</a>
         <a href="me.html">我的</a>
       </nav>
@@ -39,223 +48,183 @@
   </header>
 
   <main class="gao_main">
-    <!-- 首屏：品牌主张 + 搜索入口 -->
-    <section class="gao_hero">
-      <div class="gao_hero__media"></div>
-      <div class="gao_hero__inner">
-        <div class="gao_hero__copy">
-          <div class="gao_hero__eyebrow">DALIAN RENTAL · 2026</div>
-          <h1>把海边的日子<br>租成<em>日常</em>。</h1>
-          <p class="gao_hero__lead">悦居把大连的真实房源、通勤数据和合同风险放在同一张桌面上。先想清楚要过什么样的生活，再决定住哪一间。</p>
-          <div class="gao_hero__stats">
-            <div class="gao_hero__stat"><strong data-count="18">18</strong><span>在租房源</span></div>
-            <div class="gao_hero__stat"><strong data-count="6">6</strong><span>覆盖区域</span></div>
-            <div class="gao_hero__stat"><strong data-count="24">24</strong><span>真实评价</span></div>
-            <div class="gao_hero__stat"><strong data-count="4" data-suffix="项">4 项</strong><span>AI 能力</span></div>
+    <section class="pt-hero">
+      <div class="pt-container pt-hero__inner">
+        <div>
+          <div class="pt-breadcrumb"><a href="index.html">首页</a> / <span data-city-label>大连</span> / 租房</div>
+          <div class="pt-hero__title-row">
+            <h1><span data-city-label>大连</span>租房</h1>
+            <p class="pt-hero__count">在租 <b data-stat="onlineHouses">—</b> 套 · 覆盖 <b data-stat="districts">—</b> 个区县</p>
           </div>
-        </div>
-        <div class="gao_hero__panel">
-          <div class="gao_hero__panel-label">从一个问题开始</div>
-          <form class="yj-search-box" id="heroSearch">
-            <div class="yj-input-group">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#7C8F86" stroke-width="1.8"/><path d="m16.2 16.2 4.2 4.2" stroke="#7C8F86" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <input id="heroKeyword" type="search" placeholder="搜区域、地铁站或房源关键词" autocomplete="off">
-              <button type="submit">找房</button>
+          <p class="pt-hero__lead">整租、合租、地铁房与热门商圈房源，按城市、区县和预算逐层筛选。房源图片一房一图，支持在线预约、收藏对比和 照片看房。</p>
+
+          <form class="pt-search" id="heroSearch">
+            <div class="pt-search__grid">
+              <label class="pt-field">
+                <span>城市</span>
+                <select id="heroCity" aria-label="选择城市"></select>
+              </label>
+              <label class="pt-field pt-field--wide">
+                <span>关键词</span>
+                <input id="heroKeyword" type="search" placeholder="小区名、地铁站或商圈，如 星海广场" autocomplete="off">
+              </label>
+              <label class="pt-field">
+                <span>区县</span>
+                <select id="heroDistrict" aria-label="选择区县">
+                  <option value="">全部区县</option>
+                </select>
+              </label>
+              <label class="pt-field">
+                <span>租金</span>
+                <select id="heroBudget" aria-label="选择租金范围">
+                  <option value="">不限</option>
+                  <option value="0-1500">1500 元以下</option>
+                  <option value="1500-2500">1500-2500 元</option>
+                  <option value="2500-3500">2500-3500 元</option>
+                  <option value="3500-">3500 元以上</option>
+                </select>
+              </label>
+              <button class="pt-search__submit" type="submit">搜索房源</button>
             </div>
-            <div class="gao_hero__panel-row">
-              <select class="yj-select" id="heroDistrict" aria-label="选择区域">
-                <option value="">不限区域</option>
-                <option>中山区</option><option>沙河口区</option><option>高新园区</option>
-                <option>西岗区</option><option>甘井子区</option><option>金州区</option>
-              </select>
-            </div>
-            <div class="yj-search-suggest">
-              <button type="button" data-term="星海">星海广场</button>
-              <button type="button" data-term="软件园">软件园</button>
+            <div class="pt-search__hot">
+              <span>热门搜索：</span>
               <button type="button" data-term="近地铁">近地铁</button>
+              <button type="button" data-term="整租">整租</button>
+              <button type="button" data-term="精装">精装</button>
+              <button type="button" data-term="可短租">可短租</button>
               <button type="button" data-term="海景">海景</button>
             </div>
           </form>
-          <div class="gao_hero__panel-foot">
-            <a href="ai-advisor.html">不想自己筛？让 AI 顾问按通勤和预算给出方案 <span>→</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 区域：用真实大连场景图建立空间感 -->
-    <section class="gao_section gao_section--paper">
-      <div class="container">
-        <div class="gao_section__head reveal">
-          <div>
-            <span class="yj-eyebrow">Districts</span>
-            <h2>先选一种海风，<br>再选一条通勤线。</h2>
-          </div>
-          <a class="gao_section__link" href="houses.html">查看全部房源 <span>→</span></a>
-        </div>
-        <div class="gao_home-districts">
-          <a class="gao_district reveal" href="houses.html?district=沙河口区">
-            <img src="assets/images/district-xinghai.jpg" alt="星海湾畔的城市建筑" loading="lazy">
-            <div><h3>沙河口区</h3><div class="gao_district__meta"><span>星海 · 西安路</span><span>6 套房源</span></div></div>
-            <span class="gao_district__arrow">→</span>
-          </a>
-          <a class="gao_district reveal" href="houses.html?district=中山区">
-            <img src="assets/images/district-zhongshan.jpg" alt="中山区滨海城市天际线" loading="lazy">
-            <div><h3>中山区</h3><div class="gao_district__meta"><span>东港 · 青泥洼</span><span>3 套房源</span></div></div>
-            <span class="gao_district__arrow">→</span>
-          </a>
-          <a class="gao_district reveal" href="houses.html?district=金州区">
-            <img src="assets/images/district-jinshitan.jpg" alt="金石滩海边" loading="lazy">
-            <div><h3>金州区</h3><div class="gao_district__meta"><span>金石滩 · 开发区</span><span>2 套房源</span></div></div>
-            <span class="gao_district__arrow">→</span>
-          </a>
-          <a class="gao_district reveal" href="houses.html?district=高新园区">
-            <img src="assets/images/district-laohutan.jpg" alt="大连滨海礁石与海浪" loading="lazy">
-            <div><h3>高新园区</h3><div class="gao_district__meta"><span>软件园 · 学子街</span><span>3 套房源</span></div></div>
-            <span class="gao_district__arrow">→</span>
-          </a>
-          <a class="gao_district reveal" href="houses.html?district=西岗区">
-            <img src="assets/images/district-venice.jpg" alt="大连东港威尼斯水城" loading="lazy">
-            <div><h3>西岗区</h3><div class="gao_district__meta"><span>人民广场 · 奥林匹克</span><span>2 套房源</span></div></div>
-            <span class="gao_district__arrow">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 精选房源：由后端真实数据接口驱动 -->
-    <section class="gao_section">
-      <div class="container">
-        <div class="gao_section__head reveal">
-          <div>
-            <span class="yj-eyebrow">Selected Homes</span>
-            <h2>这周，值得去看的几间房。</h2>
-          </div>
-          <a class="gao_section__link" href="houses.html?sort=latest">按最新发布排序 <span>→</span></a>
-        </div>
-        <div class="gao_home-featured" id="featuredGrid">
-          <div class="yj-skeleton yj-skeleton--card"></div>
-          <div class="yj-skeleton yj-skeleton--card"></div>
-          <div class="yj-skeleton yj-skeleton--card"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 服务价值：三条克制的产品承诺 -->
-    <section class="gao_section gao_section--tight">
-      <div class="container">
-        <div class="gao_home-values reveal">
-          <div class="gao_value">
-            <span class="gao_value__index">01 / REAL</span>
-            <h3>房源先核实，<br>再让你看见。</h3>
-            <p>面积、楼层、押付方式、地铁距离都落到具体字段，列表与详情来自同一套数据库，不做“图片仅供参考”的模糊表达。</p>
-          </div>
-          <div class="gao_value">
-            <span class="gao_value__index">02 / COMMUTE</span>
-            <h3>通勤不是形容词，<br>是分钟数。</h3>
-            <p>AI 顾问把软件园、星海广场、东港等真实 POI 放进计算，按步行、地铁和换乘给出可解释的通勤估计。</p>
-          </div>
-          <div class="gao_value">
-            <span class="gao_value__index">03 / CONTRACT</span>
-            <h3>签约前，<br>先把坑标出来。</h3>
-            <p>合同审查会定位押金、维修、解约与转租条款，给出风险等级、原文引用和可执行的修改建议，而不是一句“建议谨慎”。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AI 能力：不是聊天框，而是可审计的 Agent 流程 -->
-    <section class="gao_section gao_section--deep">
-      <div class="container">
-        <div class="gao_home-ai">
-          <div class="gao_home-ai__copy reveal">
-            <span class="yj-eyebrow" style="color:var(--coral-soft)">AI Rental Agent</span>
-            <h2 style="margin-top:14px">不是“聊两句”，<br>是把<em>决策链</em>走完。</h2>
-            <p>需求解析 → 候选召回 → 通勤与租金估算 → 本地知识检索 → 流式报告 → 敏感信息守卫 → 运行审计。每一步都在界面上留下痕迹。</p>
-            <ul class="gao_home-ai__list">
-              <li><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>大模型只负责理解与表达，房源评分由确定性规则计算</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>合同审查把模型结论与本地规则交叉校验，降低漏判</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>每次调用都记录提示词版本、耗时与 token 消耗</span></li>
-            </ul>
-            <a class="yj-btn yj-btn--light" href="ai-advisor.html" style="margin-top:26px">进入 AI 选房顾问 <span>→</span></a>
-          </div>
-          <div class="gao_ai-demo reveal">
-            <div class="gao_ai-demo__top"><span><i></i> AGENT LIVE TRACE</span><span>v1.2</span></div>
-            <div class="gao_ai-demo__messages">
-              <div class="gao_demo-msg gao_demo-msg--user"><p>高新园区，两居，3000 以内，通勤软件园 30 分钟。</p></div>
-              <div class="gao_demo-msg gao_demo-msg--ai"><span class="gao_demo-msg__avatar">悦</span><p>已解析 4 个槽位：区域、户型、预算、通勤。正在把 18 套房源按价格 / 通勤 / 面积 / 品质 / 生活匹配度打分。</p></div>
-              <div class="gao_demo-msg gao_demo-msg--ai"><span class="gao_demo-msg__avatar">悦</span><p>严格命中 0 套。给你两个可执行选择：软件园精装两居（3600，超预算 600）或青年社区开间（1800，少一间房）。理由和取舍都写进报告。</p></div>
+          <div class="pt-hero__tip">
+            <i>提醒</i>
+            <div>
+              <strong>租房小提醒</strong>
+              <p>先定通勤上限和预算，再沿地铁沿线筛选；看房带上证件，把押金退还、维修责任和水电交接都写进合同。</p>
             </div>
           </div>
         </div>
+
+        <aside class="pt-hero__side">
+          <div class="pt-side-card">
+            <div class="pt-side-card__head">
+              <h2>本城租房概况</h2>
+              <a href="market.html">查看行情</a>
+            </div>
+            <div class="pt-stat-grid">
+              <div><span>在租房源</span><b data-stat="onlineHouses">—</b><em>套</em></div>
+              <div><span>覆盖区县</span><b data-stat="districts">—</b><em>个</em></div>
+              <div><span>小区样本</span><b data-stat="communities">—</b><em>个</em></div>
+              <div><span>可切换城市</span><b data-stat="cityCount">—</b><em>座</em></div>
+            </div>
+            <div class="pt-side-card__districts">
+              <h3>热门区县与套均租金</h3>
+              <ul id="homeDistricts">
+                <li><span>正在读取</span><b>—</b></li>
+              </ul>
+            </div>
+            <div class="pt-side-card__links">
+              <a href="houses.html">按区县找房</a>
+              <a href="cities.html">切换城市</a>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="gao_section gao_section--tight">
-      <div class="container">
-        <div class="yj-card yj-card--deep reveal" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:38px 42px">
+    <nav class="pt-container pt-quick" aria-label="快捷入口">
+      <a href="houses.html"><i>房</i><div><strong>找房源</strong><span>区域、租金、户型、地铁</span></div></a>
+      <a href="communities.html"><i>区</i><div><strong>找小区</strong><span>小区底价与在租套数</span></div></a>
+      <a href="market.html"><i>价</i><div><strong>查行情</strong><span>城市与区县租金走势</span></div></a>
+      <a href="ai-advisor.html"><i></i><div><strong>帮你选房</strong><span>按预算和通勤给出取舍</span></div></a>
+    </nav>
+
+    <div class="pt-container pt-content">
+      <div class="pt-content__main">
+        <div class="pt-block-head">
           <div>
-            <span class="yj-eyebrow" style="color:var(--coral-soft)">Ready to move?</span>
-            <h2 style="color:var(--paper);font-size:28px;margin-top:10px">先去看房，再决定要不要留下。</h2>
-            <p style="margin-top:8px">注册后可收藏、预约看房、提交租房需求，并在个人中心跟踪每一笔订单。</p>
+            <h2><span data-city-label>大连</span>在租房源</h2>
+            <p>按发布时间与热度排序，点开可看户型、配套和预约看房</p>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="yj-btn yj-btn--light" href="register.html">创建租客账号</a>
-            <a class="yj-btn yj-btn--coral" href="houses.html">直接找房</a>
-          </div>
+          <a href="houses.html?sort=latest">查看全部房源 →</a>
+        </div>
+        <div class="pt-listing-grid" id="featuredGrid">
+          <div class="yj-skeleton yj-skeleton--card"></div>
+          <div class="yj-skeleton yj-skeleton--card"></div>
+          <div class="yj-skeleton yj-skeleton--card"></div>
+        </div>
+      </div>
+
+      <aside class="pt-content__side">
+        <div class="pt-side-box">
+          <h3>热门城市</h3>
+          <ul class="pt-rank-list" id="hotCities"></ul>
+        </div>
+        <div class="pt-side-box">
+          <h3>租金参考</h3>
+          <table class="pt-mini-market">
+            <thead><tr><th>城市</th><th>在租</th><th>套均月租</th></tr></thead>
+            <tbody id="marketRows"></tbody>
+          </table>
+        </div>
+        <div class="pt-side-box">
+          <h3>租房指南</h3>
+          <div class="pt-guide-list" id="homeArticles"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="pt-container pt-city-section">
+      <div class="pt-block-head">
+        <div>
+          <h2>全国城市</h2>
+          <p>已开通 <b data-stat="cityCount">—</b> 座城市，进入城市后只显示本城房源</p>
+        </div>
+        <a href="cities.html">全部城市 →</a>
+      </div>
+      <div class="pt-city-grid" id="homeCities"></div>
+    </section>
+
+    <section class="pt-container">
+      <div class="pt-ai-band">
+        <div>
+          <h2>不确定先看哪套？帮你排好优先级</h2>
+          <p>上传房间照片，可以提前了解采光、户型和明显瑕疵；也可以输入预算与通勤地点，整理一份带推荐理由的看房清单。</p>
+        </div>
+        <div class="pt-ai-band__actions">
+          <a href="ai-vision.html">拍照看房</a>
+          <a href="ai-advisor.html">帮你选房</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 页脚：项目信息与课程信息 -->
   <footer class="gao_footer">
     <div class="gao_footer__inner">
-      <div class="gao_footer__top">
-        <div class="gao_footer__brand">
-          <a class="gao_brand" href="index.html">
-            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <path d="M6 19.5 20 7l14 12.5" stroke="#F7F3EA" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M10 18v15h20V18" stroke="#F7F3EA" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
-            </svg>
-            <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · DALIAN</span></span>
-          </a>
-          <p>一个把真实房源、AI 决策与合同风险放在一起的租房平台。项目为《高级网页设计 I》课程大作业，数据与模型调用均来自本地可运行系统。</p>
-        </div>
-        <div class="gao_footer__col">
-          <h4>找房</h4>
-          <a href="houses.html">全部房源</a>
-          <a href="houses.html?district=沙河口区">沙河口区</a>
-          <a href="houses.html?district=高新园区">高新园区</a>
-          <a href="houses.html?sort=rentAsc">租金从低到高</a>
-        </div>
-        <div class="gao_footer__col">
-          <h4>AI 能力</h4>
-          <a href="ai-advisor.html">选房顾问</a>
-          <a href="ai-contract.html">合同审查</a>
-          <a href="admin.html">后台洞察</a>
-          <a href="me.html">我的订单</a>
-        </div>
-        <div class="gao_footer__col">
-          <h4>课程信息</h4>
-          <span>高级网页设计 I</span>
-          <span>高亚妮 · 24001010432</span>
-          <span>2026-2027 第 1 学期</span>
-          <span>大连东软信息学院</span>
-        </div>
+      <div class="gao_footer__brand">
+        <a class="gao_brand" href="index.html"><span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span></a>
+        <p>全国 36 城租房服务，把房源、小区、行情和看房安排集中整理好，陪你安心找到合适的家。</p>
       </div>
-      <div class="gao_footer__bottom">
-        <span>© <span data-year>2026</span> 悦居 YUEJU · 课程演示项目</span>
-        <span>原生 HTML / CSS / JavaScript · Spring Boot · H2 · DeepSeek-V4-Flash</span>
+      <div class="gao_footer__col">
+        <h4>找房</h4>
+        <a href="houses.html">全部房源</a><a href="cities.html">按城市找</a><a href="communities.html">看看小区</a><a href="compare.html">房源对比</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>生活工具</h4>
+        <a href="ai-advisor.html">帮你选房</a><a href="ai-contract.html">合同检查</a><a href="ai-vision.html">照片看房</a><a href="demand.html">提交求租需求</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>关于悦居</h4>
+        <a href="articles.html">租房资讯</a><a href="market.html">租金行情</a><a href="favorites.html">我的收藏</a><span>认真找房，安心入住</span>
       </div>
     </div>
+    <div class="gao_footer__bottom"><span>© <span data-year>2026</span> 悦居 YUEJU · 找个喜欢的小家</span><span>把小日子，住成喜欢的样子</span></div>
   </footer>
 
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/index.js"></script>
+  <script src="js/friendly.js"></script>
 </body>
 </html>
-

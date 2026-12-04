@@ -35,7 +35,7 @@
         '<a class="yj-btn yj-btn--coral" href="houses.html">去找房</a>' + (guest ? ' <a class="yj-btn yj-btn--ghost" href="login.html">登录同步</a>' : ''));
       return;
     }
-    grid.innerHTML = list.map(house => YJ.ui.houseCard(house, { badge: '已收藏' })).join('');
+    grid.innerHTML = YJ.ui.houseCards(list, { badge: '已收藏' });
     await YJ.ui.syncFavorites();
     YJ.ui.initReveal();
   }

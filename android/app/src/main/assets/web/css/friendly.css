@@ -1,0 +1,96 @@
+/* 悦居网页端专属收尾：全站浅色插画页脚与桌面布局优化。 */
+
+/* 通用社区插画不含城市地标，适用于全部 36 城。 */
+.gao_footer {
+  background: #f8f2e3;
+  color: var(--ink);
+  border-top: 2px solid var(--line);
+  position: relative;
+}
+.gao_footer::before {
+  background: url("../assets/images/footer-community.png") center / cover no-repeat;
+  opacity: 1;
+  filter: none;
+}
+.gao_footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(255, 248, 233, .98) 0%,
+    rgba(255, 248, 233, .94) 38%,
+    rgba(255, 248, 233, .82) 62%,
+    rgba(255, 248, 233, .58) 82%,
+    rgba(255, 248, 233, .5) 100%);
+}
+.gao_footer__inner, .gao_footer__bottom { position: relative; z-index: 2; }
+.gao_footer__inner { border-bottom-color: rgba(126, 108, 83, .2); }
+.gao_footer__brand .gao_brand__name { color: var(--teal-deep); }
+.gao_footer__brand .gao_brand__en { color: #9b8c76; }
+.gao_footer__brand p { color: #746a5d; line-height: 1.85; }
+.gao_footer__col h4 { color: #4c806c; font-size: 13px; letter-spacing: .08em; }
+.gao_footer__col a, .gao_footer__col span { color: #746a5d; }
+.gao_footer__col a:hover { color: #d97958; }
+.gao_footer__bottom { color: #9a8b76; }
+.gao_footer__bottom strong { color: #746a5d; }
+.gao_footer__top { border-bottom-color: rgba(126, 108, 83, .2); }
+
+/* 页脚品牌图标由深色描边改为薄荷绿与杏橙。 */
+.gao_footer .gao_brand svg path:first-child,
+.gao_footer .gao_brand svg path:nth-child(2) { stroke: #4c917a; }
+.gao_footer .gao_brand svg path:last-child { stroke: #df8462; }
+
+/* 桌面端保留宽阔布局，仅统一亲切配色与圆润组件。 */
+@media (min-width: 721px) {
+  .gao_nav__inner { height: var(--nav-h); }
+  .gao_menu { gap: 4px; }
+  .gao_menu a { border: 0; border-radius: 13px; padding: 8px 11px; font-size: 13px; }
+  .gao_menu a:hover, .gao_menu a.is-active { color: var(--teal-deep); background: #e3f0e6; border-bottom-color: transparent; }
+  .gao_menu a.is-active::after { display: none; }
+  .gao_nav__actions > a, .gao_nav__actions .yj-btn { border-radius: 13px; }
+  .gao_city-trigger { border-radius: 12px; background: #fffdf7; }
+  .gao_pagehead { padding: 54px 0 42px; }
+  .gao_section { padding: 70px 0; }
+  .gao_section--tight { padding: 48px 0; }
+  .gao_footer { padding: 56px 0 26px; }
+  .gao_footer__inner { padding-bottom: 30px; }
+  .yj-house-card:hover { transform: translateY(-3px); box-shadow: 0 7px 0 rgba(111, 91, 66, .08); border-color: #cbbda5; }
+  .gao_auth-card { padding: 38px; }
+}
+
+@media (max-width: 720px) {
+  .gao_footer::after {
+    background: rgba(255, 248, 233, .88);
+  }
+  .gao_footer__bottom { width: auto; margin-left: 16px; margin-right: 16px; }
+}
+
+/* 登录与注册也使用同一款社区插画，避免城市限定与深暗色调。 */
+.gao_auth__visual { background: #eef1df; }
+.gao_auth__visual img { object-position: 68% center; opacity: 1; }
+.gao_auth__visual::after {
+  background: linear-gradient(180deg, rgba(255, 248, 233, .12), rgba(255, 248, 233, .3) 52%, rgba(255, 248, 233, .88));
+}
+.gao_auth__visual .gao_brand__name { color: var(--teal-deep) !important; }
+.gao_auth__visual .gao_brand__en { color: #8f806b !important; }
+.gao_auth__quote {
+  color: var(--ink);
+  background: rgba(255, 254, 249, .84);
+  border: 1px solid rgba(205, 187, 157, .75);
+  border-radius: 24px;
+  padding: 24px 26px;
+  box-shadow: 0 6px 0 rgba(111, 91, 66, .06);
+  backdrop-filter: blur(5px);
+}
+.gao_auth__quote h2 { color: var(--teal-deep); line-height: 1.35; }
+.gao_auth__quote p { color: #756a5d; line-height: 1.8; }
+.gao_auth__panel {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(119, 158, 126, .12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* 照片页的空预览不显示破图图标。 */
+#visionImage:not([src]), #visionImage[src=""] { visibility: hidden; }

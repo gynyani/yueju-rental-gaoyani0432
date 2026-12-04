@@ -1,0 +1,218 @@
+[
+  {
+    "city": "dalian",
+    "file": "assets/images/cities-final/dalian.jpg",
+    "source": "web\\assets\\images\\cities\\dalian-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "beijing",
+    "file": "assets/images/cities-final/beijing.jpg",
+    "source": "web\\assets\\images\\cities\\beijing-2.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "shanghai",
+    "file": "assets/images/cities-final/shanghai.jpg",
+    "source": "web\\assets\\images\\cities\\candidates\\shanghai-a.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "shenzhen",
+    "file": "assets/images/cities-final/shenzhen.jpg",
+    "source": "web\\assets\\images\\cities\\shenzhen-2.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "hangzhou",
+    "file": "assets/images/cities-final/hangzhou.jpg",
+    "source": "web\\assets\\images\\cities\\hangzhou-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "nanjing",
+    "file": "assets/images/cities-final/nanjing.jpg",
+    "source": "web\\assets\\images\\cities\\nanjing-2.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "suzhou",
+    "file": "assets/images/cities-final/suzhou.jpg",
+    "source": "web\\assets\\images\\cities\\suzhou-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "chongqing",
+    "file": "assets/images/cities-final/chongqing.jpg",
+    "source": "web\\assets\\images\\cities\\chongqing-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "wuhan",
+    "file": "assets/images/cities-final/wuhan.jpg",
+    "source": "web\\assets\\images\\cities\\wuhan-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "zhengzhou",
+    "file": "assets/images/cities-final/zhengzhou.jpg",
+    "source": "web\\assets\\images\\cities\\zhengzhou-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "tianjin",
+    "file": "assets/images/cities-final/tianjin.jpg",
+    "source": "web\\assets\\images\\cities\\tianjin-2.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "qingdao",
+    "file": "assets/images/cities-final/qingdao.jpg",
+    "source": "web\\assets\\images\\cities\\qingdao-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "jinan",
+    "file": "assets/images/cities-final/jinan.jpg",
+    "source": "web\\assets\\images\\cities\\candidates\\jinan-a.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "changchun",
+    "file": "assets/images/cities-final/changchun.jpg",
+    "source": "web\\assets\\images\\cities\\changchun-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "haerbin",
+    "file": "assets/images/cities-final/haerbin.jpg",
+    "source": "web\\assets\\images\\cities\\haerbin-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "shijiazhuang",
+    "file": "assets/images/cities-final/shijiazhuang.jpg",
+    "source": "web\\assets\\images\\cities\\shijiazhuang-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "nanchang",
+    "file": "assets/images/cities-final/nanchang.jpg",
+    "source": "web\\assets\\images\\cities\\nanchang-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "fuzhou",
+    "file": "assets/images/cities-final/fuzhou.jpg",
+    "source": "web\\assets\\images\\cities\\fuzhou-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "xiamen",
+    "file": "assets/images/cities-final/xiamen.jpg",
+    "source": "web\\assets\\images\\cities\\candidates\\xiamen-a.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "kunming",
+    "file": "assets/images/cities-final/kunming.jpg",
+    "source": "web\\assets\\images\\cities\\kunming-2.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "guiyang",
+    "file": "assets/images/cities-final/guiyang.jpg",
+    "source": "web\\assets\\images\\cities\\guiyang-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "lanzhou",
+    "file": "assets/images/cities-final/lanzhou.jpg",
+    "source": "web\\assets\\images\\cities\\lanzhou-2.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "xining",
+    "file": "assets/images/cities-final/xining.jpg",
+    "source": "web\\assets\\images\\cities\\xining-2.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "yinchuan",
+    "file": "assets/images/cities-final/yinchuan.jpg",
+    "source": "web\\assets\\images\\cities\\yinchuan-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "wulumuqi",
+    "file": "assets/images/cities-final/wulumuqi.jpg",
+    "source": "web\\assets\\images\\cities\\wulumuqi-1.jpg",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "guangzhou",
+    "file": "assets/images/cities-final/guangzhou.jpg",
+    "source": "https://aka.doubaocdn.com/l/UruhDiTeIZ",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "changsha",
+    "file": "assets/images/cities-final/changsha.jpg",
+    "source": "https://aka.doubaocdn.com/l/vwouMqeVUV",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "shenyang",
+    "file": "assets/images/cities-final/shenyang.jpg",
+    "source": "https://aka.doubaocdn.com/l/9kJeKRYcP3",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "taiyuan",
+    "file": "assets/images/cities-final/taiyuan.jpg",
+    "source": "https://aka.doubaocdn.com/l/KidVyimcgU",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "hefei",
+    "file": "assets/images/cities-final/hefei.jpg",
+    "source": "https://aka.doubaocdn.com/l/RXf1fAfMtA",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "haikou",
+    "file": "assets/images/cities-final/haikou.jpg",
+    "source": "https://aka.doubaocdn.com/l/sVxeWmOTkI",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "nanning",
+    "file": "assets/images/cities-final/nanning.jpg",
+    "source": "https://aka.doubaocdn.com/l/eRgzYtL8jx",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "huhehaote",
+    "file": "assets/images/cities-final/huhehaote.jpg",
+    "source": "https://aka.doubaocdn.com/l/0Crh4vvTFM",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "lasa",
+    "file": "assets/images/cities-final/lasa.jpg",
+    "source": "https://aka.doubaocdn.com/l/oq8pUgoo3t",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "xian",
+    "file": "assets/images/cities-final/xian.jpg",
+    "source": "https://aka.doubaocdn.com/l/9XtAZ0VhpY",
+    "note": "仅用于课程演示"
+  },
+  {
+    "city": "chengdu",
+    "file": "assets/images/cities-final/chengdu.jpg",
+    "source": "https://aka.doubaocdn.com/l/VMPQCFouwM",
+    "note": "仅用于课程演示"
+  }
+]

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发布需求 · 悦居大连租房</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/editorial.css">
+  <script src="js/city-data.js"></script>
+  <script src="js/city.js"></script>
+  <link rel="stylesheet" href="css/friendly-base.css">
+  <link rel="stylesheet" href="css/friendly.css">
+</head>
+<body>
+  <header class="gao_nav">
+    <div class="gao_nav__inner">
+      <a class="gao_brand" href="index.html" aria-label="悦居首页">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 19.5 20 7l14 12.5" stroke="#0E3B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 18v15h20V18" stroke="#0E3B36" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span>
+      </a>
+      <nav class="gao_menu" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="cities.html">城市</a>
+        <a href="houses.html">找房</a>
+        <a href="communities.html">小区</a>
+        <a href="market.html">行情</a>
+        <a href="articles.html">资讯</a>
+        <a href="ai-advisor.html">帮你选房</a>
+        <a href="ai-contract.html">合同检查</a>
+        <a href="favorites.html">收藏</a>
+        <a href="me.html">我的</a>
+      </nav>
+      <div class="gao_nav__actions" data-nav-auth></div>
+      <button class="gao_nav__toggle" type="button" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="gao_main">
+    <section class="gao_pagehead">
+      <div class="gao_pagehead__inner">
+        <div class="gao_breadcrumb"><a href="index.html">首页</a>
+        <a href="cities.html">城市</a><span>/</span><span>发布需求</span></div>
+        <h1>发布租房需求</h1>
+        <p class="gao_pagehead__lead">需求会进入后台需求列表，由运营人员联系确认区域、预算与入住时间；如果希望系统直接推荐房源，可使用 帮你选房。</p>
+      </div>
+    </section>
+
+    <section class="gao_section gao_section--tight">
+      <div class="container">
+        <div class="gao_demand-layout">
+          <div class="gao_demand-form">
+            <span class="yj-eyebrow">Post a Demand</span>
+            <h2 style="margin-top:8px">发布租房需求</h2>
+            <p>带 * 的是必填项。手机号只用于后台联系，不会公开在房源页。</p>
+            <form id="demandForm">
+              <div class="gao_demand-form__grid">
+                <div class="yj-field">
+                  <label for="demandType">需求类型 *</label>
+                  <select class="yj-select" id="demandType">
+                    <option value="整租">整租</option>
+                    <option value="合租">合租</option>
+                    <option value="公寓">公寓</option>
+                    <option value="海景房">海景房</option>
+                  </select>
+                </div>
+                <div class="yj-field">
+                  <label for="demandDistrict">意向区域 *</label>
+                  <select class="yj-select" id="demandDistrict" required>
+                    <option value="">请选择</option>
+                    <option>中山区</option><option>沙河口区</option><option>高新园区</option>
+                    <option>西岗区</option><option>甘井子区</option><option>金州区</option>
+                  </select>
+                </div>
+                <div class="yj-field">
+                  <label for="demandLayout">期望户型</label>
+                  <select class="yj-select" id="demandLayout">
+                    <option value="1室1厅1卫">一居 / 开间</option>
+                    <option value="2室1厅1卫">两居</option>
+                    <option value="3室2厅2卫">三居</option>
+                  </select>
+                </div>
+                <div class="yj-field">
+                  <label for="demandMoveIn">期望入住</label>
+                  <input class="yj-input" id="demandMoveIn" type="date">
+                </div>
+                <div class="yj-field">
+                  <label for="demandMin">预算下限（元/月）</label>
+                  <input class="yj-input" id="demandMin" type="number" min="0" step="100" placeholder="2000">
+                </div>
+                <div class="yj-field">
+                  <label for="demandMax">预算上限（元/月）</label>
+                  <input class="yj-input" id="demandMax" type="number" min="0" step="100" placeholder="3500">
+                </div>
+                <div class="yj-field">
+                  <label for="demandContact">联系人 *</label>
+                  <input class="yj-input" id="demandContact" placeholder="怎么称呼你" required>
+                </div>
+                <div class="yj-field">
+                  <label for="demandPhone">手机号 *</label>
+                  <input class="yj-input" id="demandPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号" required>
+                </div>
+              </div>
+              <div class="yj-field" style="margin-top:12px">
+                <label for="demandRemark">补充说明</label>
+                <textarea class="yj-textarea" id="demandRemark" rows="3" placeholder="例如：希望 12 月中旬入住，能接受合租，最好离地铁近"></textarea>
+              </div>
+              <button class="yj-btn yj-btn--coral yj-btn--block" type="submit" id="demandSubmit" style="margin-top:14px">发布需求</button>
+              <p style="color:var(--moss);font-size:10px;margin-top:10px">提交后需求进入后台匹配池，状态更新会显示在右侧列表。</p>
+            </form>
+          </div>
+
+          <div>
+            <div class="gao_collection-head">
+              <div>
+                <h2 style="font-size:23px">我发布的需求</h2>
+                <p id="demandSummary">登录后显示</p>
+              </div>
+              <button class="yj-btn yj-btn--ghost yj-btn--sm" type="button" id="demandRefresh">刷新</button>
+            </div>
+            <div class="gao_demand-list" id="demandList">
+              <div class="yj-skeleton" style="height:140px"></div>
+              <div class="yj-skeleton" style="height:140px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gao_footer">
+    <div class="gao_footer__inner">
+      <div class="gao_footer__brand">
+        <a class="gao_brand" href="index.html"><span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span></a>
+        <p>全国 36 城租房服务，把房源、小区、行情和看房安排集中整理好，陪你安心找到合适的家。</p>
+      </div>
+      <div class="gao_footer__col">
+        <h4>找房</h4>
+        <a href="houses.html">全部房源</a><a href="cities.html">按城市找</a><a href="communities.html">看看小区</a><a href="compare.html">房源对比</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>生活工具</h4>
+        <a href="ai-advisor.html">帮你选房</a><a href="ai-contract.html">合同检查</a><a href="ai-vision.html">照片看房</a><a href="demand.html">提交求租需求</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>关于悦居</h4>
+        <a href="articles.html">租房资讯</a><a href="market.html">租金行情</a><a href="favorites.html">我的收藏</a><span>认真找房，安心入住</span>
+      </div>
+    </div>
+    <div class="gao_footer__bottom"><span>© <span data-year>2026</span> 悦居 YUEJU · 找个喜欢的小家</span><span>把小日子，住成喜欢的样子</span></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/demand.js"></script>
+  <script src="js/friendly.js"></script>
+</body>
+</html>
+
+

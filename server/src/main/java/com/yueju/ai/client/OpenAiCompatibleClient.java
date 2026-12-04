@@ -56,12 +56,19 @@ public class OpenAiCompatibleClient implements LlmClient {
 
     @Override
     public LlmResult chat(List<LlmMessage> messages, double temperature, int maxTokens) {
+        return chatWithModel(properties.getModel(), messages, temperature, maxTokens);
+    }
+
+    /**
+     * 指定模型调用：普通文本走 DeepSeek，多模态看房走 Qwen3-Omni，协议完全一致。
+     */
+    public LlmResult chatWithModel(String model, List<LlmMessage> messages, double temperature, int maxTokens) {
         if (!available()) {
             throw new LlmException("未配置大模型 API Key");
         }
         long start = System.currentTimeMillis();
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("model", properties.getModel());
+        body.put("model", model);
         body.put("messages", messages);
         body.put("temperature", temperature);
         body.put("max_tokens", maxTokens);
@@ -82,7 +89,7 @@ public class OpenAiCompatibleClient implements LlmClient {
                     ? choices.get(0).path("message").path("content").asText("") : "";
             LlmResult result = new LlmResult();
             result.setContent(content);
-            result.setModel(root.path("model").asText(properties.getModel()));
+            result.setModel(root.path("model").asText(model));
             fillUsage(result, root.path("usage"));
             result.setLatencyMs(System.currentTimeMillis() - start);
             return result;
@@ -211,3 +218,4 @@ public class OpenAiCompatibleClient implements LlmClient {
         return value == null || value.length() <= length ? value : value.substring(0, length) + "…";
     }
 }
+

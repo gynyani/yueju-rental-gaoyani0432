@@ -19,8 +19,14 @@ public class House {
     private Long id;
     private Long typeId;
     private String typeName;
+    private Long communityId;
+    private String communityName;
+    private Long agentId;
+    private String agentName;
     private String title;
     private String subtitle;
+    private String cityCode;
+    private String cityName;
     private String district;
     private String street;
     private String address;
@@ -45,6 +51,9 @@ public class House {
     private String highlights;
     private BigDecimal lat;
     private BigDecimal lng;
+    private Integer elevator;
+    private Integer viewCount;
+    private LocalDate availableDate;
     private Integer status;
     private Integer featured;
     private LocalDate publishTime;

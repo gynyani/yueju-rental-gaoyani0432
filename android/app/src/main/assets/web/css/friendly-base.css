@@ -1,0 +1,291 @@
+/* 悦居手机端：奶油底色、圆润卡片与轻手绘质感。仅打包进安卓 APP。 */
+:root {
+  --ink: #51483f;
+  --ink-soft: #756a60;
+  --teal: #5ca992;
+  --teal-deep: #397c6b;
+  --teal-light: #77bba6;
+  --paper: #fff8e9;
+  --paper-deep: #f7edda;
+  --card: #fffef9;
+  --coral: #ec8b68;
+  --coral-soft: #f7b494;
+  --moss: #879b80;
+  --sand: #f5d890;
+  --line: #e8d9c2;
+  --line-soft: #f2e8d8;
+  --success: #5a9b78;
+  --warning: #c79342;
+  --danger: #c96b61;
+  --serif: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --shadow-sm: 0 4px 0 rgba(111, 91, 66, .05);
+  --shadow-md: 0 7px 0 rgba(111, 91, 66, .07);
+  --shadow-lg: 0 12px 28px rgba(111, 91, 66, .12);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --radius-lg: 30px;
+  --nav-h: 68px;
+}
+
+html { background: var(--paper); }
+body {
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(126, 155, 128, .09) .7px, transparent .7px);
+  background-size: 15px 15px;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+h1, h2, h3, h4, h5 { font-family: var(--sans); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+p { color: var(--ink-soft); }
+a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button, .yj-btn, .pt-search__submit { font-family: var(--sans); }
+
+/* 顶部导航 */
+.gao_nav {
+  background: rgba(255, 248, 233, .97);
+  border-bottom: 2px solid #eadcc6;
+  backdrop-filter: none;
+}
+.gao_nav.is-compact { background: rgba(255, 248, 233, .98); border-bottom-color: #eadcc6; box-shadow: none; }
+.gao_brand__name { color: var(--teal-deep); font-weight: 800; letter-spacing: .12em; }
+.gao_brand__en { color: #a29582; letter-spacing: .18em; }
+.gao_brand svg { filter: drop-shadow(0 2px 0 rgba(81,72,63,.08)); }
+.gao_menu { background: #fff9ec; border: 2px solid var(--line); border-radius: 0 0 22px 22px; box-shadow: var(--shadow-md); }
+.gao_menu a { color: var(--ink-soft); border-radius: 14px; }
+.gao_menu a.is-active { color: var(--teal-deep); background: #e1f1e7; }
+.gao_menu a.is-active::after { display: none; }
+.gao_nav__toggle { border: 2px solid var(--line); background: #fffdf6; border-radius: 14px; }
+.gao_nav__toggle span { height: 2px; border-radius: 2px; background: var(--ink); }
+.gao_user, .yj-avatar-lg, .gao_avatar { font-family: var(--sans); }
+
+/* 像手帐卡片一样的内容容器 */
+.yj-card, .yj-house-card, .pt-search, .pt-side-card, .pt-side-box,
+.gao_advisor-panel, .gao_contract-panel, .gao_booking, .yj-vision-input,
+.yj-vision-result, .gao_auth-card, .gao_list-aside, .gao_profile__aside,
+.gao_community-card, .gao_agent-card, .gao_article-row, .gao_market-panel,
+.gao_demand-form, .gao_me-order, .gao_settings-card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.yj-house-card { overflow: hidden; }
+.yj-house-card__media { border-radius: 18px 18px 0 0; }
+.yj-house-card__body { padding: 16px; }
+.yj-house-card__meta { color: #8b7e70; }
+.yj-house-card h3 { font-size: 18px; line-height: 1.45; }
+.yj-price { color: #dd7554; font-weight: 800; }
+.yj-house-card__tags .yj-badge:nth-child(2) { background: #fff0c8; color: #94712d; }
+.yj-house-card__tags .yj-badge:nth-child(3) { background: #e5edf9; color: #617d9b; }
+
+/* 按钮、标签与表单 */
+.yj-btn, .pt-search__submit, .yj-vision-submit {
+  min-height: 46px;
+  border: 2px solid #4f8f7c;
+  border-radius: 15px;
+  background: var(--teal);
+  color: #fffef8;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #397c6b;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.yj-btn:hover, .pt-search__submit:hover { background: var(--teal-light); box-shadow: 0 3px 0 #397c6b; transform: translateY(-1px); }
+.yj-btn:active, .pt-search__submit:active { transform: translateY(2px); box-shadow: 0 1px 0 #397c6b; }
+.yj-btn--coral, .pt-search__submit { background: var(--coral); border-color: #d87958; box-shadow: 0 3px 0 #c66b4d; }
+.yj-btn--coral:hover, .pt-search__submit:hover { background: #f09a78; box-shadow: 0 3px 0 #c66b4d; }
+.yj-btn--ghost { color: var(--teal-deep); background: #fffdf7; border-color: var(--line); box-shadow: 0 3px 0 #e6d8c1; }
+.yj-btn--ghost:hover { color: var(--teal-deep); background: #edf6ef; border-color: #aacbb9; box-shadow: 0 3px 0 #c3d9ca; }
+.yj-btn--light { background: #fff9e9; color: var(--teal-deep); }
+.yj-btn--sm { min-height: 36px; border-radius: 12px; box-shadow: none; }
+.yj-icon-btn { border: 2px solid var(--line); border-radius: 13px; background: #fffdf7; }
+.yj-badge { background: #e5f2e9; color: #4c806c; border-radius: 9px; padding: 4px 9px; }
+.yj-badge--coral { background: #fde8dc; color: #bd6d50; }
+.yj-badge--sand, .yj-badge--warning { background: #fff0c8; color: #93712f; }
+.yj-badge--success { background: #e0f1e4; color: #4c8763; }
+.yj-chip { background: #fffdf7; border: 2px solid var(--line); border-radius: 13px; color: var(--ink-soft); }
+.yj-chip.is-active { background: #dff0e5; border-color: #80b39d; color: #397c6b; }
+.yj-input, .yj-select, .yj-textarea, .yj-input-group,
+.pt-field select, .pt-field input, .yj-vision-form select, .yj-vision-form textarea {
+  border: 2px solid var(--line);
+  border-radius: 13px;
+  background: #fffef9;
+  color: var(--ink);
+}
+.yj-input:focus, .yj-select:focus, .yj-textarea:focus, .yj-input-group:focus-within,
+.pt-field input:focus, .pt-field select:focus { border-color: #82b7a3; box-shadow: 0 0 0 3px #e5f2e9; }
+input::placeholder, textarea::placeholder { color: #b1a594; }
+
+/* 首页 */
+.pt-hero { background: #f2f4e8; border-bottom: 2px solid #e1dfc9; }
+.pt-hero::before { content: ""; position: absolute; width: 130px; height: 130px; right: -42px; top: 26px; border-radius: 50%; background: #f9dda0; opacity: .45; }
+.pt-hero { position: relative; overflow: hidden; }
+.pt-hero__inner { position: relative; z-index: 1; }
+.pt-breadcrumb, .pt-breadcrumb a { color: #9b8f7d; }
+.pt-hero h1 { color: #4c493f; }
+.pt-hero__lead { color: #7b7467; }
+.pt-search { padding: 15px; border-radius: 22px; }
+.pt-search__hot button { border: 1px solid var(--line); border-radius: 10px; background: #fffaf0; color: #857665; }
+.pt-quick { gap: 12px; }
+.pt-quick a { border: 2px solid var(--line); border-radius: 19px; background: #fffdf6; box-shadow: var(--shadow-sm); }
+.pt-quick a:nth-child(2) { background: #eef5e8; }
+.pt-quick a:nth-child(3) { background: #fff3d7; }
+.pt-quick a:nth-child(4) { background: #fdece2; }
+.pt-quick i { border-radius: 13px; background: #dceee3; color: #4e8c76; font-weight: 800; transform: rotate(-3deg); }
+.pt-quick a:nth-child(2) i { background: #d7e7c8; color: #6b8953; }
+.pt-quick a:nth-child(3) i { background: #f5d98c; color: #997326; }
+.pt-quick a:nth-child(4) i { background: #f8c7ae; color: #b86648; }
+.pt-block-head { border-bottom-color: var(--line); }
+.pt-side-box, .pt-side-card { border-radius: 20px; }
+.pt-city-tile { border: 2px solid #e4d6c0; border-radius: 17px; }
+.pt-ai-band { background: #dfeee3; border: 2px solid #bbd4c1; border-radius: 24px; color: var(--ink); }
+.pt-ai-band h2 { color: var(--ink); }
+.pt-ai-band p { color: var(--ink-soft); }
+.pt-ai-band__actions a { border: 2px solid #84ad96; border-radius: 13px; color: var(--teal-deep); }
+.pt-ai-band__actions a:first-child { background: var(--coral); border-color: #d87958; color: white; }
+
+/* 页头与详情 */
+.gao_pagehead { background: #f1f3e6; border-bottom: 2px solid #e1dfc9; }
+.gao_pagehead h1 { letter-spacing: 0; }
+.gao_breadcrumb, .gao_breadcrumb a { color: #9b8f7d; }
+.yj-kicker { color: #b87556; letter-spacing: .12em; }
+.gao_gallery__main, .gao_gallery__thumbs img { border-radius: 18px; }
+.gao_booking { border-top: 3px solid var(--coral); }
+.gao_facilities > div { border-radius: 14px; background: #f6f3e8; }
+.gao_advisor-panel__head, .gao_report-toolbar { border-bottom-color: var(--line-soft); }
+.gao_ai-placeholder svg { color: var(--coral); }
+.gao_candidate { border: 2px solid var(--line-soft); border-radius: 16px; background: #fffdf7; }
+.yj-step.is-done { border-color: #9bc3ad; }
+.yj-vision-drop { border: 2px dashed #d5bb94; border-radius: 20px; background: #fff7e8; }
+.yj-vision-drop__icon { color: var(--coral); }
+.yj-vision-result { background: #fffdf7; }
+.yj-vision-grid > div { border-radius: 13px; background: #f5f4e9; }
+
+/* 登录注册：手机端直接显示表单，不被大幅照片挤到下方 */
+.gao_auth__panel { background: #f4f2e6; }
+.gao_auth-card { border-top: 4px solid var(--coral); }
+.gao_auth-tabs button.is-active { background: #dfeee3; color: var(--teal-deep); }
+
+/* 底部导航由 app-friendly.js 注入 */
+.app-tabbar {
+  position: fixed;
+  z-index: 1200;
+  left: 10px;
+  right: 10px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  height: 66px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 5px 4px;
+  border: 2px solid #e4d3b9;
+  border-radius: 22px;
+  background: rgba(255, 254, 249, .98);
+  box-shadow: 0 6px 20px rgba(91, 75, 56, .16);
+}
+.app-tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px; color: #918371; font-size: 10px; line-height: 1.2; }
+.app-tabbar a span:first-child { font-size: 21px; font-family: var(--sans); font-weight: 700; height: 25px; }
+.app-tabbar a.is-active { background: #e0f0e4; color: #3f826e; }
+.app-tabbar a:nth-child(3).is-active { background: #fde5d8; color: #bd6c4d; }
+.app-tabbar-space { height: 84px; }
+.app-filter-toggle { display: none; }
+body.has-app-tabbar .gao_footer { padding-bottom: 95px; }
+body.has-app-tabbar .yj-compare-bar { bottom: 86px; }
+
+@media (max-width: 720px) {
+  :root { --nav-h: 64px; }
+  body { font-size: 14px; }
+  .gao_main { padding-top: var(--nav-h); }
+  .gao_nav__inner { width: calc(100% - 24px); }
+  .gao_brand svg { width: 31px; height: 31px; }
+  .gao_brand__name { font-size: 19px; }
+  .gao_nav__actions .yj-btn { min-height: 34px; padding: 0 12px; border-radius: 12px; font-size: 12px; }
+  .container, .pt-container { width: auto; max-width: none; margin-left: 16px; margin-right: 16px; padding-left: 0; padding-right: 0; }
+  .gao_section, .gao_section--tight { padding: 28px 0; }
+  .pt-hero { padding: 22px 0 24px; }
+  .pt-hero h1 { font-size: 30px; }
+  .pt-hero__lead { font-size: 13px; line-height: 1.75; }
+  .pt-search__grid { gap: 10px; }
+  .pt-search { padding: 14px; }
+  .pt-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
+  .pt-quick a { min-height: 82px; padding: 12px; gap: 9px; }
+  .pt-quick i { width: 32px; height: 32px; flex-basis: 32px; }
+  .pt-quick strong { font-size: 14px; }
+  .pt-quick span { font-size: 10px; line-height: 1.5; }
+  .pt-content { margin-top: 24px; }
+  .pt-block-head h2 { font-size: 21px; }
+  .pt-listing-grid { grid-template-columns: 1fr; gap: 18px; }
+  .pt-city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pt-city-tile { height: 126px; }
+  .pt-ai-band { padding: 20px; }
+  .pt-ai-band h2 { font-size: 20px; }
+  .gao_pagehead { padding: 30px 0 24px; }
+  .gao_pagehead h1 { font-size: 29px; line-height: 1.3; }
+  .gao_pagehead__lead { font-size: 13px; }
+  .gao_list-grid, .gao_home-featured, .gao_collection-grid { grid-template-columns: 1fr; }
+  .gao_list-aside { padding: 16px; }
+  .gao_list-aside.app-collapsed { display: none; }
+  .app-filter-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 47px; margin: 0 0 16px; padding: 0 16px; border: 2px solid #a9c9b7; border-radius: 15px; background: #e4f1e7; color: #397c6b; font-size: 14px; font-weight: 700; }
+  .app-filter-toggle span { font-size: 18px; }
+  body.has-app-tabbar .gao_footer { display: none; }
+  .gao_list-toolbar { margin-top: 0; }
+  .yj-house-card__media { height: 220px; }
+  .gao_auth { display: block; min-height: 100vh; }
+  .gao_auth__visual { display: none; }
+  .gao_auth__panel { min-height: 100vh; padding: 28px 16px; display: flex; align-items: center; }
+  .gao_auth-card { width: 100%; padding: 25px 20px; }
+  .gao_auth-card h1 { font-size: 28px; }
+  .gao_auth-foot { line-height: 1.8; }
+  .gao_footer { padding: 34px 0 24px; }
+  .gao_footer__inner, .gao_footer__top { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
+  .gao_footer__brand { grid-column: 1 / -1; }
+  .gao_footer__bottom { font-size: 10px; }
+  .yj-vision-layout { grid-template-columns: 1fr; }
+  .yj-vision-drop { min-height: 250px; }
+  .gao_advisor-panel, .gao_contract-panel { padding: 17px; }
+  .gao_report-toolbar__meta { display: none; }
+  .gao_candidate { grid-template-columns: 58px minmax(0,1fr); }
+  .yj-compare-bar { bottom: 86px; }
+}
+
+/* 欢迎页 */
+.welcome-body { margin: 0; min-height: 100vh; background: #fff8e9; overflow-x: hidden; }
+.welcome-body * { box-sizing: border-box; }
+.welcome-shell { box-sizing: border-box; width: min(100%, 480px); min-height: 100vh; margin: 0 auto; padding: 22px 25px 18px; display: flex; flex-direction: column; position: relative; }
+.welcome-topline { display: flex; align-items: baseline; gap: 9px; color: #438672; }
+.welcome-topline span { font-size: 23px; font-weight: 800; letter-spacing: .16em; }
+.welcome-topline small { color: #aa9b86; font-size: 9px; letter-spacing: .22em; }
+.welcome-illustration { height: 295px; margin: 3px -8px 0; position: relative; display: grid; place-items: center; }
+.welcome-illustration svg { width: 100%; height: 100%; position: relative; z-index: 2; animation: welcomeFloat 4s ease-in-out infinite; }
+.welcome-sun { position: absolute; width: 55px; height: 55px; right: 31px; top: 31px; border-radius: 50%; background: #f7d77f; border: 3px solid #594c42; }
+.welcome-cloud { position: absolute; width: 45px; height: 16px; border: 3px solid #594c42; border-radius: 20px; background: #fffdf7; }
+.welcome-cloud::before { content: ""; position: absolute; width: 19px; height: 19px; left: 8px; top: -13px; border: 3px solid #594c42; border-bottom: 0; border-radius: 20px 20px 0 0; background: #fffdf7; }
+.cloud-one { left: 18px; top: 53px; }
+.cloud-two { right: 4px; top: 114px; transform: scale(.8); }
+.welcome-hello { position: absolute; z-index: 3; right: 19px; bottom: 33px; padding: 4px 10px; border: 2px solid #594c42; border-radius: 12px 12px 12px 2px; background: #fffdf7; color: #6d6254; font-size: 11px; transform: rotate(-4deg); }
+.welcome-copy { margin-top: -1px; }
+.welcome-kicker { display: inline-block; padding: 4px 11px; border-radius: 10px; background: #dfeee3; color: #4b856f; font-size: 12px; font-weight: 700; }
+.welcome-copy h1 { margin: 12px 0 11px; font-size: 35px; line-height: 1.3; letter-spacing: .02em; color: #51483f; }
+.welcome-copy p { font-size: 13px; line-height: 1.85; color: #8a7c6b; }
+.welcome-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0; }
+.welcome-features > div { display: flex; flex-direction: column; align-items: center; padding: 10px 3px; border: 2px solid #eadbc3; border-radius: 17px; background: #fffdf7; }
+.feature-face { width: 33px; height: 33px; display: grid; place-items: center; margin-bottom: 5px; border-radius: 12px; font-size: 14px; font-weight: 800; transform: rotate(-3deg); }
+.feature-face.mint { background: #d9ecdf; color: #4e876f; }
+.feature-face.apricot { background: #f9dfd1; color: #bc7355; transform: rotate(3deg); }
+.feature-face.yellow { background: #f9ebbd; color: #9b7b33; }
+.welcome-features b { font-size: 12px; }
+.welcome-features small { margin-top: 2px; color: #a0917f; font-size: 9px; }
+.welcome-actions { margin-top: auto; }
+.welcome-primary { height: 51px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 2px solid #cc7454; border-radius: 16px; background: #ec8b68; box-shadow: 0 4px 0 #c76c4d; color: white; font-size: 15px; font-weight: 800; }
+.welcome-primary span { font-size: 20px; }
+.welcome-secondary { display: block; margin-top: 12px; text-align: center; color: #768c79; font-size: 12px; }
+.welcome-footnote { margin: 14px 0 0; text-align: center; color: #b1a18b; font-size: 9px; }
+@keyframes welcomeFloat { 0%,100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-5px) rotate(.4deg); } }
+@media (max-height: 760px) {
+  .welcome-shell { padding-top: 15px; }
+  .welcome-illustration { height: 235px; }
+  .welcome-copy h1 { font-size: 30px; margin: 9px 0 7px; }
+  .welcome-features { margin: 13px 0; }
+  .welcome-features > div { padding: 7px 3px; }
+  .welcome-footnote { margin-top: 10px; }
+}

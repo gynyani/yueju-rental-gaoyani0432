@@ -1,9 +1,26 @@
-﻿# 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
-# 接口冒烟：30 项，先启动后端 http://localhost:8080/api 再执行。
+﻿# 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27
+# 接口冒烟：41 项；默认 http://localhost:8080/api，可用 $env:YJ_API_BASE 覆盖（如 http://localhost:8081/api）。
 $ErrorActionPreference = 'Stop'
-$base = 'http://localhost:8080/api'
+$base = if ($env:YJ_API_BASE) { $env:YJ_API_BASE.TrimEnd('/') } else { 'http://localhost:8080/api' }
 $admin = (Invoke-RestMethod -Method Post -Uri "$base/auth/login" -ContentType 'application/json' -Body '{"username":"admin","password":"123456","role":"admin"}').data.token
 $tenant = (Invoke-RestMethod -Method Post -Uri "$base/auth/login" -ContentType 'application/json' -Body '{"username":"zhangsan","password":"123456","role":"tenant"}').data.token
+
+# 用 HttpClient 发请求，兼容 PowerShell 7 与 Windows PowerShell 5.1（5.1 没有 -SkipHttpErrorCheck）
+Add-Type -AssemblyName System.Net.Http
+$httpClient = [System.Net.Http.HttpClient]::new()
+function Invoke-Api {
+  param([string]$Method, [string]$Url, [hashtable]$Headers, [string]$Body)
+  $request = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::new($Method), $Url)
+  foreach ($key in $Headers.Keys) {
+    $request.Headers.TryAddWithoutValidation($key, $Headers[$key]) | Out-Null
+  }
+  if ($Body) {
+    $request.Content = [System.Net.Http.StringContent]::new($Body, [Text.Encoding]::UTF8, 'application/json')
+  }
+  $response = $httpClient.SendAsync($request).GetAwaiter().GetResult()
+  $content = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+  [pscustomobject]@{ StatusCode = [int]$response.StatusCode; Content = $content }
+}
 $checks = @(
   @{n='门户首页';m='GET';u='/portal/home';exp=200},
   @{n='房源列表';m='GET';u='/portal/houses?pageNum=1&pageSize=6';exp=200},
@@ -33,6 +50,17 @@ $checks = @(
   @{n='后台日志';m='GET';u='/admin/logs';t=$admin;exp=200},
   @{n='AI 审计';m='GET';u='/admin/ai-runs';t=$admin;exp=200},
   @{n='AI 元数据';m='GET';u='/admin/ai-meta';t=$admin;exp=200},
+  @{n='小区列表';m='GET';u='/portal/communities?pageSize=3';exp=200},
+  @{n='小区详情';m='GET';u='/portal/communities/1';exp=200},
+  @{n='经纪人列表';m='GET';u='/portal/agents?pageSize=3';exp=200},
+  @{n='经纪人详情';m='GET';u='/portal/agents/30';exp=200},
+  @{n='资讯列表';m='GET';u='/portal/articles?pageSize=3';exp=200},
+  @{n='资讯分类';m='GET';u='/portal/article-categories';exp=200},
+  @{n='租房行情';m='GET';u='/portal/market';exp=200},
+  @{n='房源对比';m='GET';u='/portal/compare?ids=1,2,3';exp=200},
+  @{n='后台小区';m='GET';u='/admin/communities?pageSize=3';t=$admin;exp=200},
+  @{n='后台经纪人';m='GET';u='/admin/agents?pageSize=3';t=$admin;exp=200},
+  @{n='后台资讯';m='GET';u='/admin/articles?pageSize=3';t=$admin;exp=200},
   @{n='文案缺字段校验';m='POST';u='/admin/ai/copy';t=$admin;b='{"houseId":1}';exp=400},
   @{n='SQL 注入尝试';m='GET';u=('/portal/houses?keyword=' + [uri]::EscapeDataString("' OR 1=1--"));exp=200}
 )
@@ -40,10 +68,8 @@ $pass = 0; $fail = 0
 foreach ($c in $checks) {
   $headers = @{}
   if ($c.t) { $headers['Authorization'] = 'Bearer ' + $c.t }
-  $params = @{ Method = $c.m; Uri = $base + $c.u; Headers = $headers; SkipHttpErrorCheck = $true }
-  if ($c.b) { $params['Body'] = [Text.Encoding]::UTF8.GetBytes($c.b); $params['ContentType'] = 'application/json; charset=utf-8' }
   try {
-    $resp = Invoke-WebRequest @params
+    $resp = Invoke-Api -Method $c.m -Url ($base + $c.u) -Headers $headers -Body $c.b
     $code = [int]$resp.StatusCode
     if ($code -eq $c.exp) { $pass++; Write-Output ('PASS {0} -> {1}' -f $c.n, $code) }
     else { $fail++; Write-Output ('FAIL {0} -> {1} (expect {2})' -f $c.n, $code, $c.exp) }

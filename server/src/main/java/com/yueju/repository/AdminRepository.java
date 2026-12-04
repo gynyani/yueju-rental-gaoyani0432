@@ -19,6 +19,7 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.PreparedStatement;
 import java.sql.Statement;
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -122,14 +123,16 @@ public class AdminRepository {
     public List<Map<String, Object>> orderTrend() {
         return jdbc.queryForList("SELECT CAST(create_time AS DATE) AS day, COUNT(1) AS orders,"
                 + " COALESCE(SUM(total_amount),0) AS amount FROM rent_order"
-                + " WHERE create_time >= DATEADD('DAY', -13, CURRENT_DATE)"
-                + " GROUP BY CAST(create_time AS DATE) ORDER BY day ASC");
+                + " WHERE create_time >= ?"
+                + " GROUP BY CAST(create_time AS DATE) ORDER BY day ASC",
+                java.sql.Date.valueOf(LocalDate.now().minusDays(13)));
     }
 
     public List<Map<String, Object>> viewingTrend() {
         return jdbc.queryForList("SELECT CAST(create_time AS DATE) AS day, COUNT(1) AS viewings"
-                + " FROM viewing_appointment WHERE create_time >= DATEADD('DAY', -13, CURRENT_DATE)"
-                + " GROUP BY CAST(create_time AS DATE) ORDER BY day ASC");
+                + " FROM viewing_appointment WHERE create_time >= ?"
+                + " GROUP BY CAST(create_time AS DATE) ORDER BY day ASC",
+                java.sql.Date.valueOf(LocalDate.now().minusDays(13)));
     }
 
     public List<Map<String, Object>> orderStatusDistribution() {

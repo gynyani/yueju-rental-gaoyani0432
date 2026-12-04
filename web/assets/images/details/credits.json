@@ -1,0 +1,97 @@
+[
+  {
+    "name": "kitchen/kitchen-001.jpg",
+    "kind": "kitchen",
+    "title": "File:8527-Brier-Dr-1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:8527-Brier-Dr-1.jpg",
+    "tilt": 0.0,
+    "license": "CC BY-SA 4.0",
+    "artist": "ChrisCaparro"
+  },
+  {
+    "name": "kitchen/kitchen-003.jpg",
+    "kind": "kitchen"
+  },
+  {
+    "name": "kitchen/kitchen-004.jpg",
+    "kind": "kitchen"
+  },
+  {
+    "name": "bath/bath-001.jpg",
+    "kind": "bath",
+    "title": "File:Badkamer met schuin dak.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Badkamer_met_schuin_dak.jpg",
+    "tilt": 0.0,
+    "license": "CC0",
+    "artist": "Robert Ulrich 66"
+  },
+  {
+    "name": "bath/bath-002.jpg",
+    "kind": "bath",
+    "title": "File:Badkamer voorbeelden, badmeubel tot de grond.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Badkamer_voorbeelden,_badmeubel_tot_de_grond.jpg",
+    "tilt": 0.0,
+    "license": "CC0",
+    "artist": "Robert Ulrich 66"
+  },
+  {
+    "name": "bath/bath-003.jpg",
+    "kind": "bath",
+    "title": "File:Badkamerideeen.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Badkamerideeen.jpg",
+    "tilt": 0.0,
+    "license": "CC0",
+    "artist": "Robert Ulrich 66"
+  },
+  {
+    "name": "bath/bath-004.jpg",
+    "kind": "bath",
+    "title": "File:Badkamervoorbeeld badkamer in boerderij.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Badkamervoorbeeld_badkamer_in_boerderij.jpg",
+    "tilt": 0.0,
+    "license": "CC0",
+    "artist": "Robert Ulrich 66"
+  },
+  {
+    "name": "bath/bath-005.jpg",
+    "kind": "bath"
+  },
+  {
+    "name": "bath/bath-006.jpg",
+    "kind": "bath"
+  },
+  {
+    "name": "bedroom/bedroom-001.jpg",
+    "kind": "bedroom",
+    "title": "File:Bleekman zimmer.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bleekman_zimmer.jpg",
+    "tilt": 0.34,
+    "license": "CC BY 3.0",
+    "artist": "Bleekman"
+  },
+  {
+    "title": "File:Apartment hotel Nice.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Apartment_hotel_Nice.jpg",
+    "license": "CC0",
+    "artist": "Paikan06",
+    "name": "bedroom/bedroom-002.jpg",
+    "kind": "bedroom"
+  },
+  {
+    "title": "File:Two bedroom apartment at Grafton Central Motel, Grafton, NSW, 04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Two_bedroom_apartment_at_Grafton_Central_Motel,_Grafton,_NSW,_04.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Kgbo",
+    "name": "bedroom/bedroom-003.jpg",
+    "kind": "bedroom"
+  },
+  {
+    "name": "fridge/fridge-001.jpg",
+    "kind": "fridge",
+    "title": "File:File by Peteris P1160380 (3665490676).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:File_by_Peteris_P1160380_(3665490676).jpg",
+    "tilt": 0.0,
+    "license": "CC BY 2.0",
+    "artist": "Pēteris"
+  }
+]

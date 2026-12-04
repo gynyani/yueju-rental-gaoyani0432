@@ -6,11 +6,16 @@ package com.yueju.controller;
 
 import com.yueju.common.PageResult;
 import com.yueju.common.Result;
+import com.yueju.model.City;
 import com.yueju.model.House;
 import com.yueju.model.HouseComment;
+import com.yueju.repository.CatalogRepository;
+import com.yueju.service.CityService;
 import com.yueju.service.HouseService;
+import com.yueju.service.RedisCacheService;
 import com.yueju.util.JwtUtil;
 import io.jsonwebtoken.Claims;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
@@ -23,20 +28,75 @@ import java.util.Map;
 public class PortalController {
 
     private final HouseService houseService;
+    private final CatalogRepository catalogRepository;
+    private final CityService cityService;
+    private final RedisCacheService cache;
     private final JwtUtil jwtUtil;
 
-    public PortalController(HouseService houseService, JwtUtil jwtUtil) {
+    @Value("${yueju.cache.home-ttl-minutes:5}")
+    private long homeTtlMinutes;
+
+    public PortalController(HouseService houseService, CatalogRepository catalogRepository,
+                            CityService cityService, RedisCacheService cache, JwtUtil jwtUtil) {
         this.houseService = houseService;
+        this.catalogRepository = catalogRepository;
+        this.cityService = cityService;
+        this.cache = cache;
         this.jwtUtil = jwtUtil;
     }
 
     @GetMapping("/home")
-    public Result<Map<String, Object>> home() {
-        return Result.ok(houseService.homeData());
+    public Result<Map<String, Object>> home(@RequestParam(defaultValue = "dalian") String city) {
+        Map<String, Object> cached = cache.get("home:" + city, Map.class);
+        if (cached != null) {
+            cached.put("cache", "HIT");
+            return Result.ok(cached);
+        }
+        Map<String, Object> data = houseService.homeData(city);
+        City cityInfo = cityService.card(city);
+        data.put("city", cityInfo);
+        data.put("cities", cityService.listPayload().get("hot"));
+        data.put("communities", catalogRepository.featuredCommunities(6, city));
+        data.put("articles", catalogRepository.latestArticles(3, city));
+        Map<String, Object> market = catalogRepository.marketOverview(city);
+        @SuppressWarnings("unchecked")
+        java.util.List<Map<String, Object>> districts = (java.util.List<Map<String, Object>>) market.get("districts");
+        data.put("marketTop", districts.subList(0, Math.min(4, districts.size())));
+        data.put("market", market.get("city"));
+        Map<String, Object> stats = new LinkedHashMap<>();
+        @SuppressWarnings("unchecked")
+        Map<String, Object> baseStats = (Map<String, Object>) data.get("stats");
+        stats.putAll(baseStats);
+        stats.put("cityCount", cityService.listPayload().get("total"));
+        stats.put("communities", catalogRepository.countCommunities(city));
+        stats.put("agents", catalogRepository.countAgents(city));
+        stats.put("articles", catalogRepository.countArticles(city));
+        stats.put("aiFeatures", 5);
+        data.put("stats", stats);
+        data.put("cache", "MISS");
+        cache.put("home:" + city, data, homeTtlMinutes);
+        return Result.ok(data);
+    }
+
+    @GetMapping("/cities")
+    public Result<Map<String, Object>> cities() {
+        return Result.ok(cityService.listPayload());
+    }
+
+    @GetMapping("/cities/{code}")
+    public Result<Map<String, Object>> city(@PathVariable String code) {
+        return Result.ok(cityService.detail(code));
+    }
+
+    @GetMapping("/cities/{code}/districts")
+    public Result<List<Map<String, Object>>> cityDistricts(@PathVariable String code) {
+        cityService.card(code);
+        return Result.ok(cityService.districtStats(code));
     }
 
     @GetMapping("/houses")
-    public Result<PageResult<House>> houses(@RequestParam(required = false) String keyword,
+    public Result<PageResult<House>> houses(@RequestParam(required = false) String city,
+                                            @RequestParam(required = false) String keyword,
                                             @RequestParam(required = false) String district,
                                             @RequestParam(required = false) Integer roomCount,
                                             @RequestParam(required = false) Integer minRent,
@@ -44,17 +104,21 @@ public class PortalController {
                                             @RequestParam(required = false) String metro,
                                             @RequestParam(required = false) String tag,
                                             @RequestParam(required = false) Long typeId,
+                                            @RequestParam(required = false) Long communityId,
+                                            @RequestParam(required = false) String orientation,
+                                            @RequestParam(required = false) String decoration,
+                                            @RequestParam(required = false) Integer elevator,
                                             @RequestParam(defaultValue = "default") String sort,
                                             @RequestParam(defaultValue = "1") long pageNum,
                                             @RequestParam(defaultValue = "9") long pageSize) {
-        return Result.ok(houseService.portalPage(keyword, district, roomCount, minRent, maxRent,
-                metro, tag, typeId, sort, pageNum, pageSize));
+        return Result.ok(houseService.portalPage(city, keyword, district, roomCount, minRent, maxRent,
+                metro, tag, typeId, communityId, orientation, decoration, elevator, sort, pageNum, pageSize));
     }
 
     @GetMapping("/houses/{id}")
     public Result<Map<String, Object>> detail(@PathVariable Long id, HttpServletRequest request) {
         Long userId = optionalUserId(request);
-        return Result.ok(houseService.detail(id, userId));
+        return Result.ok(houseService.portalDetail(id, userId));
     }
 
     @GetMapping("/houses/{id}/comments")
@@ -66,10 +130,12 @@ public class PortalController {
     }
 
     @GetMapping("/meta")
-    public Result<Map<String, Object>> meta() {
+    public Result<Map<String, Object>> meta(@RequestParam(defaultValue = "dalian") String city) {
         Map<String, Object> result = new LinkedHashMap<>();
+        result.put("city", cityService.card(city));
+        result.put("districts", cityService.districtStats(city));
         result.put("types", houseService.listTypes());
-        result.put("districts", houseService.homeData().get("districts"));
+        result.put("filters", houseService.filterOptions(city));
         return Result.ok(result);
     }
 

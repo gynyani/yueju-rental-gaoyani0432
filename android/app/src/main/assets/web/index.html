@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="悦居租房：全国 36 城在租房源、城市行情、在线预约与 照片看房。">
+  <title>悦居租房 · 全国租房</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/city-data.js"></script>
+  <script src="js/city.js"></script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/friendly-base.css">
+  <link rel="stylesheet" href="css/friendly.css">
+</head>
+<body>
+  <header class="gao_nav">
+    <div class="gao_nav__inner">
+      <a class="gao_brand" href="index.html" aria-label="悦居首页">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 19.5 20 7l14 12.5" stroke="#0f6b5b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 18v15h20V18" stroke="#0f6b5b" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16 33V23h8v10" stroke="#e6532f" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span>
+      </a>
+      <nav class="gao_menu" aria-label="主导航">
+        <a href="index.html" class="is-active">首页</a>
+        <a href="cities.html">城市</a>
+        <a href="houses.html">找房</a>
+        <a href="communities.html">小区</a>
+        <a href="market.html">行情</a>
+        <a href="articles.html">资讯</a>
+        <a href="ai-advisor.html">帮你选房</a>
+        <a href="ai-contract.html">合同检查</a>
+        <a href="favorites.html">收藏</a>
+        <a href="me.html">我的</a>
+      </nav>
+      <div class="gao_nav__actions" data-nav-auth></div>
+      <button class="gao_nav__toggle" type="button" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="gao_main">
+    <section class="pt-hero">
+      <div class="pt-container pt-hero__inner">
+        <div>
+          <div class="pt-breadcrumb"><a href="index.html">首页</a> / <span data-city-label>大连</span> / 租房</div>
+          <div class="pt-hero__title-row">
+            <h1><span data-city-label>大连</span>租房</h1>
+            <p class="pt-hero__count">在租 <b data-stat="onlineHouses">—</b> 套 · 覆盖 <b data-stat="districts">—</b> 个区县</p>
+          </div>
+          <p class="pt-hero__lead">整租、合租、地铁房与热门商圈房源，按城市、区县和预算逐层筛选。房源图片一房一图，支持在线预约、收藏对比和 照片看房。</p>
+
+          <form class="pt-search" id="heroSearch">
+            <div class="pt-search__grid">
+              <label class="pt-field">
+                <span>城市</span>
+                <select id="heroCity" aria-label="选择城市"></select>
+              </label>
+              <label class="pt-field pt-field--wide">
+                <span>关键词</span>
+                <input id="heroKeyword" type="search" placeholder="小区名、地铁站或商圈，如 星海广场" autocomplete="off">
+              </label>
+              <label class="pt-field">
+                <span>区县</span>
+                <select id="heroDistrict" aria-label="选择区县">
+                  <option value="">全部区县</option>
+                </select>
+              </label>
+              <label class="pt-field">
+                <span>租金</span>
+                <select id="heroBudget" aria-label="选择租金范围">
+                  <option value="">不限</option>
+                  <option value="0-1500">1500 元以下</option>
+                  <option value="1500-2500">1500-2500 元</option>
+                  <option value="2500-3500">2500-3500 元</option>
+                  <option value="3500-">3500 元以上</option>
+                </select>
+              </label>
+              <button class="pt-search__submit" type="submit">搜索房源</button>
+            </div>
+            <div class="pt-search__hot">
+              <span>热门搜索：</span>
+              <button type="button" data-term="近地铁">近地铁</button>
+              <button type="button" data-term="整租">整租</button>
+              <button type="button" data-term="精装">精装</button>
+              <button type="button" data-term="可短租">可短租</button>
+              <button type="button" data-term="海景">海景</button>
+            </div>
+          </form>
+
+          <div class="pt-hero__badges">
+            <span><i></i>一房一图，不重复套图</span>
+            <span><i></i>在线预约看房</span>
+            <span><i></i>网页与 APP 共用 照片分析</span>
+          </div>
+        </div>
+
+        <aside class="pt-hero__side">
+          <div class="pt-side-card">
+            <div class="pt-side-card__head">
+              <h2>本城租房概况</h2>
+              <a href="market.html">查看行情</a>
+            </div>
+            <div class="pt-stat-grid">
+              <div><span>在租房源</span><b data-stat="onlineHouses">—</b><em>套</em></div>
+              <div><span>覆盖区县</span><b data-stat="districts">—</b><em>个</em></div>
+              <div><span>小区样本</span><b data-stat="communities">—</b><em>个</em></div>
+              <div><span>可切换城市</span><b data-stat="cityCount">—</b><em>座</em></div>
+            </div>
+            <div class="pt-side-card__districts">
+              <h3>热门区县与套均租金</h3>
+              <ul id="homeDistricts">
+                <li><span>正在读取</span><b>—</b></li>
+              </ul>
+            </div>
+            <div class="pt-side-card__links">
+              <a href="houses.html">按区县找房</a>
+              <a href="cities.html">切换城市</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="pt-container pt-quick" aria-label="快捷入口">
+      <a href="houses.html"><i>房</i><div><strong>找房源</strong><span>区域、租金、户型、地铁</span></div></a>
+      <a href="communities.html"><i>区</i><div><strong>找小区</strong><span>小区底价与在租套数</span></div></a>
+      <a href="market.html"><i>价</i><div><strong>查行情</strong><span>城市与区县租金走势</span></div></a>
+      <a href="ai-advisor.html"><i></i><div><strong>帮你选房</strong><span>按预算和通勤给出取舍</span></div></a>
+    </nav>
+
+    <div class="pt-container pt-content">
+      <div class="pt-content__main">
+        <div class="pt-block-head">
+          <div>
+            <h2><span data-city-label>大连</span>在租房源</h2>
+            <p>按发布时间与热度排序，点开可看户型、配套和预约看房</p>
+          </div>
+          <a href="houses.html?sort=latest">查看全部房源 →</a>
+        </div>
+        <div class="pt-listing-grid" id="featuredGrid">
+          <div class="yj-skeleton yj-skeleton--card"></div>
+          <div class="yj-skeleton yj-skeleton--card"></div>
+          <div class="yj-skeleton yj-skeleton--card"></div>
+        </div>
+      </div>
+
+      <aside class="pt-content__side">
+        <div class="pt-side-box">
+          <h3>热门城市</h3>
+          <ul class="pt-rank-list" id="hotCities"></ul>
+        </div>
+        <div class="pt-side-box">
+          <h3>租金参考</h3>
+          <table class="pt-mini-market">
+            <thead><tr><th>城市</th><th>在租</th><th>套均月租</th></tr></thead>
+            <tbody id="marketRows"></tbody>
+          </table>
+        </div>
+        <div class="pt-side-box">
+          <h3>租房指南</h3>
+          <div class="pt-guide-list" id="homeArticles"></div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="pt-container pt-city-section">
+      <div class="pt-block-head">
+        <div>
+          <h2>全国城市</h2>
+          <p>已开通 <b data-stat="cityCount">—</b> 座城市，进入城市后只显示本城房源</p>
+        </div>
+        <a href="cities.html">全部城市 →</a>
+      </div>
+      <div class="pt-city-grid" id="homeCities"></div>
+    </section>
+
+    <section class="pt-container">
+      <div class="pt-ai-band">
+        <div>
+          <h2>不确定先看哪套？帮你排好优先级</h2>
+          <p>上传房间照片，可以提前了解采光、户型和明显瑕疵；也可以输入预算与通勤地点，整理一份带推荐理由的看房清单。</p>
+        </div>
+        <div class="pt-ai-band__actions">
+          <a href="ai-vision.html">拍照看房</a>
+          <a href="ai-advisor.html">帮你选房</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gao_footer">
+    <div class="gao_footer__inner">
+      <div class="gao_footer__brand">
+        <a class="gao_brand" href="index.html"><span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span></a>
+        <p>全国 36 城租房服务，把房源、小区、行情和看房安排集中整理好，陪你安心找到合适的家。</p>
+      </div>
+      <div class="gao_footer__col">
+        <h4>找房</h4>
+        <a href="houses.html">全部房源</a><a href="cities.html">按城市找</a><a href="communities.html">看看小区</a><a href="compare.html">房源对比</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>生活工具</h4>
+        <a href="ai-advisor.html">帮你选房</a><a href="ai-contract.html">合同检查</a><a href="ai-vision.html">照片看房</a><a href="demand.html">提交求租需求</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>关于悦居</h4>
+        <a href="articles.html">租房资讯</a><a href="market.html">租金行情</a><a href="favorites.html">我的收藏</a><span>认真找房，安心入住</span>
+      </div>
+    </div>
+    <div class="gao_footer__bottom"><span>© <span data-year>2026</span> 悦居 YUEJU · 找个喜欢的小家</span><span>把小日子，住成喜欢的样子</span></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/index.js"></script>
+  <script src="js/friendly.js"></script>
+</body>
+</html>

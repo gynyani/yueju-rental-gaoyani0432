@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="悦居 合同检查：押金、维修、解约、转租条款风险定位与修改建议。">
+  <title>合同检查 · 悦居大连租房</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/editorial.css">
+  <script src="js/city-data.js"></script>
+  <script src="js/city.js"></script>
+  <link rel="stylesheet" href="css/friendly-base.css">
+  <link rel="stylesheet" href="css/friendly.css">
+</head>
+<body>
+  <header class="gao_nav">
+    <div class="gao_nav__inner">
+      <a class="gao_brand" href="index.html" aria-label="悦居首页">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 19.5 20 7l14 12.5" stroke="#0E3B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 18v15h20V18" stroke="#0E3B36" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span>
+      </a>
+      <nav class="gao_menu" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="cities.html">城市</a>
+        <a href="houses.html">找房</a>
+        <a href="communities.html">小区</a>
+        <a href="market.html">行情</a>
+        <a href="articles.html">资讯</a>
+        <a href="ai-advisor.html">帮你选房</a>
+        <a href="ai-contract.html">合同检查</a>
+        <a href="favorites.html">收藏</a>
+        <a href="me.html">我的</a>
+      </nav>
+      <div class="gao_nav__actions" data-nav-auth></div>
+      <button class="gao_nav__toggle" type="button" aria-label="展开菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="gao_main">
+    <section class="gao_pagehead">
+      <div class="gao_pagehead__inner">
+        <div class="gao_breadcrumb"><a href="index.html">首页</a>
+        <a href="cities.html">城市</a><span>/</span><span>合同检查</span></div>
+        <h1>合同风险检查</h1>
+        <p class="gao_pagehead__lead">粘贴合同条款，系统先做本地规则初筛，再调用分析服务逐条分析，最后合并规则与分析结果，输出条款位置、风险等级和修改建议。</p>
+        <div class="flex gap-8" style="flex-wrap:wrap;margin-top:18px">
+          <span class="yj-badge yj-badge--coral">押金 · 维修 · 解约 · 转租</span>
+          <span class="yj-badge">规则 + 分析服务交叉校验</span>
+          <span class="yj-badge">风险原文定位</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="gao_section gao_section--tight">
+      <div class="container">
+        <div class="gao_contract-layout">
+          <!-- 左：合同输入 -->
+          <div class="gao_contract-input">
+            <div class="gao_contract-input__head">
+              <div>
+                <span class="yj-eyebrow">Contract Input</span>
+                <h2 style="font-size:23px;margin-top:6px">把合同放进来</h2>
+              </div>
+              <span class="yj-badge" id="contractFile">sample-contract.txt</span>
+            </div>
+            <div class="yj-field">
+              <label for="contractText">合同条款（至少 80 字）</label>
+              <textarea class="yj-textarea" id="contractText" spellcheck="false" placeholder="粘贴租赁合同正文，建议包含押金、维修、违约、转租与费用承担条款…"></textarea>
+              <div class="between">
+                <span class="yj-hint" id="contractCount">0 字</span>
+                <span class="yj-hint">支持 .txt / .md，本地解析不经过第三方</span>
+              </div>
+            </div>
+            <div class="gao_contract-actions">
+              <div class="flex gap-8" style="flex-wrap:wrap">
+                <button class="yj-btn yj-btn--ghost yj-btn--sm" type="button" id="loadSample">载入合同范本</button>
+                <label class="yj-btn yj-btn--ghost yj-btn--sm" for="contractFileInput" style="cursor:pointer">上传文本
+                  <input id="contractFileInput" type="file" accept=".txt,.md,text/plain" hidden>
+                </label>
+              </div>
+              <button class="yj-btn yj-btn--coral" type="button" id="reviewSubmit">开始审查 <span>→</span></button>
+            </div>
+            <div class="gao_booking__note" style="margin-top:16px">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 6v6c0 5-4 8-8 9.5C8 20 4 17 4 12V6l8-3.2Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.6 12 2.2 2.2 4.6-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>合同内容仅用于本次审查与本地审计记录，不会写入前端缓存。审查结果不构成法律意见，正式签约前建议咨询执业律师。</span>
+            </div>
+          </div>
+
+          <!-- 右：审查结果 -->
+          <div class="gao_contract-result">
+            <div class="gao_risk-card">
+              <div class="yj-gauge" id="riskGauge">
+                <div class="yj-gauge__value"><strong id="riskScore">--</strong><small>RISK SCORE</small></div>
+              </div>
+              <div class="gao_risk-card__meta">
+                <div class="between">
+                  <h3 id="riskLevel">等待审查</h3>
+                  <span class="yj-badge" id="riskFindings">0 处风险</span>
+                </div>
+                <p id="riskSummary">粘贴合同后点击“开始审查”，这里会显示风险指数、整体判断与高风险条款数量。</p>
+                <div class="gao_risk-legend">
+                  <span class="yj-badge yj-badge--danger">高风险 · 必须改</span>
+                  <span class="yj-badge yj-badge--warning">中风险 · 建议谈</span>
+                  <span class="yj-badge yj-badge--success">低风险 · 可接受</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="gao_findings">
+              <div class="gao_findings__head">
+                <h3>风险条款</h3>
+                <span class="yj-badge" id="findingCount">尚未审查</span>
+              </div>
+              <div id="findingList">
+                <div class="gao_ai-placeholder" style="padding:36px 12px">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2.8 20h18.4L12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 9v5m0 3v.2" stroke="currentColor" stroke-width="1.8"/></svg>
+                  <h3>结果会逐条列出</h3>
+                  <p>每条风险都会带原文引用、风险原因和修改建议，点击可展开。</p>
+                </div>
+              </div>
+              <div id="missingClauses" class="flex gap-8" style="flex-wrap:wrap;margin-top:14px"></div>
+            </div>
+
+            <div class="gao_contract-tips">
+              <h3>签约前的下一步</h3>
+              <ul id="negotiationTips">
+                <li>先核对房东身份证与不动产权证，二房东要有书面授权。</li>
+                <li>把押金退还时限、维修责任和提前解约违约金写进补充协议。</li>
+                <li>入住当天拍下水、电、燃气表底数与家电状态。</li>
+              </ul>
+            </div>
+
+            <div class="yj-card yj-card--flat" style="border-style:dashed;padding:18px">
+              <div class="between" style="align-items:flex-start;gap:12px">
+                <div>
+                  <span class="yj-eyebrow">Knowledge</span>
+                  <h4 style="font-size:13px;margin-top:6px;font-family:var(--sans)">本次引用的本地知识</h4>
+                </div>
+                <div id="contractKnowledge" class="flex gap-8" style="flex-wrap:wrap;justify-content:flex-end"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gao_footer">
+    <div class="gao_footer__inner">
+      <div class="gao_footer__brand">
+        <a class="gao_brand" href="index.html"><span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span></a>
+        <p>全国 36 城租房服务，把房源、小区、行情和看房安排集中整理好，陪你安心找到合适的家。</p>
+      </div>
+      <div class="gao_footer__col">
+        <h4>找房</h4>
+        <a href="houses.html">全部房源</a><a href="cities.html">按城市找</a><a href="communities.html">看看小区</a><a href="compare.html">房源对比</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>生活工具</h4>
+        <a href="ai-advisor.html">帮你选房</a><a href="ai-contract.html">合同检查</a><a href="ai-vision.html">照片看房</a><a href="demand.html">提交求租需求</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>关于悦居</h4>
+        <a href="articles.html">租房资讯</a><a href="market.html">租金行情</a><a href="favorites.html">我的收藏</a><span>认真找房，安心入住</span>
+      </div>
+    </div>
+    <div class="gao_footer__bottom"><span>© <span data-year>2026</span> 悦居 YUEJU · 找个喜欢的小家</span><span>把小日子，住成喜欢的样子</span></div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/contract.js"></script>
+  <script src="js/friendly.js"></script>
+</body>
+</html>
+
+

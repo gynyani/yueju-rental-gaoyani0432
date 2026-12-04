@@ -1,6 +1,6 @@
 /*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
- * admin.js：后台仪表盘、Canvas 图表、房源 CRUD、订单/预约/评价/租客/需求管理与 AI 审计
+ * admin.js：后台仪表盘、Canvas 图表、房源/租客/分类 CRUD、订单/预约/评价/需求管理与 服务记录
  */
 (function () {
   if (!YJ.api.requireRole('admin')) return;
@@ -8,6 +8,9 @@
   const esc = YJ.ui.escapeHtml;
   const money = YJ.ui.money;
   const PAGE_SIZE = 10;
+  // 无封面时按 id 轮换兜底图，避免后台列表整列同一张占位图。
+  const FALLBACK_COVERS = Array.from({ length: 8 }, (_, i) => 'assets/images/house-0' + (i + 1) + '.jpg');
+  const fallbackCover = id => FALLBACK_COVERS[(Number(id) || 0) % FALLBACK_COVERS.length];
 
   const state = {
     panel: 'dashboard',
@@ -18,30 +21,37 @@
     houseList: [],
     userList: [],
     aiHouses: [],
-    pages: { houses: 1, orders: 1, viewings: 1, comments: 1, users: 1, demands: 1 }
+    typePage: 1,
+    typeKeyword: '',
+    pages: { houses: 1, orders: 1, viewings: 1, comments: 1, users: 1, demands: 1, communities: 1, agents: 1, articles: 1 }
   };
 
   const PANEL_META = {
-    dashboard: ['OPERATIONS OVERVIEW', '运营仪表盘'],
-    houses: ['LISTING MANAGEMENT', '房源管理'],
-    orders: ['ORDER PIPELINE', '租房订单'],
-    viewings: ['VIEWING SCHEDULE', '看房预约'],
-    comments: ['REVIEW MODERATION', '评价审核'],
-    users: ['TENANT ACCOUNTS', '租客账号'],
-    demands: ['RENTAL DEMANDS', '求租需求'],
-    ai: ['AI OBSERVABILITY', 'AI 运营审计']
+    dashboard: ['运营概览', '运营仪表盘'],
+    houses: ['房源', '房源管理'],
+    orders: ['订单', '租房订单'],
+    viewings: ['预约', '看房预约'],
+    comments: ['评价', '评价审核'],
+    users: ['账号', '租客账号'],
+    demands: ['需求', '求租需求'],
+    ai: ['审计', '服务记录'],
+    communities: ['小区', '小区库管理'],
+    agents: ['经纪人', '经纪人管理'],
+    articles: ['内容', '内容管理']
   };
 
   const ORDER_STATUS = { 1: ['待确认', 'warning'], 2: ['已确认', 'success'], 3: ['已签约', 'teal'], 4: ['已完成', 'sand'], 5: ['已取消', 'danger'] };
   const VIEW_STATUS = { 1: ['待确认', 'warning'], 2: ['已确认', 'success'], 3: ['已完成', 'sand'], 4: ['已取消', 'danger'] };
   const DEMAND_STATUS = { 1: ['待匹配', 'warning'], 2: ['已匹配', 'success'], 3: ['已关闭', 'sand'] };
-  const FEATURE_NAME = { advisor: '选房 Agent', contract: '合同审查', insight: '口碑洞察', copy: '房源文案' };
+  const FEATURE_NAME = { advisor: '选房顾问', contract: '合同检查', insight: '口碑洞察', copy: '房源文案' };
 
   function pick(object, key, fallback) {
     if (!object) return fallback;
     if (object[key] !== undefined && object[key] !== null) return object[key];
     if (object[key.toUpperCase()] !== undefined && object[key.toUpperCase()] !== null) return object[key.toUpperCase()];
     if (object[key.toLowerCase()] !== undefined && object[key.toLowerCase()] !== null) return object[key.toLowerCase()];
+    const matched = Object.keys(object).find(k => k.toLowerCase() === String(key).toLowerCase());
+    if (matched && object[matched] !== undefined && object[matched] !== null) return object[matched];
     return fallback;
   }
 
@@ -257,13 +267,17 @@
       ['平均月租', money(num(kpi.avgRent)), '元'],
       ['评价总数', num(kpi.commentTotal), '条'],
       ['收藏总数', num(kpi.favoriteTotal), '次'],
-      ['AI 调用', num(kpi.aiRuns), '次']
+      ['分析次数', num(kpi.aiRuns), '次'],
+      ['小区样本', num(kpi.communityTotal), '个'],
+      ['经纪人', num(kpi.agentTotal), '人'],
+      ['资讯文章', num(kpi.articleTotal), '篇']
     ];
     const trends = data.orderTrend || [];
     const statuses = data.statusDistribution || [];
     const districts = data.districtDistribution || [];
     const usage = data.aiUsage || [];
     const topHouses = data.topHouses || [];
+    const districtMarket = data.districtMarket || [];
     state.districts = districts.map(item => ({
       name: String(pick(item, 'name', pick(item, 'district', ''))),
       count: num(pick(item, 'count')),
@@ -278,18 +292,18 @@
         '<small style="font-size:10px;color:var(--moss);margin-left:3px">' + item[2] + '</small></div></div>'
       ).join('') + '</div>' +
       '<div class="gao_admin-charts" style="margin-top:14px">' +
-        '<div class="gao_chart-card"><div class="gao_chart-card__head"><div><h3>近 7 天订单与预约</h3><p>数据来自数据库聚合，不使用静态假数据</p></div>' +
+        '<div class="gao_chart-card"><div class="gao_chart-card__head"><div><h3>近 14 天订单与预约</h3><p>数据来自数据库聚合，不使用静态假数据</p></div>' +
         '<div class="gao_chart-card__legend"><span><i style="background:#C75B39"></i>订单</span><span><i style="background:#7C8F86"></i>预约</span></div></div>' +
         '<canvas class="gao_chart-canvas" id="trendCanvas"></canvas></div>' +
         '<div class="gao_chart-card gao_chart-card--side"><div class="gao_chart-card__head"><div><h3>订单状态分布</h3><p>状态流转实时统计</p></div></div>' +
         '<canvas class="gao_chart-canvas" id="statusCanvas"></canvas><div class="gao_chart-card__legend" id="statusLegend" style="justify-content:center;margin-top:4px"></div></div>' +
       '</div>' +
-      '<div class="gao_admin-charts" style="grid-template-columns:0.95fr 1.05fr;margin-top:14px">' +
+      '<div class="gao_admin-charts gao_admin-charts--balance" style="margin-top:14px">' +
         '<div class="gao_chart-card"><div class="gao_chart-card__head"><div><h3>区域房源分布</h3><p>按区域统计在线房源数量</p></div></div>' +
         '<div class="gao_chart-districts">' + (state.districts.length ? state.districts.map(item =>
           '<div class="gao_chart-districts__row"><span>' + esc(item.name) + '</span><div class="gao_chart-districts__bar"><i style="width:' + Math.max(4, item.count / maxDistrict * 100) + '%"></i></div><span>' + item.count + ' 套</span></div>'
         ).join('') : '<p style="font-size:11px;color:var(--moss)">暂无区域数据</p>') + '</div></div>' +
-        '<div class="gao_chart-card"><div class="gao_chart-card__head"><div><h3>AI 用量（按功能）</h3><p>token 与平均延迟来自 ai_run 审计表</p></div></div>' +
+        '<div class="gao_chart-card"><div class="gao_chart-card__head"><div><h3>服务用量（按功能）</h3><p>按功能查看服务次数与平均响应时间</p></div></div>' +
         '<div class="gao_chart-districts">' + (usage.length ? usage.map(item => {
           const name = String(pick(item, 'name', ''));
           const runs = num(pick(item, 'runs'));
@@ -297,7 +311,7 @@
           const latency = num(pick(item, 'avglatency'));
           return '<div class="gao_chart-districts__row" style="grid-template-columns:78px minmax(0,1fr) 90px"><span>' + esc(FEATURE_NAME[name] || name) + '</span><div class="gao_chart-districts__bar"><i style="width:' + Math.max(5, tokens / Math.max(1, ...usage.map(u => num(pick(u, 'tokens')))) * 100) + '%"></i></div><span>' + runs + ' 次 / ' + money(tokens) + ' tk</span></div>' +
             '<div style="font-size:9px;color:var(--moss);margin:-3px 0 2px 78px">平均 ' + latency + ' ms</div>';
-        }).join('') : '<p style="font-size:11px;color:var(--moss)">暂无 AI 调用记录</p>') + '</div></div>' +
+        }).join('') : '<p style="font-size:11px;color:var(--moss)">暂无 分析次数记录</p>') + '</div></div>' +
       '</div>' +
       '<div class="gao_chart-card" style="margin-top:14px"><div class="gao_chart-card__head"><div><h3>热门房源</h3><p>按收藏量排序，可直接进入房源详情</p></div></div>' +
         table(['房源', '区域', '月租', '收藏'], topHouses.map(item => {
@@ -307,7 +321,14 @@
           const rent = num(pick(item, 'monthly_rent', pick(item, 'monthlyRent', 0)));
           const favorites = num(pick(item, 'favorites'));
           return '<tr><td><a href="house.html?id=' + id + '" style="color:var(--teal);font-weight:500">' + esc(title) + '</a></td><td>' + esc(district) + '</td><td>¥' + money(rent) + '</td><td>' + favorites + '</td></tr>';
-        }), '暂无房源') + '</div>';
+        }), '暂无房源') + '</div>' +
+      '<div class="gao_chart-card" style="margin-top:14px"><div class="gao_chart-card__head"><div><h3>区域行情快照</h3><p>来自 market_stat 的 8 区 × 12 月聚合，与前台行情页同源</p></div><a href="market.html" target="_blank" style="font-size:11px;color:var(--teal)">打开前台行情 →</a></div>' +
+        table(['区域', '二手均价', '套均租金', '挂牌量', '12 月变化'], districtMarket.map(item =>
+          '<tr><td style="font-weight:500">' + esc(item.name) + '</td><td>¥' + money(item.avgPrice) + ' /㎡</td><td>¥' +
+          money(item.rentAvg) + ' /月</td><td>' + num(item.listing) + '</td><td style="color:' +
+          (num(item.rentChange) >= 0 ? 'var(--success)' : 'var(--danger)') + '">' +
+          (num(item.rentChange) >= 0 ? '+' : '') + num(item.rentChange) + '%</td></tr>'
+        ), '暂无行情数据') + '</div>';
 
     const legend = $('#statusLegend');
     if (legend) {
@@ -339,6 +360,132 @@
     } catch (e) {
       state.types = [];
     }
+  }
+
+  function filteredTypes() {
+    const keyword = state.typeKeyword.trim().toLowerCase();
+    return (state.types || []).filter(type => {
+      if (!keyword) return true;
+      return [type.typeName, type.remark].some(value => String(value || '').toLowerCase().includes(keyword));
+    });
+  }
+
+  function renderTypeManager() {
+    const list = filteredTypes();
+    const size = 5;
+    const pages = Math.max(1, Math.ceil(list.length / size));
+    state.typePage = Math.min(Math.max(1, state.typePage), pages);
+    const rows = list.slice((state.typePage - 1) * size, state.typePage * size);
+    const body = $('#typeRows');
+    if (!body) return;
+    body.innerHTML = '<table class="yj-table"><thead><tr><th>分类名称</th><th>备注</th><th>房源数</th><th>操作</th></tr></thead><tbody>' +
+      (rows.length ? rows.map(type =>
+        '<tr><td><strong>' + esc(type.typeName) + '</strong></td><td>' + esc(type.remark || '—') + '</td>' +
+        '<td>' + Number(type.houseCount || 0) + '</td>' +
+        '<td><div class="yj-table__actions"><button type="button" data-type-edit="' + type.id + '">编辑</button>' +
+        '<button class="danger" type="button" data-type-del="' + type.id + '">删除</button></div></td></tr>'
+      ).join('') : '<tr><td colspan="4" style="padding:26px;text-align:center;color:var(--moss)">没有匹配的分类</td></tr>') +
+      '</tbody></table>';
+    const pager = $('#typePager');
+    if (pager) {
+      pager.innerHTML = YJ.ui.pagination(list.length, state.typePage, size);
+    }
+  }
+
+  function typeEditor(type) {
+    const item = type || {};
+    const value = key => esc(String(item[key] === undefined || item[key] === null ? '' : item[key]));
+    return '<form id="typeForm">' +
+      '<div class="yj-field"><label for="typeName">分类名称</label><input class="yj-input" id="typeName" name="typeName" maxlength="20" value="' + value('typeName') + '" required></div>' +
+      '<div class="yj-field" style="margin-top:12px"><label for="typeRemark">备注</label><textarea class="yj-textarea" id="typeRemark" name="remark" rows="3" maxlength="120">' + value('remark') + '</textarea></div>' +
+      '<div style="display:flex;gap:10px;margin-top:18px"><button class="yj-btn yj-btn--coral" type="submit" id="typeSubmit">' + (type ? '保存修改' : '新增分类') + '</button>' +
+      '<button class="yj-btn yj-btn--ghost" type="button" data-modal-close>取消</button></div></form>';
+  }
+
+  function openTypeEditor(type) {
+    YJ.ui.openModal({
+      title: type ? '编辑分类' : '新增分类',
+      subtitle: type ? '分类 #' + type.id + ' · 名称会同步到房源表单' : '新增后可在房源表单中直接选择',
+      width: 'min(480px, 92vw)',
+      body: typeEditor(type),
+      onOpen(dialog) {
+        $('#typeForm').addEventListener('submit', async event => {
+          event.preventDefault();
+          const data = {};
+          new FormData($('#typeForm')).forEach((value, key) => { data[key] = String(value).trim(); });
+          if (!data.typeName) {
+            YJ.ui.toast('请填写分类名称', 'error');
+            return;
+          }
+          try {
+            if (type) await YJ.api.put('/admin/house-types/' + type.id, data);
+            else await YJ.api.post('/admin/house-types', data);
+            YJ.ui.toast(type ? '分类已更新' : '分类已新增');
+            await loadTypes();
+            state.typePage = 1;
+            openTypeManager();
+          } catch (e) {
+            YJ.ui.toast(e.message || '保存失败', 'error');
+          }
+        });
+      }
+    });
+  }
+
+  async function openTypeManager() {
+    await loadTypes();
+    state.typePage = 1;
+    state.typeKeyword = '';
+    YJ.ui.openModal({
+      title: '房源分类管理',
+      subtitle: '分类的增、删、改、查；搜索与分页在前端完成，删除前会校验分类下是否有房源',
+      width: 'min(760px, 96vw)',
+      body: '<div class="yj-table-toolbar" style="margin-bottom:12px">' +
+        '<div class="yj-input-group"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.6"/></svg>' +
+        '<input id="typeKeyword" placeholder="搜索分类名称或备注"></div>' +
+        '<button class="yj-btn yj-btn--ghost yj-btn--sm" type="button" id="typeAdd">新增分类</button></div>' +
+        '<div class="yj-table-wrap" id="typeRows"></div><div id="typePager"></div>',
+      onOpen(dialog) {
+        renderTypeManager();
+        $('#typeKeyword').addEventListener('input', event => {
+          state.typeKeyword = event.target.value;
+          state.typePage = 1;
+          renderTypeManager();
+        });
+        YJ.ui.bindPagination($('#typePager'), page => {
+          state.typePage = page;
+          renderTypeManager();
+        });
+        $('#typeAdd').addEventListener('click', () => openTypeEditor(null));
+        $('#typeRows').addEventListener('click', async event => {
+          const edit = event.target.closest('[data-type-edit]');
+          const del = event.target.closest('[data-type-del]');
+          if (edit) {
+            const type = (state.types || []).find(item => Number(item.id) === Number(edit.dataset.typeEdit));
+            if (type) openTypeEditor(type);
+          }
+          if (del) {
+            const type = (state.types || []).find(item => Number(item.id) === Number(del.dataset.typeDel));
+            if (!type) return;
+            const ok = await YJ.ui.confirmDialog({
+              title: '删除分类',
+              message: '确定删除“' + type.typeName + '”吗？分类下仍有房源时后端会拒绝删除。',
+              danger: true
+            });
+            if (!ok) return;
+            try {
+              await YJ.api.del('/admin/house-types/' + type.id);
+              YJ.ui.toast('分类已删除');
+              await loadTypes();
+              state.typePage = 1;
+              openTypeManager();
+            } catch (e) {
+              YJ.ui.toast(e.message || '删除失败', 'error');
+            }
+          }
+        });
+      }
+    });
   }
 
   function houseForm(house) {
@@ -400,8 +547,8 @@
       if (data.status === null) data.status = 1;
       if (data.featured === null) data.featured = 0;
       data.typeId = data.typeId || 1;
-      data.coverImg = data.coverImg || 'assets/images/house-01.jpg';
-      data.gallery = data.coverImg;
+      data.coverImg = data.coverImg || null;
+      data.gallery = data.gallery || data.coverImg;
       const button = $('#houseSubmit');
       button.classList.add('is-loading');
       try {
@@ -432,7 +579,7 @@
       const rows = state.houseList.map(house => {
         const online = Number(house.status) === 1;
         return '<tr>' +
-          '<td><div style="display:flex;align-items:center;gap:9px"><img src="' + esc(house.coverImg || 'assets/images/house-01.jpg') + '" alt="" style="width:46px;height:36px;object-fit:cover;border-radius:6px"><span style="font-weight:500">' + esc(house.title) + '</span></div></td>' +
+          '<td><div style="display:flex;align-items:center;gap:9px"><img src="' + esc(house.coverImg || fallbackCover(house.id)) + '" alt="" style="width:46px;height:36px;object-fit:cover;border-radius:6px"><span style="font-weight:500">' + esc(house.title) + '</span></div></td>' +
           '<td>' + esc(house.district) + '</td><td>' + esc(house.layout) + '</td><td>¥' + money(house.monthlyRent) + '</td>' +
           '<td>' + badge(online ? '在架' : '下架', online ? 'success' : 'danger') + '</td>' +
           '<td><div class="yj-table__actions"><button type="button" data-house-edit="' + house.id + '">编辑</button><button type="button" data-house-toggle="' + house.id + '" data-status="' + (online ? 0 : 1) + '">' + (online ? '下架' : '上架') + '</button><button class="danger" type="button" data-house-del="' + house.id + '">删除</button></div></td>' +
@@ -547,7 +694,7 @@
   function openUserForm(user) {
     YJ.ui.openModal({
       title: user ? '编辑租客' : '新增租客',
-      subtitle: user ? '账号 #' + user.id + ' · 用户名不可修改' : '未填写密码时默认使用 123456，服务端 BCrypt 加密',
+      subtitle: user ? '账号 #' + user.id + ' · 用户名不可修改' : '未填写密码时默认使用 123456，登录后可自行修改',
       width: 'min(620px, 96vw)',
       body: userForm(user)
     });
@@ -631,7 +778,7 @@
     }
   }
 
-  // ==================== AI 审计 ====================
+  // ==================== 服务记录 ====================
   async function loadAi() {
     $('#aiRuns').innerHTML = '<div class="yj-skeleton" style="height:60px"></div>';
     try {
@@ -643,19 +790,19 @@
       const usage = meta.usage || [];
       const maxTokens = Math.max(1, ...usage.map(item => num(pick(item, 'tokens'))));
       $('#aiKnowledgeList').innerHTML =
-        '<div class="gao_ai-knowledge__item">知识块 <strong>' + num(meta.chunks) + '</strong> 个 · 来自 dalian-rental-faq.md</div>' +
+        '<div class="gao_ai-knowledge__item">已整理租房知识 <strong>' + num(meta.chunks) + '</strong> 条，选房建议会参考相关内容</div>' +
         usage.map(item => {
           const name = String(pick(item, 'name', ''));
           const runsCount = num(pick(item, 'runs'));
           const tokens = num(pick(item, 'tokens'));
-          return '<div class="gao_ai-knowledge__item"><div style="display:flex;justify-content:space-between;gap:8px"><span>' + esc(FEATURE_NAME[name] || name) + '</span><span>' + runsCount + ' 次</span></div><div style="height:3px;background:rgba(247,243,234,.13);margin:5px 0 4px"><i style="display:block;height:3px;width:' + Math.max(6, tokens / maxTokens * 100) + '%;background:var(--coral-soft)"></i></div><span>' + money(tokens) + ' tokens</span></div>';
+          return '<div class="gao_ai-knowledge__item"><div style="display:flex;justify-content:space-between;gap:8px"><span>' + esc(FEATURE_NAME[name] || name) + '</span><span>' + runsCount + ' 次</span></div><div style="height:3px;background:rgba(247,243,234,.13);margin:5px 0 4px"><i style="display:block;height:3px;width:' + Math.max(6, tokens / maxTokens * 100) + '%;background:var(--coral-soft)"></i></div><span>服务用量 ' + money(tokens) + '</span></div>';
         }).join('');
       const runList = (runs.list || []);
       $('#aiRuns').innerHTML = runList.length ? runList.map(run =>
         '<div class="gao_ai-run"><span class="gao_ai-run__feature">' + esc(FEATURE_NAME[run.feature] || run.feature) + '</span>' +
-        '<div><strong style="font-size:11px">' + esc(run.model) + '</strong><div class="gao_ai-run__meta">' + esc(run.promptVersion || '—') + ' · ' + num(run.totalTokens) + ' tk · ' + num(run.latencyMs) + ' ms · ' + esc(YJ.ui.formatDate(run.createTime, true)) + '</div></div>' +
+        '<div><strong style="font-size:11px">' + (run.status === 'success' ? '服务已完成' : '服务未完成') + '</strong><div class="gao_ai-run__meta">' + num(run.latencyMs) + ' 毫秒 · ' + esc(YJ.ui.formatDate(run.createTime, true)) + '</div></div>' +
         '<span class="gao_ai-run__status" style="background:' + (run.status === 'success' ? 'var(--success)' : 'var(--coral)') + '"></span></div>'
-      ).join('') : YJ.ui.emptyState('还没有 AI 调用', '去 AI 选房或合同审查页触发一次真实调用。', '');
+      ).join('') : YJ.ui.emptyState('还没有服务记录', '使用帮你选房或合同检查后，就能在这里看到完成情况。', '');
       const houseList = (houses.list || []);
       state.aiHouses = houseList;
       $('#insightHouse').innerHTML = '<option value="">全部公开评价</option>' + houseList.map(house =>
@@ -663,7 +810,7 @@
       $('#copyHouse').innerHTML = houseList.map(house =>
         '<option value="' + house.id + '">' + esc(house.title) + '</option>').join('');
     } catch (e) {
-      $('#aiRuns').innerHTML = YJ.ui.emptyState('AI 审计加载失败', e.message, '<button class="yj-btn" id="aiRetry">重试</button>');
+      $('#aiRuns').innerHTML = YJ.ui.emptyState('服务记录加载失败', e.message, '<button class="yj-btn" id="aiRetry">重试</button>');
       $('#aiRetry') && $('#aiRetry').addEventListener('click', loadAi);
     }
   }
@@ -681,7 +828,7 @@
       $('#insightResult').innerHTML = '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">' + badge(sentiment[0], sentiment[1]) + '<strong style="font-family:var(--serif);font-size:18px">' + num(data.score) + '</strong><span style="color:var(--moss);font-size:10px">/ 100 · ' + num(data.commentCount) + ' 条评价</span></div>' +
         '<p style="margin:0;color:var(--ink-soft)">' + esc(data.summary) + '</p>' +
         list('优点', data.pros) + list('问题', data.cons) + list('运营建议', data.suggestions) +
-        '<p style="margin-top:8px;color:var(--moss);font-size:9px">model: ' + esc((data.meta || {}).model || '—') + ' · ' + num((data.meta || {}).tokens) + ' tokens</p>';
+        '<p style="margin-top:8px;color:var(--moss);font-size:9px">结果已生成，请结合实际需求参考。</p>';
       YJ.ui.toast('洞察已生成');
     } catch (e) {
       $('#insightResult').innerHTML = '<p style="color:var(--coral)">' + esc(e.message) + '</p>';
@@ -719,7 +866,7 @@
         '<div style="margin-top:8px"><strong>副标题</strong><p style="margin:2px 0 0">' + esc(data.subtitle || '—') + '</p></div>' +
         '<div style="margin-top:8px"><strong>房源介绍</strong><p style="margin:2px 0 0">' + esc(data.intro || '—') + '</p></div>' +
         '<div style="margin-top:8px"><strong>建议标签</strong><p style="margin:3px 0 0">' + (data.tags || []).map(tag => '<span class="yj-badge" style="margin-right:4px">' + esc(tag) + '</span>').join('') + '</p></div>' +
-        '<p style="margin-top:8px;color:var(--moss);font-size:9px">model: ' + esc((data.meta || {}).model || '—') + ' · ' + num((data.meta || {}).tokens) + ' tokens</p>';
+        '<p style="margin-top:8px;color:var(--moss);font-size:9px">结果已生成，请结合实际需求参考。</p>';
       YJ.ui.toast('房源文案已生成');
       await loadAi();
     } catch (e) {
@@ -732,6 +879,7 @@
 
   // ==================== 事件绑定 ====================
   $('#houseAdd').addEventListener('click', () => openHouseForm(null));
+  $('#houseTypeManage').addEventListener('click', openTypeManager);
   $('#userAdd').addEventListener('click', () => openUserForm(null));
 
   function bindSearch(inputId, selectId, buttonId, loader) {
@@ -911,6 +1059,141 @@
     }
   });
 
+  // ==================== 小区 / 经纪人 / 内容 ====================
+  async function loadCommunities(page) {
+    state.pages.communities = page || 1;
+    $('#communitiesTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
+    try {
+      const data = await YJ.api.get('/admin/communities?' + params({
+        keyword: $('#communityKeyword').value.trim(),
+        status: $('#communityStatusFilter').value,
+        pageNum: state.pages.communities,
+        pageSize: PAGE_SIZE
+      }));
+      const rows = (data.list || []).map(item => {
+        const online = Number(item.status) === 1;
+        return '<tr><td><a href="community.html?id=' + item.id + '" target="_blank" style="color:var(--teal);font-weight:500">' +
+          esc(item.name) + '</a></td><td>' + esc(item.district) + ' · ' + esc(item.area || '') + '</td>' +
+          '<td>' + esc(item.buildYear) + ' 年</td><td>¥' + money(item.avgUnitPrice) + ' /㎡</td>' +
+          '<td>' + num(item.houseCount) + ' 套</td><td>' + badge(online ? '展示中' : '已下架', online ? 'success' : 'danger') + '</td>' +
+          '<td><div class="yj-table__actions"><button type="button" data-community-toggle="' + item.id + '" data-status="' +
+          (online ? 0 : 1) + '">' + (online ? '下架' : '上架') + '</button></div></td></tr>';
+      });
+      $('#communitiesTable').innerHTML = table(['小区', '区域 / 板块', '建成', '二手均价', '在租', '状态', '操作'], rows, '没有匹配的小区');
+      pager('#communitiesPager', data.total, data.pageNum, loadCommunities);
+    } catch (e) {
+      $('#communitiesTable').innerHTML = YJ.ui.emptyState('小区加载失败', e.message, '<button class="yj-btn" id="communityRetry">重试</button>');
+      $('#communityRetry') && $('#communityRetry').addEventListener('click', () => loadCommunities(1));
+    }
+  }
+
+  async function loadAgents(page) {
+    state.pages.agents = page || 1;
+    $('#agentsTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
+    try {
+      const data = await YJ.api.get('/admin/agents?' + params({
+        keyword: $('#agentKeyword').value.trim(),
+        status: $('#agentStatusFilter').value,
+        pageNum: state.pages.agents,
+        pageSize: PAGE_SIZE
+      }));
+      const rows = (data.list || []).map(item => {
+        const online = Number(item.status) === 1;
+        return '<tr><td><a href="agent.html?id=' + item.id + '" target="_blank" style="color:var(--teal);font-weight:500">' +
+          esc(item.name) + '</a><br><span style="font-size:10px;color:var(--moss)">' + esc(item.title) + '</span></td>' +
+          '<td>' + esc(item.district) + '<br><span style="font-size:10px;color:var(--moss)">' + esc(item.agency) + '</span></td>' +
+          '<td>' + num(item.years) + ' 年 / ' + num(item.deals) + ' 单</td><td>★ ' + Number(item.rating || 0).toFixed(1) + '</td>' +
+          '<td>' + num(item.houseCount) + ' 套</td><td>' + badge(online ? '在岗' : '已停用', online ? 'success' : 'danger') + '</td>' +
+          '<td><div class="yj-table__actions"><button type="button" data-agent-toggle="' + item.id + '" data-status="' +
+          (online ? 0 : 1) + '">' + (online ? '停用' : '恢复') + '</button></div></td></tr>';
+      });
+      $('#agentsTable').innerHTML = table(['姓名 / 职级', '区域 / 门店', '从业 / 成交', '评分', '在租', '状态', '操作'], rows, '没有匹配的经纪人');
+      pager('#agentsPager', data.total, data.pageNum, loadAgents);
+    } catch (e) {
+      $('#agentsTable').innerHTML = YJ.ui.emptyState('经纪人加载失败', e.message, '<button class="yj-btn" id="agentRetry">重试</button>');
+      $('#agentRetry') && $('#agentRetry').addEventListener('click', () => loadAgents(1));
+    }
+  }
+
+  async function loadArticles(page) {
+    state.pages.articles = page || 1;
+    $('#articlesTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
+    try {
+      const data = await YJ.api.get('/admin/articles?' + params({
+        keyword: $('#articleKeyword').value.trim(),
+        category: $('#articleCategoryFilter').value,
+        status: $('#articleStatusFilter').value,
+        pageNum: state.pages.articles,
+        pageSize: PAGE_SIZE
+      }));
+      const rows = (data.list || []).map(item => {
+        const online = Number(item.status) === 1;
+        return '<tr><td style="max-width:260px"><a href="article.html?id=' + item.id + '" target="_blank" style="color:var(--teal);font-weight:500">' +
+          esc(item.title) + '</a><br><span style="font-size:10px;color:var(--moss)">' + esc(item.summary || '').slice(0, 40) + '</span></td>' +
+          '<td>' + badge(item.category, 'sand') + '</td><td>' + esc(String(item.publishTime || '').slice(0, 10)) + '</td>' +
+          '<td>' + num(item.views) + '</td><td>' + badge(online ? '已发布' : '已下架', online ? 'success' : 'danger') + '</td>' +
+          '<td><div class="yj-table__actions"><button type="button" data-article-toggle="' + item.id + '" data-status="' +
+          (online ? 0 : 1) + '">' + (online ? '下架' : '发布') + '</button>' +
+          '<button class="danger" type="button" data-article-del="' + item.id + '">删除</button></div></td></tr>';
+      });
+      $('#articlesTable').innerHTML = table(['标题 / 摘要', '分类', '发布日期', '阅读', '状态', '操作'], rows, '没有匹配的文章');
+      pager('#articlesPager', data.total, data.pageNum, loadArticles);
+    } catch (e) {
+      $('#articlesTable').innerHTML = YJ.ui.emptyState('内容加载失败', e.message, '<button class="yj-btn" id="articleRetry">重试</button>');
+      $('#articleRetry') && $('#articleRetry').addEventListener('click', () => loadArticles(1));
+    }
+  }
+
+  ['community', 'agent', 'article'].forEach(kind => {
+    const searchBtn = document.getElementById(kind + 'Search');
+    if (searchBtn) searchBtn.addEventListener('click', () => {
+      if (kind === 'community') loadCommunities(1);
+      if (kind === 'agent') loadAgents(1);
+      if (kind === 'article') loadArticles(1);
+    });
+  });
+
+  $('#communitiesTable') && $('#communitiesTable').addEventListener('click', async event => {
+    const btn = event.target.closest('[data-community-toggle]');
+    if (!btn) return;
+    try {
+      await YJ.api.put('/admin/communities/' + btn.dataset.communityToggle + '/status', { status: Number(btn.dataset.status) });
+      YJ.ui.toast('小区状态已更新');
+      loadCommunities(state.pages.communities);
+    } catch (e) { YJ.ui.toast(e.message, 'error'); }
+  });
+
+  $('#agentsTable') && $('#agentsTable').addEventListener('click', async event => {
+    const btn = event.target.closest('[data-agent-toggle]');
+    if (!btn) return;
+    try {
+      await YJ.api.put('/admin/agents/' + btn.dataset.agentToggle + '/status', { status: Number(btn.dataset.status) });
+      YJ.ui.toast('经纪人状态已更新');
+      loadAgents(state.pages.agents);
+    } catch (e) { YJ.ui.toast(e.message, 'error'); }
+  });
+
+  $('#articlesTable') && $('#articlesTable').addEventListener('click', async event => {
+    const toggle = event.target.closest('[data-article-toggle]');
+    if (toggle) {
+      try {
+        await YJ.api.put('/admin/articles/' + toggle.dataset.articleToggle + '/status', { status: Number(toggle.dataset.status) });
+        YJ.ui.toast('文章状态已更新');
+        loadArticles(state.pages.articles);
+      } catch (e) { YJ.ui.toast(e.message, 'error'); }
+      return;
+    }
+    const del = event.target.closest('[data-article-del]');
+    if (!del) return;
+    const confirmed = await YJ.ui.confirmDialog({ title: '删除文章', message: '删除后不可恢复，确定继续吗？', danger: true });
+    if (!confirmed) return;
+    try {
+      await YJ.api.del('/admin/articles/' + del.dataset.articleDel);
+      YJ.ui.toast('文章已删除');
+      loadArticles(state.pages.articles);
+    } catch (e) { YJ.ui.toast(e.message, 'error'); }
+  });
+
   $('#adminRefresh').addEventListener('click', () => {
     if (state.panel === 'dashboard') loadDashboard();
     else if (state.panel === 'ai') loadAi();
@@ -920,7 +1203,7 @@
   $('#aiRefresh').addEventListener('click', loadAi);
 
   $('#adminLogout').addEventListener('click', async () => {
-    const confirmed = await YJ.ui.confirmDialog({ title: '退出后台', message: '将清除本地 JWT 并返回首页。' });
+    const confirmed = await YJ.ui.confirmDialog({ title: '退出后台', message: '退出后会返回首页，需要时重新登录即可。' });
     if (!confirmed) return;
     YJ.api.clearAuth();
     location.href = 'index.html';
@@ -933,9 +1216,16 @@
     comments: loadComments,
     users: loadUsers,
     demands: loadDemands,
+    communities: loadCommunities,
+    agents: loadAgents,
+    articles: loadArticles,
     ai: loadAi
   };
 
   loadTypes();
   loadDashboard();
+  const startPanel = new URLSearchParams(location.search).get('panel');
+  if (startPanel && PANEL_META[startPanel] && startPanel !== 'dashboard') {
+    showPanel(startPanel);
+  }
 })();

@@ -13,3 +13,19 @@ node_modules/
 *.class
 .DS_Store
 Thumbs.db
+
+# IDE 与本地工具配置
+*.iml
+.claude/
+
+# 安卓构建产物与安装包
+android/build/
+android/app/build/
+*.apk
+*.idsig
+
+# 运行期备份与中间产物
+server/data-backup-*/
+server/src/main/resources/data/
+scripts/_audit/
+scripts/audit-sheets/

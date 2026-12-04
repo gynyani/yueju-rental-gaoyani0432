@@ -176,17 +176,115 @@
     document.dispatchEvent(new CustomEvent('yj:favorite', { detail: { id: houseId, active: favSet.has(houseId) } }));
   }
 
+  const COMPARE_KEY = 'yj_compare_v1';
+
+  function compareList() {
+    try {
+      const list = JSON.parse(localStorage.getItem(COMPARE_KEY) || '[]');
+      return Array.isArray(list) ? list.map(String) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function renderCompareBar() {
+    let bar = document.getElementById('yjCompareBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'yjCompareBar';
+      bar.className = 'yj-compare-bar';
+      document.body.appendChild(bar);
+    }
+    const ids = compareList();
+    if (!ids.length) {
+      bar.classList.remove('is-open');
+      bar.innerHTML = '';
+      return;
+    }
+    bar.innerHTML = '<span class="yj-compare-bar__count">已选 <b>' + ids.length + '</b> / 4 套</span>' +
+      '<a class="yj-btn yj-btn--coral yj-btn--sm" href="compare.html?ids=' + ids.join(',') + '">开始对比</a>' +
+      '<button class="yj-compare-bar__clear" type="button" data-compare-clear>清空</button>';
+    bar.classList.add('is-open');
+  }
+
+  function toggleCompare(houseId) {
+    const id = String(houseId);
+    let ids = compareList();
+    if (ids.indexOf(id) >= 0) {
+      ids = ids.filter(item => item !== id);
+      toast('已移出对比');
+    } else {
+      if (ids.length >= 4) {
+        toast('最多对比 4 套，请先移出一套', 'error');
+        return;
+      }
+      ids.push(id);
+      toast('已加入对比，可继续选择');
+    }
+    localStorage.setItem(COMPARE_KEY, JSON.stringify(ids));
+    renderCompareBar();
+    document.querySelectorAll('[data-compare-id="' + id + '"]').forEach(btn => {
+      const active = ids.indexOf(id) >= 0;
+      btn.classList.toggle('is-active', active);
+      btn.innerHTML = icon('copy') + (active ? '已对比' : '对比');
+    });
+  }
+
+  /** 房源封面：有图输出 <img>，无图输出“暂无封面图”占位块（不再借用其他房源的图）。 */
+  function coverHtml(src, alt, extra) {
+    if (src) return '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt || '') + '" loading="lazy"' + (extra || '') + '>';
+    return '<span class="yj-no-photo"' + (extra || '') + '>' + icon('building') + '<small>暂无封面图</small></span>';
+  }
+
+  /** 同一批卡片已用过的图；houseCards 每次渲染前清空，保证一页内不重复。 */
+  let usedCardImages = new Set();
+
+  /** 无封面时取本房源图集中的一张配套图，优先选本页还没用过的。 */
+  function cardImage(house) {
+    if (house.coverImg) {
+      usedCardImages.add(house.coverImg);
+      return { src: house.coverImg, tag: '' };
+    }
+    const shots = String(house.gallery || '').split(',').map(s => s.trim())
+      .filter(s => s && s.indexOf('/fridge/') < 0);
+    if (!shots.length) return { src: '', tag: '' };
+    const start = Number(house.id || 0) % shots.length;
+    const ordered = shots.slice(start).concat(shots.slice(0, start));
+    const src = ordered.find(s => !usedCardImages.has(s)) || ordered[0];
+    usedCardImages.add(src);
+    return { src, tag: '<span class="yj-house-card__shot">配套实景</span>' };
+  }
+
+  /** 批量渲染房源卡片：无封面房源从整页的配套图里挑本页未用过的。 */
+  function houseCards(list, options) {
+    usedCardImages = new Set();
+    const pool = [];
+    (list || []).forEach(h => String(h.gallery || '').split(',').forEach(s => {
+      s = s.trim();
+      if (s && s.indexOf('/fridge/') < 0 && pool.indexOf(s) < 0) pool.push(s);
+    }));
+    return (list || []).map(h => {
+      if (!h.coverImg) {
+        const own = String(h.gallery || '').split(',').map(s => s.trim());
+        const free = own.concat(pool).filter(s => s && s.indexOf('/fridge/') < 0 && !usedCardImages.has(s));
+        if (free.length) h = Object.assign({}, h, { gallery: free[0] });
+      }
+      return houseCard(h, options);
+    }).join('');
+  }
+
   function houseCard(house, options) {
     const opt = options || {};
     const id = house.id;
     const tags = splitTags(house.tags).slice(0, 3);
     const fav = favSet.has(String(id));
-    const badge = opt.badge || (house.featured === 1 ? '编辑精选' : house.district || '大连');
+    const compared = compareList().indexOf(String(id)) >= 0;
+    const badge = opt.badge || [house.cityName, house.district].filter(Boolean).join(' · ') || '在租';
     const score = house.score ? '<span class="yj-house-card__score">' + icon('star') + house.score + '</span>' : '';
     return '<article class="yj-house-card reveal" data-house-card="' + id + '">' +
       '<div class="yj-house-card__media">' +
       '<a href="house.html?id=' + id + '" aria-label="查看' + escapeHtml(house.title) + '">' +
-      '<img src="' + escapeHtml(house.coverImg || 'assets/images/house-01.jpg') + '" alt="' + escapeHtml(house.title) + '" loading="lazy"></a>' +
+      (function (img) { return coverHtml(img.src, house.title) + img.tag; })(cardImage(house)) + '</a>' +
       '<span class="yj-badge">' + escapeHtml(badge) + '</span>' +
       '<button class="yj-fav-btn' + (fav ? ' is-fav' : '') + '" type="button" data-fav-id="' + id + '" aria-label="收藏房源">' +
       (fav ? icon('heartFill') : icon('heart')) + '</button></div>' +
@@ -197,7 +295,9 @@
       '<h3><a href="house.html?id=' + id + '">' + escapeHtml(house.title) + '</a></h3>' +
       '<div class="yj-house-card__tags">' + tags.map(t => '<span class="yj-badge">' + escapeHtml(t) + '</span>').join('') + '</div>' +
       '<div class="yj-house-card__foot"><div><div class="yj-price">' + money(house.monthlyRent) +
-      '<small> 元/月</small></div></div>' + score + '</div></div></article>';
+      '<small> 元/月</small></div></div><div class="yj-house-card__tools">' + score +
+      '<button class="yj-compare-btn' + (compared ? ' is-active' : '') + '" type="button" data-compare-id="' + id + '">' +
+      icon('copy') + (compared ? '已对比' : '对比') + '</button></div></div></div></article>';
   }
 
   function skeletonCards(count, target) {
@@ -409,6 +509,7 @@
     initNav();
     initReveal();
     initCounters();
+    renderCompareBar();
     const year = document.querySelector('[data-year]');
     if (year) year.textContent = new Date().getFullYear();
     if (YJ.api.token() && YJ.api.role() === 'tenant') {
@@ -420,6 +521,20 @@
         event.preventDefault();
         event.stopPropagation();
         toggleFavorite(favBtn.dataset.favId, favBtn);
+        return;
+      }
+      const compareBtn = event.target.closest('[data-compare-id]');
+      if (compareBtn) {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleCompare(compareBtn.dataset.compareId);
+        return;
+      }
+      if (event.target.closest('[data-compare-clear]')) {
+        event.preventDefault();
+        localStorage.removeItem(COMPARE_KEY);
+        renderCompareBar();
+        toast('已清空对比');
       }
     });
   }
@@ -432,6 +547,8 @@
     toast,
     splitTags,
     houseCard,
+    houseCards,
+    coverHtml,
     skeletonCards,
     emptyState,
     pagination,
@@ -443,6 +560,8 @@
     renderNavAuth,
     syncFavorites,
     toggleFavorite,
+    toggleCompare,
+    renderCompareBar,
     openModal,
     closeModal,
     confirmDialog,

@@ -15,9 +15,11 @@ public class LlmProperties {
     private String baseUrl = "https://api.siliconflow.cn/v1/chat/completions";
     private String apiKey = "";
     private String model = "deepseek-ai/DeepSeek-V4-Flash";
+    private String visionModel = "Qwen/Qwen3-Omni-30B-A3B-Instruct";
+    private String visionFallbackModel = "Qwen/Qwen3-VL-32B-Instruct";
     private double temperature = 0.3;
     private int maxTokens = 1400;
-    private int timeoutMs = 90000;
+    private int timeoutMs = 75000;
 
     public boolean isReady() {
         return enabled && apiKey != null && !apiKey.isBlank();
@@ -53,6 +55,22 @@ public class LlmProperties {
 
     public void setModel(String model) {
         this.model = model;
+    }
+
+    public String getVisionModel() {
+        return visionModel;
+    }
+
+    public void setVisionModel(String visionModel) {
+        this.visionModel = visionModel;
+    }
+
+    public String getVisionFallbackModel() {
+        return visionFallbackModel;
+    }
+
+    public void setVisionFallbackModel(String visionFallbackModel) {
+        this.visionFallbackModel = visionFallbackModel;
     }
 
     public double getTemperature() {

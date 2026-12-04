@@ -5,12 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="按区域、租金、户型和地铁筛选大连真实在租房源。">
-  <title>找房 · 悦居大连租房 | 高亚妮 24001010432</title>
+  <title>找房 · 悦居大连租房</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/catalog.css">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/editorial.css">
+  <script src="js/city-data.js"></script>
+  <script src="js/city.js"></script>
+  <link rel="stylesheet" href="css/friendly-base.css">
+  <link rel="stylesheet" href="css/friendly.css">
 </head>
 <body>
   <header class="gao_nav">
@@ -21,13 +27,17 @@
           <path d="M10 18v15h20V18" stroke="#0E3B36" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
         </svg>
-        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · DALIAN</span></span>
+        <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span>
       </a>
       <nav class="gao_menu" aria-label="主导航">
         <a href="index.html">首页</a>
+        <a href="cities.html">城市</a>
         <a href="houses.html">找房</a>
-        <a href="ai-advisor.html">AI 选房</a>
-        <a href="ai-contract.html">合同审查</a>
+        <a href="communities.html">小区</a>
+        <a href="market.html">行情</a>
+        <a href="articles.html">资讯</a>
+        <a href="ai-advisor.html">帮你选房</a>
+        <a href="ai-contract.html">合同检查</a>
         <a href="favorites.html">收藏</a>
         <a href="me.html">我的</a>
       </nav>
@@ -39,9 +49,10 @@
   <main class="gao_main">
     <section class="gao_pagehead">
       <div class="gao_pagehead__inner">
-        <div class="gao_breadcrumb"><a href="index.html">首页</a><span>/</span><span>找房</span></div>
-        <h1>找一间合适的房，<br>而不是最多的一间。</h1>
-        <p class="gao_pagehead__lead">筛选条件会写入 URL，方便你把这组房源发给朋友或稍后回来。所有结果来自后端数据库，不是静态卡片。</p>
+        <div class="gao_breadcrumb"><a href="index.html">首页</a>
+        <a href="cities.html">城市</a><span>/</span><span>找房</span></div>
+        <h1><span data-city-name>大连</span>租房</h1>
+        <p class="gao_pagehead__lead">按区域、租金、户型和地铁慢慢筛选，找到更贴合你生活习惯的那一间。</p>
       </div>
     </section>
 
@@ -68,7 +79,15 @@
                   <button class="yj-chip" type="button" data-district="西岗区">西岗区</button>
                   <button class="yj-chip" type="button" data-district="甘井子区">甘井子区</button>
                   <button class="yj-chip" type="button" data-district="金州区">金州区</button>
+                  <button class="yj-chip" type="button" data-district="旅顺口区">旅顺口区</button>
+                  <button class="yj-chip" type="button" data-district="开发区">开发区</button>
                 </div>
+              </div>
+              <div class="yj-filter-row">
+                <label for="filterCommunity">小区</label>
+                <select class="yj-select" id="filterCommunity" style="width:100%">
+                  <option value="">全部小区</option>
+                </select>
               </div>
               <div class="yj-filter-row">
                 <label>户型</label>
@@ -77,6 +96,7 @@
                   <button class="yj-chip" type="button" data-room="1">一居</button>
                   <button class="yj-chip" type="button" data-room="2">两居</button>
                   <button class="yj-chip" type="button" data-room="3">三居</button>
+                  <button class="yj-chip" type="button" data-room="4">四居</button>
                 </div>
               </div>
               <div class="yj-filter-row">
@@ -99,6 +119,34 @@
                 </div>
               </div>
               <div class="yj-filter-row">
+                <label>朝向</label>
+                <div class="yj-filter-chips" data-orientation-chips>
+                  <button class="yj-chip is-active" type="button" data-orientation="">不限</button>
+                  <button class="yj-chip" type="button" data-orientation="南">南</button>
+                  <button class="yj-chip" type="button" data-orientation="南北">南北</button>
+                  <button class="yj-chip" type="button" data-orientation="东南">东南</button>
+                  <button class="yj-chip" type="button" data-orientation="东">东</button>
+                  <button class="yj-chip" type="button" data-orientation="西南">西南</button>
+                </div>
+              </div>
+              <div class="yj-filter-row">
+                <label>装修</label>
+                <div class="yj-filter-chips" data-decoration-chips>
+                  <button class="yj-chip is-active" type="button" data-decoration="">不限</button>
+                  <button class="yj-chip" type="button" data-decoration="精装">精装</button>
+                  <button class="yj-chip" type="button" data-decoration="豪装">豪装</button>
+                  <button class="yj-chip" type="button" data-decoration="简装">简装</button>
+                </div>
+              </div>
+              <div class="yj-filter-row">
+                <label>电梯</label>
+                <div class="yj-filter-chips" data-elevator-chips>
+                  <button class="yj-chip is-active" type="button" data-elevator="">不限</button>
+                  <button class="yj-chip" type="button" data-elevator="1">有电梯</button>
+                  <button class="yj-chip" type="button" data-elevator="0">无电梯</button>
+                </div>
+              </div>
+              <div class="yj-filter-row">
                 <label>标签</label>
                 <div class="yj-filter-chips" data-tag-chips>
                   <button class="yj-chip is-active" type="button" data-tag="">不限</button>
@@ -117,8 +165,8 @@
 
             <div class="gao_list-aside__note">
               <h4>不想逐条筛？</h4>
-              <p>把预算、通勤地点和户型交给 AI 顾问，它会解释为什么推荐，以及每个选择放弃了什么。</p>
-              <a class="yj-btn yj-btn--coral yj-btn--sm" href="ai-advisor.html" style="margin-top:12px">让 AI 帮我选</a>
+              <p>把预算、通勤地点和户型交给 选房顾问，它会解释为什么推荐，以及每个选择放弃了什么。</p>
+              <a class="yj-btn yj-btn--coral yj-btn--sm" href="ai-advisor.html" style="margin-top:12px">帮我挑一挑</a>
             </div>
           </aside>
 
@@ -154,23 +202,33 @@
 
   <footer class="gao_footer">
     <div class="gao_footer__inner">
-      <div class="gao_footer__top">
-        <div class="gao_footer__brand">
-          <a class="gao_brand" href="index.html"><span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · DALIAN</span></span></a>
-          <p>房源字段、评价与订单来自同一套 H2 数据库。筛选接口为 RESTful 分页查询，前端通过 fetch 读取。</p>
-        </div>
-        <div class="gao_footer__col"><h4>找房</h4><a href="houses.html?sort=latest">最新房源</a><a href="houses.html?sort=rentAsc">低价优先</a><a href="houses.html?tag=海景">海景房</a></div>
-        <div class="gao_footer__col"><h4>AI 能力</h4><a href="ai-advisor.html">选房顾问</a><a href="ai-contract.html">合同审查</a><a href="admin.html">后台洞察</a></div>
-        <div class="gao_footer__col"><h4>课程信息</h4><span>高亚妮 · 24001010432</span><span>高级网页设计 I</span><span>2026-11-25</span></div>
+      <div class="gao_footer__brand">
+        <a class="gao_brand" href="index.html"><span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span></a>
+        <p>全国 36 城租房服务，把房源、小区、行情和看房安排集中整理好，陪你安心找到合适的家。</p>
       </div>
-      <div class="gao_footer__bottom"><span>© <span data-year>2026</span> 悦居 YUEJU · 课程演示项目</span><span>原生 HTML / CSS / JavaScript</span></div>
+      <div class="gao_footer__col">
+        <h4>找房</h4>
+        <a href="houses.html">全部房源</a><a href="cities.html">按城市找</a><a href="communities.html">看看小区</a><a href="compare.html">房源对比</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>生活工具</h4>
+        <a href="ai-advisor.html">帮你选房</a><a href="ai-contract.html">合同检查</a><a href="ai-vision.html">照片看房</a><a href="demand.html">提交求租需求</a>
+      </div>
+      <div class="gao_footer__col">
+        <h4>关于悦居</h4>
+        <a href="articles.html">租房资讯</a><a href="market.html">租金行情</a><a href="favorites.html">我的收藏</a><span>认真找房，安心入住</span>
+      </div>
     </div>
+    <div class="gao_footer__bottom"><span>© <span data-year>2026</span> 悦居 YUEJU · 找个喜欢的小家</span><span>把小日子，住成喜欢的样子</span></div>
   </footer>
 
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/houses.js"></script>
+  <script src="js/friendly.js"></script>
 </body>
 </html>
+
+
 

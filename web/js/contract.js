@@ -28,7 +28,7 @@
     filename = 'sample-contract.txt';
     fileLabel.textContent = filename;
     updateCount();
-    if (!silent) YJ.ui.toast('示例合同已载入，可以直接审查');
+    if (!silent) YJ.ui.toast('合同范本已载入，可以直接审查');
   }
 
   function setLoading(loading) {
@@ -63,7 +63,7 @@
       '<div><h4>' + YJ.ui.escapeHtml(finding.title || finding.type || '条款风险') + '</h4>' +
       '<div class="flex gap-8" style="margin-top:3px">' + YJ.ui.levelBadge(finding.level) +
       '<span class="yj-badge">第 ' + (finding.clauseIndex || 1) + ' 条</span>' +
-      '<span class="yj-badge">' + (finding.source === 'rule' ? '规则命中' : finding.source === 'rule+llm' ? '规则 + 模型' : '模型识别') + '</span></div></div></div>' +
+      '<span class="yj-badge">' + (finding.source === 'rule' ? '规则命中' : finding.source === 'rule+llm' ? '双重检查' : '细致检查') + '</span></div></div></div>' +
       '<svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
       '<div class="yj-accordion__body"><div class="yj-accordion__inner">' +
       '<div class="yj-accordion__quote">“' + YJ.ui.escapeHtml(finding.quote || '') + '”</div>' +

@@ -264,7 +264,9 @@ public class BusinessRepository {
     }
 
     public void addFavorite(Long userId, Long houseId) {
-        jdbc.update("MERGE INTO favorite (user_id, house_id) KEY(user_id, house_id) VALUES (?,?)", userId, houseId);
+        if (!existsFavorite(userId, houseId)) {
+            jdbc.update("INSERT INTO favorite (user_id, house_id) VALUES (?,?)", userId, houseId);
+        }
     }
 
     public void removeFavorite(Long userId, Long houseId) {

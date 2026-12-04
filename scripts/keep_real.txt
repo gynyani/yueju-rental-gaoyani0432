@@ -1,0 +1,44 @@
+# 经逐张复核保留的合格实景（明亮、正角度、整洁客厅/餐厅/厨房，无人物、无卫生间卧室）
+# listings/listing-###
+listing-002.jpg
+listing-006.jpg
+listing-012.jpg
+listing-018.jpg
+listing-019.jpg
+listing-020.jpg
+listing-049.jpg
+listing-051.jpg
+listing-052.jpg
+listing-053.jpg
+listing-056.jpg
+listing-058.jpg
+listing-060.jpg
+listing-062.jpg
+listing-068.jpg
+listing-083.jpg
+listing-088.jpg
+listing-090.jpg
+listing-095.jpg
+listing-104.jpg
+listing-105.jpg
+listing-140.jpg
+listing-144.jpg
+listing-148.jpg
+listing-151.jpg
+listing-152.jpg
+listing-153.jpg
+listing-157.jpg
+listing-158.jpg
+listing-159.jpg
+listing-160.jpg
+listing-161.jpg
+listing-167.jpg
+listing-168.jpg
+listing-169.jpg
+listing-170.jpg
+listing-171.jpg
+# rooms2/cat-###
+rooms2/cat-024.jpg
+rooms2/cat-060.jpg
+rooms2/cat-070.jpg
+rooms2/cat-086.jpg

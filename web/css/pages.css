@@ -1647,3 +1647,75 @@
     min-height: 240px;
   }
 }
+
+/* 2026-12-03 详情图集：分类标签、左右切换、配套实景、瓦片地图 */
+.gao_gallery__thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gao_gallery__tag {
+  position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 999px;
+  background: rgba(9, 42, 39, 0.72); color: var(--paper); font-size: 10px; line-height: 1.5;
+}
+.gao_gallery__nav {
+  position: absolute; top: 50%; z-index: 2; width: 40px; height: 40px; margin-top: -20px;
+  border: 0; border-radius: 50%; background: rgba(247, 243, 234, 0.88); color: var(--teal);
+  font-size: 24px; line-height: 38px; cursor: pointer; opacity: 0; transition: opacity 0.25s var(--ease);
+}
+.gao_gallery__nav--prev { left: 14px; }
+.gao_gallery__nav--next { right: 14px; }
+.gao_gallery__main:hover .gao_gallery__nav, .gao_gallery__nav:focus-visible { opacity: 1; }
+@media (hover: none) { .gao_gallery__nav { opacity: 1; } }
+.yj-room-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+.yj-room-shot {
+  position: relative; padding: 0; border: 0; border-radius: 12px; overflow: hidden;
+  aspect-ratio: 4 / 3; background: var(--sand); cursor: pointer;
+}
+.yj-room-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+.yj-room-shot:hover img { transform: scale(1.05); }
+.yj-room-shot span {
+  position: absolute; left: 8px; bottom: 8px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(247, 243, 234, 0.92); color: var(--teal); font-size: 12px;
+}
+.gao_house-map { height: 300px; background: #f2efe6; }
+.gao_house-map::after { content: none; }
+.gao_house-map__pin { z-index: 4; pointer-events: none; }
+.yj-map-host { position: absolute; inset: 0; }
+.yj-map { overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
+.yj-map.is-dragging { cursor: grabbing; }
+.yj-map__tiles, .yj-map__markers { position: absolute; inset: 0; }
+.gao_house-map .yj-map__tiles img {
+  position: absolute; width: 256px; height: 256px; max-width: none; opacity: 1; filter: none; object-fit: fill;
+}
+.yj-map__marker { position: absolute; z-index: 2; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 4px; }
+.yj-map__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.yj-map__label {
+  padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.92); color: var(--teal);
+  font-size: 11px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+.yj-map__marker.is-main { z-index: 3; flex-direction: column; transform: translate(-50%, -100%); }
+.yj-map__marker.is-main .yj-map__dot { order: 2; width: 16px; height: 16px; background: var(--coral); box-shadow: 0 0 0 6px rgba(199,91,57,.25); }
+.yj-map__marker.is-main .yj-map__label { background: var(--coral); color: #fff; font-size: 12px; }
+.yj-map__zoom { position: absolute; right: 12px; top: 12px; z-index: 5; display: grid; gap: 4px; }
+.yj-map__zoom button {
+  width: 30px; height: 30px; border: 0; border-radius: 8px; background: #fff; color: var(--teal);
+  font-size: 18px; line-height: 30px; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+.yj-map__copy { position: absolute; right: 8px; bottom: 6px; z-index: 5; font-size: 10px; color: #666; background: rgba(255,255,255,.7); padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 640px) { .gao_gallery__thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 无封面占位：图片不足的房源不借用他人图片 */
+.yj-no-photo {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; height: 100%; min-height: 100%; aspect-ratio: inherit;
+  background: repeating-linear-gradient(135deg, #efe9dc 0 12px, #f5f0e5 12px 24px);
+  color: var(--moss); font-size: 12px;
+}
+.yj-no-photo svg { width: 30px; height: 30px; opacity: .55; }
+.gao_gallery__main.is-empty { background: repeating-linear-gradient(135deg, #efe9dc 0 16px, #f5f0e5 16px 32px); }
+.gao_gallery__main.is-empty img { visibility: hidden; }
+.gao_gallery__main.is-empty::after {
+  content: "房东暂未上传封面图"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--moss); font-size: 15px;
+}
+.yj-house-card__shot {
+  position: absolute; right: 12px; bottom: 12px; padding: 2px 8px; border-radius: 999px;
+  background: rgba(9, 42, 39, 0.72); color: var(--paper); font-size: 11px;
+}

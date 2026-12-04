@@ -9,7 +9,7 @@
 
 ### Q1：为什么不用 React / Vue？原生多页会不会显得“简单”？
 
-**A**：课程考核的是 HTML、CSS、JavaScript 基础与页面设计能力，框架会掩盖布局、DOM、事件、异步这些细节。我用原生多页做了 11 个页面，反而能把每个页面的结构、筛选状态、响应式、可访问性讲清楚。复杂度放在业务和 AI 上，不放在框架上。
+**A**：课程考核的是 HTML、CSS、JavaScript 基础与页面设计能力，框架会掩盖布局、DOM、事件、异步这些细节。我用原生多页做了 22 个页面，反而能把每个页面的结构、筛选状态、响应式、可访问性讲清楚。复杂度放在业务、内容资料库、AI 与全国城市数据上，不放在框架上；页面多一些不是靠重复模板，而是小区、经纪人、资讯、行情、对比各有自己的信息结构。
 
 ### Q2：你的页面用了哪些布局方式？举一个具体例子。
 
@@ -51,13 +51,13 @@
 
 ## 二、后端与数据库
 
-### Q11：为什么用 H2？能换 MySQL 吗？
+### Q11：为什么用 MySQL？H2 还在吗？
 
-**A**：课程演示要零安装、可重建，H2 文件库最合适；它支持 MySQL 兼容模式，我提供了 `application-mysql.yml`，字段类型也按 MySQL 8 设计。生产换 MySQL 时需要把 `MERGE INTO ... KEY(id)` 改成 `INSERT ... ON DUPLICATE KEY UPDATE`，文档里写了。
+**A**：当前默认就是 MySQL 8（库 `yueju_rental`，账号 `root/root`），并用 Redis 7 缓存城市、首页和城市详情，符合《Web 架构技术》的技术栈要求。H2 只作为“零安装备用”保留在 `application-h2.yml`，答辩演示和提交包都以 MySQL 为准；两者共用同一套 MyBatis-Plus Repository 和建表 SQL。
 
 ### Q12：数据库有多少表？随便挑一张讲字段。
 
-**A**：14 张表。以 `house` 为例：`type_id` 关联分类，`title/district/layout/area/monthly_rent` 是卡片字段，`metro_line/station/distance` 用于通勤，`tags/highlights` 逗号分隔，`gallery` 是图片列表，`lat/lng` 给通勤估算，`status/featured` 控制上下架与精选。完整字段在 `docs/DATABASE.md`。
+**A**：20 张表。以新增的 `community` 为例：`name/district/area/address` 定位，`build_year/building_count/household_count` 描述社区规模，`green_rate/parking_rate/property_fee` 是居住质量，`developer/property_company` 是权属与服务，`avg_unit_price/rent_avg` 给价格锚点，`metro_line/station/distance` 与 `lat/lng` 给通勤，`status` 控制上下架。`house.community_id` 把房源挂到小区，详情页才能聚合“在租套数”。完整字段在 `docs/DATABASE.md`。
 
 ### Q13：为什么没建物理外键？
 
@@ -69,7 +69,7 @@
 
 ### Q15：接口怎么算 RESTful？统一格式是什么？
 
-**A**：资源用复数名词，查询 GET、新增 POST、修改 PUT、删除 DELETE；比如 `/admin/houses`、`/admin/houses/{id}`、`/admin/houses/status`。统一 `Result{code,message,data,timestamp}`，分页 `PageResult{total,pageNum,pageSize,pages,list}`。60+ 端点都按这个格式。
+**A**：资源用复数名词，查询 GET、新增 POST、修改 PUT、删除 DELETE；比如 `/admin/houses`、`/admin/houses/{id}`、`/admin/houses/status`。统一 `Result{code,message,data,timestamp}`，分页 `PageResult{total,pageNum,pageSize,pages,list}`。74 个端点都按这个格式，新增的 `/portal/communities|agents|articles|market|compare` 与 `/admin/communities|agents|articles` 也不例外。
 
 ### Q16：订单金额怎么防前端篡改？
 
@@ -81,7 +81,7 @@
 
 ### Q18：图表是真实的吗？
 
-**A**：是。后台 `drawTrend/drawDonut` 读 `/admin/overview` 的 `orderTrend/statusDistribution`，区域/户型条形图读 `districtDistribution/layoutDistribution`，AI 用量读 `aiUsage`。没有写死数组，也没有用截图。Canvas 按 `devicePixelRatio` 缩放，避免高清屏模糊。
+**A**：是。后台 `drawTrend/drawDonut` 读 `/admin/overview` 的 `orderTrend/statusDistribution`；区域分布与 AI 用量条形图读同一接口的 `districtDistribution/aiUsage`；新增的“区域行情快照”表读 `districtMarket`；热门房源榜读 `topHouses`。行情页与小区 12 月走势读 `market_stat` 的 96 条真实记录，不写死数组，也不用截图。Canvas 按 `devicePixelRatio` 缩放，避免高清屏模糊。
 
 ---
 
@@ -114,7 +114,7 @@
 
 ### Q24：SSE 和普通接口有什么区别？遇到过什么问题？
 
-**A**：SSE 是服务端单向流，适合逐字报告；普通接口一次性返回。实现上 `SseEmitter` 180 秒超时、线程池隔离。遇到的问题：前端 `api.js` 默认带 `Accept: application/json`，而控制器 `produces=text/event-stream`，Spring 返回 406 `HttpMediaTypeNotAcceptable`；显式改成 `text/event-stream` 后浏览器实测成功。
+**A**：SSE 是服务端单向流，适合逐字报告；普通接口一次性返回。实现上 `SseEmitter` 180 秒超时、单次模型请求 75 秒超时、线程池隔离。遇到的问题：前端 `api.js` 默认带 `Accept: application/json`，而控制器 `produces=text/event-stream`，Spring 返回 406 `HttpMediaTypeNotAcceptable`；显式改成 `text/event-stream` 后浏览器实测成功。
 
 ### Q25：模型挂了怎么办？
 
@@ -134,15 +134,15 @@
 
 ### Q28：怎么证明是原创原型，不是还原？
 
-**A**：`design/DESIGN_SPEC.md` 定义了色彩、字体、栅格、组件、页面信息架构；`design/mockups/` 是 17 张最终实现的 1440px 截图；`design/design-board.html` 把它们组织成设计板。设计来源是大连城市照片与纸质旅行杂志，不是某个网站的截图。报告里明确写了“原创原型”路径。
+**A**：`design/DESIGN_SPEC.md` 定义了门户口径的色彩、字体、栅格、组件、页面信息架构；`design/mockups/final-*.png` 是当前实现的 1440px 桌面与 390px 移动端截图；`design/design-board.html` 把它们组织成设计板。设计来源是租房信息架构与自建视觉系统，不是某个网站的截图；报告里明确写了“参考信息架构、不复制实现与内容”。
 
 ### Q29：6 个 JS 效果、3 个动画怎么对应？
 
-**A**：JS 实际 14 个：筛选、分页、收藏、表单校验、验证码、画廊、Tab、确认弹窗、SSE、合同展开、Canvas 图表、租金计算器、后台 CRUD、导航/揭示。动画 9 组：导航 350ms、Hero 900ms、海景 18s、揭示 700ms、骨架 1.4s、卡片 300ms、弹窗 350ms、光标 1.2s、风险条 450ms。`docs/JS_EFFECTS.md` 有触发、时长、缓动。
+**A**：JS 实际 17 个：筛选、分页、收藏、表单校验、验证码、画廊、Tab、确认弹窗、SSE、合同展开、Canvas 图表、租金计算器、后台 CRUD、导航/揭示、房源对比、小区/经纪人/资讯筛选、行情区域切换。动画 7 组：导航收缩 350ms、卡片 hover 180ms、滚动揭示 700ms、弹窗 350ms、骨架 1.4s、流式光标 1.2s、风险条 450ms。`docs/JS_EFFECTS.md` 有触发、时长、缓动。
 
 ### Q30：后台管理了哪些实体？每个都有增删改查吗？
 
-**A**：7 类：房源、租客、订单、预约、评价、需求、分类。房源/租客/分类有完整 POST/PUT/DELETE；订单/预约/评价/需求有列表、搜索、分页、状态流转、删除。都走 `/admin/**` JWT 鉴权，操作写 `operation_log`。
+**A**：后台 11 个面板：仪表盘 + 10 类业务实体（房源、小区、经纪人、资讯、租客、订单、预约、评价、需求、AI 审计）。房源/租客有完整 POST/PUT/DELETE；小区/经纪人/资讯支持列表、搜索、状态筛选、上下架与删除；订单/预约/评价/需求有列表、搜索、分页、状态流转、删除。都走 `/admin/**` JWT 鉴权，操作写 `operation_log`。
 
 ### Q31：项目最难的地方是什么？
 
@@ -160,14 +160,24 @@
 
 **A**：课程要求本人出镜或语音，我按 `docs/VIDEO_SCRIPT.md` 录制，开场本人出镜 8 秒 + 本人旁白；AI 等待段做加速剪辑，不改变结果。
 
+### Q35：你和安居客是什么关系？是不是照着它做的？
+
+**A**：安居客大连站是我用来“拆信息架构”的参照，不是模板。我只看了它首页能公开访问的频道与模块（二手房、新房、租房、小区、房价、资讯、经纪人等），确认一个租房平台应该有哪些信息线；租房频道随后触发验证码，我就停止抓取，没有复制它的页面、文案、图片或接口。
+
+差异有四点：第一，品牌与视觉完全自建，当前是“全国租房门户”的深青 `#0F6B5B`、珊瑚 `#E6532F`、浅灰底与宋体数字，不是安居客的蓝白商业门户；第二，数据模型自建，20 张表里城市、小区、经纪人、资讯、行情、对比都是按我的业务关系设计的，不是它的字段表；第三，后端与接口自建，Spring Boot + MyBatis-Plus + MySQL + Redis，79 个端点、JWT、后台 11 面板都能现场演示；第四，交互自建，全国城市切换、房源对比、1776 条行情 Canvas 走势、AI 选房/合同审查/多模态看图是安居客没有的。答辩时我会明确说“参考信息架构，不复制实现与内容”。
+
+### Q36：怎么保证“每类至少 50 条”不是重复数据？
+
+**A**：用 MySQL 实查过：house 925、community 190、agent 120、article 85、market_stat 1776、tenant_user 50、rent_order 50、viewing_appointment 50、house_comment 50、rental_demand 50、favorite 50、poi 190。不是同一段文案复制：大连 50 套分布到 8 个区县，其余 35 城各 3 套；190 个小区有不同建成年代、均价、地铁与封面；120 位经纪人分布在不同城市/区域/门店；85 篇文章分 6 个分类、每篇 3 段正文；1776 条行情是 36 城 × 区县 × 月份的明细。列表页全部真实分页，后台可以逐条搜索和上下架。
+
 ---
 
 ## 五、快速演示顺序（答辩现场 3 分钟）
 
-1. 首页 20 秒：设计主张 + 11 页 + 数据。
-2. 找房/详情 40 秒：筛选 URL、分页、`?id=`、画廊、租金计算器。
-3. AI 选房 60 秒：示例输入、6 步轨迹、报告、候选/K 引用。
-4. 合同 30 秒：示例合同、风险仪表、条款展开、建议。
-5. 后台 30 秒：KPI/图表、房源 CRUD、AI 审计、洞察/文案。
+1. 首页 20 秒：门户口径 + 22 页 + 36 城/925 套/190 小区 + 本城概况。
+2. 找房/详情 40 秒：筛选 URL、分页、`?id=`、小区卡、经纪人卡、POI、对比按钮。
+3. 城市/行情 30 秒：全国城市切换、区县行情、1776 条行情的 Canvas 走势。
+4. AI 选房 50 秒：示例输入、6 步轨迹、1570 字报告、候选/K 引用。
+5. 后台 30 秒：13 KPI、区域行情、小区面板 190 条/19 页、上下架、AI 审计。
 
 > 答辩时优先打开真实页面与后台，不要只放 PPT；评委问代码时按 `file:line` 打开对应文件。

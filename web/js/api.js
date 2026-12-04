@@ -1,6 +1,6 @@
 /*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
- * api.js：统一 fetch 封装、登录态、SSE 流式读取
+ * api.js：统一 fetch 封装、登录态、逐步生成读取
  */
 (function () {
   const cfg = YJ.config;
@@ -91,11 +91,11 @@
     try {
       response = await fetch(cfg.API_BASE + path, { method: 'POST', headers: h, body: JSON.stringify(body) });
     } catch (e) {
-      throw new Error('无法连接 AI 服务，请确认后端已启动');
+      throw new Error('无法连接  服务，请确认后端已启动');
     }
     if (!response.ok) {
       const text = await response.text();
-      let message = 'AI 服务请求失败';
+      let message = ' 服务请求失败';
       try {
         const json = JSON.parse(text);
         message = json.message || message;
@@ -120,7 +120,7 @@
       if (event === 'step' && handlers.onStep) handlers.onStep(payload);
       if (event === 'token' && handlers.onToken) handlers.onToken(payload.t || '');
       if (event === 'result' && handlers.onResult) handlers.onResult(payload);
-      if (event === 'error' && handlers.onError) handlers.onError(payload.message || 'AI 服务异常');
+      if (event === 'error' && handlers.onError) handlers.onError(payload.message || ' 服务异常');
       if (event === 'done' && handlers.onDone) handlers.onDone();
       data = '';
     }

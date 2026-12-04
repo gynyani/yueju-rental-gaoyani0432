@@ -1,6 +1,6 @@
 /*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
- * advisor.js：SSE 流式 AI 选房、Agent 轨迹、候选卡片与 Markdown 报告
+ * advisor.js：逐步生成 帮你选房、选房顾问 轨迹、候选卡片与 Markdown 报告
  */
 (function () {
   const $ = selector => document.querySelector(selector);
@@ -12,12 +12,12 @@
   const statusEl = $('#advisorStatus');
   const STEP_KEYS = ['parse', 'recall', 'tools', 'rag', 'compose', 'guard'];
   const STEP_TITLES = {
-    parse: '需求结构化',
-    recall: '候选召回 · house_search',
-    tools: '工具执行 · commute / rent_estimate',
-    rag: '本地知识召回 · TF-IDF',
-    compose: '报告生成 · 大模型流式',
-    guard: '安全守卫 · PII / 引用校验'
+    parse: '理解你的需求',
+    recall: '筛选合适房源',
+    tools: '计算通勤与租金',
+    rag: '参考租房知识',
+    compose: '整理推荐建议',
+    guard: '检查隐私与信息'
   };
   let reportText = '';
   let running = false;
@@ -35,7 +35,7 @@
       const isDone = done.includes(key);
       const isRunning = !idle && !isDone && done.length === index;
       return '<div class="yj-step' + (isDone ? ' is-done' : isRunning ? ' is-running' : '') + '" data-step="' + key + '">' +
-        '<div class="yj-step__title">' + (index + 1) + '. ' + STEP_TITLES[key] + ' <span>' + (isDone ? 'done' : isRunning ? 'running' : 'queued') + '</span></div>' +
+        '<div class="yj-step__title">' + (index + 1) + '. ' + STEP_TITLES[key] + ' <span>' + (isDone ? '完成' : isRunning ? '进行中' : '等待中') + '</span></div>' +
         '<div class="yj-step__detail">' + (isDone ? '已完成' : isRunning ? '执行中…' : '等待上一步') + '</div>' +
         '<div class="yj-step__bar"><i style="width:' + (isDone ? '100' : isRunning ? '35' : '0') + '%"></i></div></div>';
     }).join('');
@@ -48,7 +48,7 @@
     if (!node) return;
     node.classList.remove('is-running');
     node.classList.add('is-done');
-    node.querySelector('.yj-step__title span').textContent = 'done';
+    node.querySelector('.yj-step__title span').textContent = '完成';
     node.querySelector('.yj-step__detail').textContent = (payload.detail || '已完成') + (payload.ms ? ' · ' + payload.ms + 'ms' : '');
     node.querySelector('.yj-step__bar i').style.width = '100%';
     const done = Array.from(traceEl.querySelectorAll('.yj-step.is-done')).length;
@@ -59,7 +59,7 @@
       const nextNode = traceEl.querySelector('[data-step="' + next + '"]');
       if (nextNode && !nextNode.classList.contains('is-done')) {
         nextNode.classList.add('is-running');
-        nextNode.querySelector('.yj-step__title span').textContent = 'running';
+        nextNode.querySelector('.yj-step__title span').textContent = '进行中';
         nextNode.querySelector('.yj-step__detail').textContent = '执行中…';
         nextNode.querySelector('.yj-step__bar i').style.width = '35%';
       }
@@ -139,12 +139,8 @@
   function renderMeta(result) {
     const meta = result.meta || {};
     const items = [
-      ['模型', meta.model || 'DeepSeek-V4-Flash'],
-      ['提示词', meta.promptVersion || 'v1.2'],
-      ['耗时', (meta.latencyMs || 0) + 'ms'],
-      ['tokens', meta.tokens || 0],
-      ['运行号', result.runId || '—'],
-      ['降级', meta.fallback ? '是' : '否']
+      ['响应时间', (meta.latencyMs || 0) + 'ms'],
+      ['推荐房源', (result.candidates || []).length + ' 套']
     ];
     $('#advisorMeta').innerHTML = items.map(item =>
       '<span class="yj-badge">' + item[0] + ' · ' + YJ.ui.escapeHtml(String(item[1])) + '</span>'
@@ -162,7 +158,7 @@
       list.map(item => {
         const commute = item.commute && item.commute.minutes ? item.commute.minutes + ' 分钟' : '—';
         return '<a class="gao_candidate" href="' + YJ.ui.escapeHtml(item.url || ('house.html?id=' + item.id)) + '">' +
-          '<img src="' + YJ.ui.escapeHtml(item.coverImg || 'assets/images/house-01.jpg') + '" alt="' + YJ.ui.escapeHtml(item.title) + '" loading="lazy">' +
+          YJ.ui.coverHtml(item.coverImg, item.title) +
           '<div><h4>' + YJ.ui.escapeHtml(item.title) + '</h4><p>' + YJ.ui.escapeHtml(item.district) + ' · ' +
           YJ.ui.escapeHtml(item.layout) + ' · ' + YJ.ui.money(item.monthlyRent) + ' 元/月 · 通勤 ' + commute + '</p></div>' +
           '<div class="gao_candidate__score">' + Math.round(item.score) + '<small> 分</small></div></a>';
@@ -176,13 +172,13 @@
       box.innerHTML = '';
       return;
     }
-    box.innerHTML = '<div class="between" style="margin-bottom:6px"><span style="color:var(--moss);font-size:10px">本地知识引用</span><span class="yj-badge">RAG</span></div>' +
+    box.innerHTML = '<div class="between" style="margin-bottom:6px"><span style="color:var(--moss);font-size:10px">本地知识引用</span><span class="yj-badge">知识参考</span></div>' +
       list.map(item => '<span class="yj-badge" title="' + YJ.ui.escapeHtml(item.excerpt || '') + '">' + YJ.ui.escapeHtml(item.id || '') + ' · ' + YJ.ui.escapeHtml(item.section || '') + '</span>').join('');
   }
 
   function resetReport() {
     reportText = '';
-    reportEl.innerHTML = '<div class="gao_report-body" id="streamBody"></div><div class="gao_ai-placeholder" id="reportWait"><p style="color:var(--moss);font-size:12px">正在连接 Agent…</p></div>';
+    reportEl.innerHTML = '<div class="gao_report-body" id="streamBody"></div><div class="gao_ai-placeholder" id="reportWait"><p style="color:var(--moss);font-size:12px">正在整理选房建议…</p></div>';
   }
 
   function appendToken(token) {
@@ -210,12 +206,12 @@
     running = true;
     submit.classList.add('is-loading');
     submit.innerHTML = '<span class="yj-spinner"></span> 分析中';
-    setStatus('Agent 执行中', 'running');
+    setStatus('正在为你挑选', 'running');
     resetReport();
     renderTrace([]);
     $('#advisorCandidates').innerHTML = '';
     $('#advisorKnowledge').innerHTML = '';
-    $('#advisorMeta').innerHTML = '<span>正在调用模型…</span>';
+    $('#advisorMeta').innerHTML = '<span>正在比较房源…</span>';
     try {
       await YJ.api.stream('/ai/advisor/stream', { query: text, structured: structured() }, {
         onStep: payload => completeStep(payload),
@@ -246,7 +242,7 @@
         onError: message => {
           setStatus('执行失败', 'error');
           YJ.ui.toast(message, 'error');
-          reportEl.innerHTML = YJ.ui.emptyState('这次推理没有完成', message, '<button class="yj-btn" type="button" onclick="location.reload()">重新尝试</button>');
+          reportEl.innerHTML = YJ.ui.emptyState('这次分析没有完成', message, '<button class="yj-btn" type="button" onclick="location.reload()">重新尝试</button>');
         },
         onDone: () => {
           setStatus('报告已生成', 'done');
@@ -257,7 +253,7 @@
     } catch (e) {
       setStatus('执行失败', 'error');
       YJ.ui.toast(e.message, 'error');
-      reportEl.innerHTML = YJ.ui.emptyState('AI 服务暂时不可用', e.message, '<a class="yj-btn" href="houses.html">先去看房</a>');
+      reportEl.innerHTML = YJ.ui.emptyState(' 服务暂时不可用', e.message, '<a class="yj-btn" href="houses.html">先去看房</a>');
     } finally {
       running = false;
       submit.classList.remove('is-loading');
@@ -290,8 +286,8 @@
     $('#advMinutes').value = '30';
     document.querySelectorAll('[data-adv-tags] .yj-chip').forEach(chip => chip.classList.remove('is-active'));
     renderTrace([], true);
-    reportEl.innerHTML = '<div class="gao_ai-placeholder"><h3>报告会写在这里</h3><p>先描述区域、预算和通勤地点，Agent 会给出结论与取舍。</p></div>';
-    $('#advisorMeta').innerHTML = '<span>等待一次真实的推理</span>';
+    reportEl.innerHTML = '<div class="gao_ai-placeholder"><h3>报告会写在这里</h3><p>先描述区域、预算和通勤地点，选房顾问 会给出结论与取舍。</p></div>';
+    $('#advisorMeta').innerHTML = '<span>填写条件后，这里会整理推荐结果</span>';
     $('#advisorCandidates').innerHTML = '';
     $('#advisorKnowledge').innerHTML = '';
   });
@@ -315,12 +311,12 @@
     }
   });
 
-  // 读取模型与知识库状态，失败时不影响页面使用
+  // 读取分析与知识库状态，失败时不影响页面使用
   YJ.api.get('/ai/info').then(info => {
     if (!info) return;
-    $('#advisorModel').textContent = info.model || 'DeepSeek-V4-Flash';
+    $('#advisorModel').textContent = '选房顾问';
     if (!info.ready) {
-      setStatus('模型未配置，将走本地降级', 'error');
+      setStatus('当前使用本地推荐规则', 'error');
     }
   }).catch(() => {});
 

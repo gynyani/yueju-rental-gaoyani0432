@@ -4,24 +4,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>登录 · 悦居大连租房 | 高亚妮 24001010432</title>
+  <title>登录 · 悦居大连租房</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/catalog.css">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/editorial.css">
+  <script src="js/city-data.js"></script>
+  <script src="js/city.js"></script>
+  <link rel="stylesheet" href="css/friendly-base.css">
+  <link rel="stylesheet" href="css/friendly.css">
 </head>
 <body>
   <div class="gao_auth">
     <aside class="gao_auth__visual">
-      <img src="assets/images/auth-visual.jpg" alt="大连海边住宅的光影楼梯">
+      <img src="assets/images/footer-community.png" alt="绿树与花园环绕的温馨住宅">
       <a class="gao_brand" href="index.html" style="position:absolute;z-index:4;left:32px;top:28px">
-        <span class="gao_brand__name" style="color:var(--paper)">悦居<span class="gao_brand__en" style="color:rgba(247,243,234,.5)">YUEJU · DALIAN</span></span>
+        <span class="gao_brand__name" style="color:var(--paper)">悦居<span class="gao_brand__en" style="color:rgba(247,243,234,.5)">YUEJU · CHINA</span></span>
       </a>
       <div class="gao_auth__quote">
-        <span class="yj-eyebrow" style="color:var(--coral-soft)">A home, not a listing</span>
-        <h2>租房不是找一个<br>能睡觉的地址。</h2>
-        <p>光线、通勤、合同里的每一个字，都会影响你接下来一年的生活。登录后，把收藏、预约和订单放在同一个地方。</p>
+        <h2>登录后管理<br>你的租房事务</h2>
+        <p>收藏、预约看房、订单和合同检查记录会放在同一个账号里；管理员登录后进入运营后台。</p>
       </div>
     </aside>
 
@@ -31,7 +36,7 @@
           <span class="yj-avatar-lg" style="width:38px;height:38px;font-size:15px">悦</span>
           <span style="font-family:var(--serif);letter-spacing:.16em;color:var(--teal)">YUEJU</span>
         </div>
-        <h1>欢迎回来。</h1>
+        <h1>登录悦居</h1>
         <p class="gao_auth-card__lead">登录后继续收藏、预约看房和管理你的租房订单。</p>
 
         <div class="gao_auth-tabs" role="tablist">
@@ -63,11 +68,11 @@
         </form>
 
         <div class="gao_auth-foot">
-          <span>演示账号：</span>
+          <span>快捷登录：</span>
           <button type="button" class="yj-chip" data-demo="tenant" style="margin:4px 2px">租客 zhangsan / 123456</button>
           <button type="button" class="yj-chip" data-demo="admin" style="margin:4px 2px">管理员 admin / 123456</button>
         </div>
-        <p style="color:var(--moss);font-size:10px;margin-top:14px;text-align:center">密码使用 BCrypt 存储，登录态使用 JWT；后台接口会校验角色。</p>
+        <p style="color:var(--moss);font-size:10px;margin-top:14px;text-align:center">登录信息仅用于同步你的收藏、预约和租房订单。</p>
       </div>
     </section>
   </div>
@@ -76,6 +81,8 @@
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/friendly.js"></script>
 </body>
 </html>
+
 

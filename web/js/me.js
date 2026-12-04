@@ -61,7 +61,7 @@
     }
     list.innerHTML = items.map(order =>
       '<article class="gao_me-order">' +
-      '<img src="' + YJ.ui.escapeHtml(order.coverImg || 'assets/images/house-01.jpg') + '" alt="' + YJ.ui.escapeHtml(order.houseTitle) + '">' +
+      YJ.ui.coverHtml(order.coverImg, order.houseTitle) +
       '<div><h4><a href="house.html?id=' + order.houseId + '">' + YJ.ui.escapeHtml(order.houseTitle || ('房源 #' + order.houseId)) + '</a></h4>' +
       '<p>' + YJ.ui.escapeHtml(order.orderNo) + ' · 起租 ' + YJ.ui.formatDate(order.startDate) + ' · ' + order.months + ' 个月</p>' +
       '<p style="margin-top:2px">押金 ' + YJ.ui.money(order.depositAmount) + ' · 合计 ' + YJ.ui.money(order.totalAmount) + ' 元</p></div>' +
@@ -97,7 +97,7 @@
     list.innerHTML = items.map(item => {
       const status = VIEW_STATUS[Number(item.status)] || VIEW_STATUS[1];
       return '<article class="gao_me-order">' +
-        '<img src="' + YJ.ui.escapeHtml(item.coverImg || 'assets/images/house-01.jpg') + '" alt="' + YJ.ui.escapeHtml(item.houseTitle) + '">' +
+        YJ.ui.coverHtml(item.coverImg, item.houseTitle) +
         '<div><h4><a href="house.html?id=' + item.houseId + '">' + YJ.ui.escapeHtml(item.houseTitle || ('房源 #' + item.houseId)) + '</a></h4>' +
         '<p>' + YJ.ui.formatDate(item.visitDate) + ' · ' + YJ.ui.escapeHtml(item.timeSlot) + '</p>' +
         '<p style="margin-top:2px">' + YJ.ui.escapeHtml(item.remark || '无备注') + '</p></div>' +

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 悦居大连租房</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/catalog.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/editorial.css">
+  <script src="js/city-data.js"></script>
+  <script src="js/city.js"></script>
+  <link rel="stylesheet" href="css/friendly-base.css">
+  <link rel="stylesheet" href="css/friendly.css">
+</head>
+<body>
+  <div class="gao_auth">
+    <aside class="gao_auth__visual">
+      <img src="assets/images/footer-community.png" alt="绿树与花园环绕的温馨住宅">
+      <a class="gao_brand" href="index.html" style="position:absolute;z-index:4;left:32px;top:28px">
+        <span class="gao_brand__name" style="color:var(--paper)">悦居<span class="gao_brand__en" style="color:rgba(247,243,234,.5)">YUEJU · CHINA</span></span>
+      </a>
+      <div class="gao_auth__quote">
+        <h2>登录后管理<br>你的租房事务</h2>
+        <p>收藏、预约看房、订单和合同检查记录会放在同一个账号里；管理员登录后进入运营后台。</p>
+      </div>
+    </aside>
+
+    <section class="gao_auth__panel">
+      <div class="gao_auth-card">
+        <div class="gao_auth-card__brand">
+          <span class="yj-avatar-lg" style="width:38px;height:38px;font-size:15px">悦</span>
+          <span style="font-family:var(--serif);letter-spacing:.16em;color:var(--teal)">YUEJU</span>
+        </div>
+        <h1>登录悦居</h1>
+        <p class="gao_auth-card__lead">登录后继续收藏、预约看房和管理你的租房订单。</p>
+
+        <div class="gao_auth-tabs" role="tablist">
+          <button class="is-active" type="button" data-login-role="tenant">租客登录</button>
+          <button type="button" data-login-role="admin">管理员登录</button>
+        </div>
+
+        <form class="gao_auth-form" id="loginForm">
+          <div class="yj-field">
+            <label for="loginUsername">用户名</label>
+            <div class="yj-input-group">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.6-3.4 3.4-5 7-5s6.4 1.6 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <input id="loginUsername" autocomplete="username" placeholder="租客用户名" required>
+            </div>
+          </div>
+          <div class="yj-field">
+            <label for="loginPassword">密码</label>
+            <div class="yj-input-group">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></svg>
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="至少 6 位密码" required>
+              <button type="button" id="togglePassword" aria-label="显示密码" style="background:transparent;color:var(--moss);padding:0 12px">显示</button>
+            </div>
+          </div>
+          <div class="between" style="font-size:11px;color:var(--moss)">
+            <label class="flex gap-8" style="align-items:center"><input type="checkbox" id="rememberMe" checked> 记住登录状态</label>
+            <a href="register.html" style="color:var(--coral)">没有账号？注册</a>
+          </div>
+          <button class="yj-btn yj-btn--coral yj-btn--block" type="submit" id="loginSubmit">登录 <span>→</span></button>
+        </form>
+
+        <div class="gao_auth-foot">
+          <span>快捷登录：</span>
+          <button type="button" class="yj-chip" data-demo="tenant" style="margin:4px 2px">租客 zhangsan / 123456</button>
+          <button type="button" class="yj-chip" data-demo="admin" style="margin:4px 2px">管理员 admin / 123456</button>
+        </div>
+        <p style="color:var(--moss);font-size:10px;margin-top:14px;text-align:center">登录信息仅用于同步你的收藏、预约和租房订单。</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/friendly.js"></script>
+</body>
+</html>
+
+

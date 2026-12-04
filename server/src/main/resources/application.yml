@@ -1,11 +1,13 @@
 # 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
-# 默认使用 H2 文件数据库，零安装即可运行；MySQL 配置见 application-mysql.yml
+# 默认 MySQL（课程要求）；H2 零安装备用方式见 application-h2.yml
 server:
   port: 8080
   servlet:
     context-path: /api
 
 spring:
+  profiles:
+    active: ${YUEJU_PROFILE:mysql}
   application:
     name: yueju-rental-server
   datasource:
@@ -32,6 +34,16 @@ spring:
   mvc:
     async:
       request-timeout: 180000
+  redis:
+    host: ${YUEJU_REDIS_HOST:127.0.0.1}
+    port: ${YUEJU_REDIS_PORT:6379}
+    database: ${YUEJU_REDIS_DB:0}
+    timeout: 2500ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 4
+        min-idle: 0
 
 logging:
   level:
@@ -39,18 +51,35 @@ logging:
   file:
     name: logs/yueju-server.log
 
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
 yueju:
   jwt:
     secret: ${YUEJU_JWT_SECRET:yueju-advanced-web-2026-gao-24001010432-secret}
     expire-minutes: 720
   upload-dir: ./uploads
   cors-origins: http://localhost:5173,http://127.0.0.1:5173
+  cache:
+    enabled: ${YUEJU_CACHE_ENABLED:true}
+    city-ttl-minutes: 30
+    home-ttl-minutes: 5
   # 大模型：默认走 OpenAI 兼容协议（硅基流动 / DeepSeek），密钥只从 server/.env 读取
   llm:
     enabled: ${YUEJU_LLM_ENABLED:true}
     base-url: ${SILICONFLOW_BASE_URL:https://api.siliconflow.cn/v1/chat/completions}
     api-key: ${SILICONFLOW_API_KEY:}
     model: ${SILICONFLOW_MODEL:deepseek-ai/DeepSeek-V4-Flash}
+    vision-model: ${SILICONFLOW_VISION_MODEL:Qwen/Qwen3-Omni-30B-A3B-Instruct}
+    vision-fallback-model: ${SILICONFLOW_VISION_FALLBACK:Qwen/Qwen3-VL-32B-Instruct}
     temperature: 0.3
     max-tokens: 1400
-    timeout-ms: 90000
+    timeout-ms: 75000
+
+
