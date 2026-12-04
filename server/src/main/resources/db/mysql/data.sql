@@ -146,4 +146,10 @@ INSERT IGNORE INTO ai_run (id, feature, model, prompt_version, input_digest, out
 INSERT IGNORE INTO ai_contract_review (id, user_id, filename, risk_score, finding_count, summary, result_json, create_time) VALUES
 (1, 1, 'sample-contract.txt', 68, 9, '押金退还与维修责任条款存在明显风险，建议签约前补充书面约定。', '{}', '2026-11-24 16:18:00');
 
+INSERT IGNORE INTO banner (id, title, subtitle, image_url, link_url, city_code, sort, status, create_time) VALUES
+(1, '海景精选好房', '一线海景与近海房源，采光通透，周末也能看海', 'assets/images/hero-dalian.jpg', 'houses.html?tag=海景', '', 1, 1, '2026-11-25 09:00:00'),
+(2, '地铁通勤好房', '近地铁与商圈，上下班少换乘，生活配套成熟', 'assets/images/district-xinghai.jpg', 'houses.html?metro=地铁', '', 2, 1, '2026-11-25 09:05:00'),
+(3, '品质小区一览', '物业规范、绿化充足，适合长租与家庭入住', 'assets/images/district-venice.jpg', 'communities.html', '', 3, 1, '2026-11-25 09:10:00'),
+(4, 'AI 帮你选房', '说出预算与偏好，智能体给你整理选房方案', 'assets/images/contract-desk.jpg', 'ai-advisor.html', '', 4, 1, '2026-11-25 09:15:00');
+
 

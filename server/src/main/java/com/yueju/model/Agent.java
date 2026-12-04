@@ -4,20 +4,27 @@
  */
 package com.yueju.model;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
+@TableName("agent")
 public class Agent {
 
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String name;
     private String phone;
     private String agency;
     private String title;
     private String cityCode;
+    @TableField(exist = false)
     private String cityName;
     private String district;
     private Integer years;
@@ -26,6 +33,7 @@ public class Agent {
     private String tags;
     private String intro;
     private Integer status;
+    @TableField(exist = false)
     private Integer houseCount;
     private LocalDateTime createTime;
 }

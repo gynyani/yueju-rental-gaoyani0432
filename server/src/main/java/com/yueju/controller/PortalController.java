@@ -10,6 +10,7 @@ import com.yueju.model.City;
 import com.yueju.model.House;
 import com.yueju.model.HouseComment;
 import com.yueju.repository.CatalogRepository;
+import com.yueju.service.BannerService;
 import com.yueju.service.CityService;
 import com.yueju.service.HouseService;
 import com.yueju.service.RedisCacheService;
@@ -30,6 +31,7 @@ public class PortalController {
     private final HouseService houseService;
     private final CatalogRepository catalogRepository;
     private final CityService cityService;
+    private final BannerService bannerService;
     private final RedisCacheService cache;
     private final JwtUtil jwtUtil;
 
@@ -37,10 +39,12 @@ public class PortalController {
     private long homeTtlMinutes;
 
     public PortalController(HouseService houseService, CatalogRepository catalogRepository,
-                            CityService cityService, RedisCacheService cache, JwtUtil jwtUtil) {
+                            CityService cityService, BannerService bannerService,
+                            RedisCacheService cache, JwtUtil jwtUtil) {
         this.houseService = houseService;
         this.catalogRepository = catalogRepository;
         this.cityService = cityService;
+        this.bannerService = bannerService;
         this.cache = cache;
         this.jwtUtil = jwtUtil;
     }
@@ -55,6 +59,7 @@ public class PortalController {
         Map<String, Object> data = houseService.homeData(city);
         City cityInfo = cityService.card(city);
         data.put("city", cityInfo);
+        data.put("banners", bannerService.list(city));
         data.put("cities", cityService.listPayload().get("hot"));
         data.put("communities", catalogRepository.featuredCommunities(6, city));
         data.put("articles", catalogRepository.latestArticles(3, city));
@@ -76,6 +81,11 @@ public class PortalController {
         data.put("cache", "MISS");
         cache.put("home:" + city, data, homeTtlMinutes);
         return Result.ok(data);
+    }
+
+    @GetMapping("/banners")
+    public Result<List<com.yueju.model.Banner>> banners(@RequestParam(required = false) String city) {
+        return Result.ok(bannerService.list(city));
     }
 
     @GetMapping("/cities")

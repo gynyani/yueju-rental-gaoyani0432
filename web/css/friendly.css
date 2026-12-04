@@ -378,3 +378,68 @@ body {
   .gao_section, .gao_section--tight { padding: 22px 0; }
   .gao_detail-sections { margin-top: 20px; }
 }
+
+/* 首页轮播 Banner */
+.pt-banner { margin: 18px 0 4px; }
+.pt-banner__viewport {
+  position: relative;
+  height: 184px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(60, 48, 32, .16);
+}
+.pt-banner__track { position: absolute; inset: 0; }
+.pt-banner__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  text-decoration: none;
+  color: #fff;
+  opacity: 0;
+  transition: opacity .5s ease;
+  z-index: 0;
+}
+.pt-banner__slide.is-active { opacity: 1; z-index: 1; }
+.pt-banner__mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(30, 26, 18, .05) 30%, rgba(30, 26, 18, .55) 100%);
+}
+.pt-banner__text {
+  position: relative;
+  z-index: 1;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pt-banner__text strong { font-size: 19px; font-weight: 700; letter-spacing: .5px; }
+.pt-banner__text span { font-size: 13px; opacity: .92; }
+.pt-banner__dots {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.pt-banner__dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+  cursor: pointer;
+  padding: 0;
+  transition: all .2s ease;
+}
+.pt-banner__dot.is-active { width: 20px; border-radius: 6px; background: #fff; }
+
+@media (max-width: 720px) {
+  .pt-banner__viewport { height: 150px; border-radius: 16px; }
+  .pt-banner__text { padding: 16px 18px; }
+  .pt-banner__text strong { font-size: 16px; }
+}

@@ -37,7 +37,8 @@
     ai: ['审计', '服务记录'],
     communities: ['小区', '小区库管理'],
     agents: ['经纪人', '经纪人管理'],
-    articles: ['内容', '内容管理']
+    articles: ['内容', '内容管理'],
+    banners: ['轮播图', '首页轮播图管理']
   };
 
   const ORDER_STATUS = { 1: ['待确认', 'warning'], 2: ['已确认', 'success'], 3: ['已签约', 'teal'], 4: ['已完成', 'sand'], 5: ['已取消', 'danger'] };
@@ -1144,6 +1145,31 @@
     }
   }
 
+  async function loadBanners() {
+    $('#bannersTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
+    try {
+      const list = await YJ.api.get('/admin/banners') || [];
+      const rows = list.map(item => {
+        const online = Number(item.status) === 1;
+        const cover = item.imageUrl
+          ? '<img src="' + esc(item.imageUrl) + '" style="width:84px;height:48px;object-fit:cover;border-radius:8px" onerror="this.style.opacity=.3">'
+          : '<span style="color:var(--moss)">无图</span>';
+        return '<tr><td>' + cover + '</td>' +
+          '<td style="max-width:240px"><strong>' + esc(item.title) + '</strong><br><span style="font-size:11px;color:var(--moss)">' + esc(item.subtitle || '') + '</span></td>' +
+          '<td style="max-width:180px"><span style="font-size:11px;color:var(--moss)">' + esc(item.linkUrl || '') + '</span></td>' +
+          '<td>' + num(item.sort) + '</td>' +
+          '<td>' + badge(online ? '展示中' : '已下架', online ? 'success' : 'danger') + '</td>' +
+          '<td><div class="yj-table__actions"><button type="button" data-banner-toggle="' + item.id + '" data-status="' +
+          (online ? 0 : 1) + '">' + (online ? '下架' : '上架') + '</button>' +
+          '<button class="danger" type="button" data-banner-del="' + item.id + '">删除</button></div></td></tr>';
+      });
+      $('#bannersTable').innerHTML = table(['配图', '标题 / 副标题', '跳转链接', '排序', '状态', '操作'], rows, '暂无轮播图');
+    } catch (e) {
+      $('#bannersTable').innerHTML = YJ.ui.emptyState('轮播图加载失败', e.message, '<button class="yj-btn" id="bannerRetry">重试</button>');
+      $('#bannerRetry') && $('#bannerRetry').addEventListener('click', () => loadBanners());
+    }
+  }
+
   ['community', 'agent', 'article'].forEach(kind => {
     const searchBtn = document.getElementById(kind + 'Search');
     if (searchBtn) searchBtn.addEventListener('click', () => {
@@ -1194,6 +1220,27 @@
     } catch (e) { YJ.ui.toast(e.message, 'error'); }
   });
 
+  $('#bannersTable') && $('#bannersTable').addEventListener('click', async event => {
+    const toggle = event.target.closest('[data-banner-toggle]');
+    if (toggle) {
+      try {
+        await YJ.api.put('/admin/banners/' + toggle.dataset.bannerToggle + '/status', { status: Number(toggle.dataset.status) });
+        YJ.ui.toast('轮播图状态已更新');
+        loadBanners();
+      } catch (e) { YJ.ui.toast(e.message, 'error'); }
+      return;
+    }
+    const del = event.target.closest('[data-banner-del]');
+    if (!del) return;
+    const confirmed = await YJ.ui.confirmDialog({ title: '删除轮播图', message: '删除后不可恢复，确定继续吗？', danger: true });
+    if (!confirmed) return;
+    try {
+      await YJ.api.del('/admin/banners/' + del.dataset.bannerDel);
+      YJ.ui.toast('轮播图已删除');
+      loadBanners();
+    } catch (e) { YJ.ui.toast(e.message, 'error'); }
+  });
+
   $('#adminRefresh').addEventListener('click', () => {
     if (state.panel === 'dashboard') loadDashboard();
     else if (state.panel === 'ai') loadAi();
@@ -1219,6 +1266,7 @@
     communities: loadCommunities,
     agents: loadAgents,
     articles: loadArticles,
+    banners: loadBanners,
     ai: loadAi
   };
 

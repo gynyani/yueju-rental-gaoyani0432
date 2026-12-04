@@ -4,12 +4,15 @@
  */
 package com.yueju.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.yueju.common.PageResult;
 import com.yueju.common.Result;
 import com.yueju.config.AuthInterceptor;
+import com.yueju.mapper.BannerMapper;
 import com.yueju.model.Agent;
 import com.yueju.model.AiRun;
 import com.yueju.model.Article;
+import com.yueju.model.Banner;
 import com.yueju.model.Community;
 import com.yueju.model.House;
 import com.yueju.model.HouseComment;
@@ -45,12 +48,14 @@ public class AdminController {
     private final AdminRepository adminRepository;
     private final CatalogRepository catalogRepository;
     private final CatalogService catalogService;
+    private final BannerMapper bannerMapper;
     private final RedisCacheService cacheService;
 
     public AdminController(AnalyticsService analyticsService, HouseService houseService,
                            AdminService adminService, BusinessRepository businessRepository,
                            AdminRepository adminRepository, CatalogRepository catalogRepository,
-                           CatalogService catalogService, RedisCacheService cacheService) {
+                           CatalogService catalogService, BannerMapper bannerMapper,
+                           RedisCacheService cacheService) {
         this.analyticsService = analyticsService;
         this.houseService = houseService;
         this.adminService = adminService;
@@ -58,6 +63,7 @@ public class AdminController {
         this.adminRepository = adminRepository;
         this.catalogRepository = catalogRepository;
         this.catalogService = catalogService;
+        this.bannerMapper = bannerMapper;
         this.cacheService = cacheService;
     }
 
@@ -336,6 +342,41 @@ public class AdminController {
                                         @PathVariable Long id, HttpServletRequest request) {
         catalogService.deleteArticle(id, adminId, request);
         return Result.ok("文章已删除", "ok");
+    }
+
+    // ==================== 轮播图 ====================
+    @GetMapping("/banners")
+    public Result<List<Banner>> adminBanners() {
+        QueryWrapper<Banner> qw = new QueryWrapper<>();
+        qw.orderByAsc("sort").orderByAsc("id");
+        return Result.ok(bannerMapper.selectList(qw));
+    }
+
+    @PostMapping("/banners")
+    public Result<Banner> saveBanner(@RequestBody Banner banner) {
+        if (banner.getStatus() == null) banner.setStatus(1);
+        if (banner.getSort() == null) banner.setSort(0);
+        if (banner.getCityCode() == null) banner.setCityCode("");
+        bannerMapper.insert(banner);
+        cacheService.evictPattern("banners:*");
+        return Result.ok("轮播图已保存", banner);
+    }
+
+    @PutMapping("/banners/{id}/status")
+    public Result<String> bannerStatus(@PathVariable Long id, @RequestBody Map<String, Integer> body) {
+        Banner banner = new Banner();
+        banner.setId(id);
+        banner.setStatus(body.get("status"));
+        bannerMapper.updateById(banner);
+        cacheService.evictPattern("banners:*");
+        return Result.ok("轮播图状态已更新", "ok");
+    }
+
+    @DeleteMapping("/banners/{id}")
+    public Result<String> deleteBanner(@PathVariable Long id) {
+        bannerMapper.deleteById(id);
+        cacheService.evictPattern("banners:*");
+        return Result.ok("轮播图已删除", "ok");
     }
 
     // ==================== 日志与 AI 审计 ====================

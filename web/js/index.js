@@ -89,6 +89,55 @@
       '<span>' + esc(item.summary || '') + '</span></a>').join('');
   }
 
+  let bannerTimer = null;
+
+  function renderBanners(banners) {
+    const box = $('#homeBanner');
+    const track = $('#bannerTrack');
+    const dots = $('#bannerDots');
+    if (!box || !track || !dots) return;
+    const list = (banners || []).filter(function (b) { return b && b.title; });
+    if (!list.length) { box.hidden = true; return; }
+
+    track.innerHTML = list.map(function (b, i) {
+      const img = b.imageUrl || 'assets/images/hero-dalian.jpg';
+      const link = b.linkUrl || 'houses.html';
+      return '<a class="pt-banner__slide' + (i === 0 ? ' is-active' : '') + '" href="' + esc(link) + '" '
+        + 'style="background-image:url(\'' + esc(img) + '\')" data-banner="' + i + '">'
+        + '<span class="pt-banner__mask"></span>'
+        + '<span class="pt-banner__text"><strong>' + esc(b.title) + '</strong>'
+        + (b.subtitle ? '<span>' + esc(b.subtitle) + '</span>' : '') + '</span></a>';
+    }).join('');
+    dots.innerHTML = list.map(function (_, i) {
+      return '<button type="button" class="pt-banner__dot' + (i === 0 ? ' is-active' : '') + '" data-dot="' + i + '" aria-label="第 ' + (i + 1) + ' 张"></button>';
+    }).join('');
+    box.hidden = false;
+
+    let current = 0;
+    function go(next) {
+      current = (next + list.length) % list.length;
+      track.querySelectorAll('.pt-banner__slide').forEach(function (el, idx) {
+        el.classList.toggle('is-active', idx === current);
+      });
+      dots.querySelectorAll('.pt-banner__dot').forEach(function (el, idx) {
+        el.classList.toggle('is-active', idx === current);
+      });
+    }
+    dots.addEventListener('click', function (e) {
+      const dot = e.target.closest('[data-dot]');
+      if (!dot) return;
+      go(Number(dot.dataset.dot));
+      restart();
+    });
+    box.addEventListener('mouseenter', function () { if (bannerTimer) clearInterval(bannerTimer); });
+    box.addEventListener('mouseleave', restart);
+    function restart() {
+      if (bannerTimer) clearInterval(bannerTimer);
+      bannerTimer = setInterval(function () { go(current + 1); }, 5000);
+    }
+    restart();
+  }
+
   function fillCitySelect(cities) {
     const select = $('#heroCity');
     if (!select) return;
@@ -187,6 +236,7 @@
       renderDistricts(home.districts || []);
       renderFeatured(home.featured || []);
       renderArticles(home.articles || []);
+      renderBanners(home.banners || []);
       if (home.city) {
         document.querySelectorAll('[data-city-label]').forEach(el => {
           el.textContent = home.city.name || city.name;

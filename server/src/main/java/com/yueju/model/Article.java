@@ -4,18 +4,25 @@
  */
 package com.yueju.model;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
+@TableName("article")
 public class Article {
 
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String title;
     private String category;
     private String cityCode;
+    @TableField(exist = false)
     private String cityName;
     private String coverImg;
     private String summary;
