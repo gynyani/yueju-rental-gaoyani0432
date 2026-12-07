@@ -46,7 +46,7 @@ if ($LASTEXITCODE -ne 0) { throw "aapt2 compile 失败" }
 Write-Host "[2/7] 链接资源"
 & $aapt2 link -o "$stage\unsigned.apk" -I $platform --manifest "$stage\AndroidManifest.xml" `
     --java "$stage\gen" --min-sdk-version 24 --target-sdk-version 34 `
-    --version-code 4 --version-name 1.3.0 "$stage\res.zip"
+    --version-code 5 --version-name 1.3.1 "$stage\res.zip"
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link 失败" }
 
 Write-Host "[2/7] 写入 assets（统一使用正斜杠路径）"

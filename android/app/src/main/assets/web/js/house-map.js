@@ -1,12 +1,19 @@
 /*
- * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-12-03
- * house-map.js：原生 JS 瓦片地图，底图为高德公开瓦片（GCJ-02 Web 墨卡托），
- * 支持拖拽、滚轮/按钮缩放、触摸拖动、房源与周边 POI 标注；不依赖高德 JS API 与外部 CDN。
+ * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-12-07
+ * house-map.js：房源位置地图。优先走高德 JS API 2.0（AMap.Map），
+ * 在未配置 Key、脚本加载失败或超时的情况下自动降级为内置瓦片实现
+ * （高德公开瓦片 + 自行实现的 Web 墨卡托投影），两条链路对外暴露同一个
+ * YJ.map.create(el, opts)，页面与业务代码无需改动。
  */
 (function () {
   const TILE = 256;
   const MIN_Z = 4;
   const MAX_Z = 18;
+  const AMAP_VERSION = '2.0';
+  const AMAP_PLUGINS = 'AMap.Scale';
+  const AMAP_TIMEOUT = 8000;
+
+  let amapLoading = null;
 
   function tileUrl(x, y, z) {
     const n = 1 + ((x + y) % 4);
@@ -34,11 +41,116 @@
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   }
 
-  /**
-   * @param {HTMLElement} el 容器
-   * @param {{lng:number,lat:number,zoom?:number,markers:Array<{lng:number,lat:number,label:string,type?:string,main?:boolean}>}} opts
-   */
-  function create(el, opts) {
+  function configValue(name) {
+    const conf = window.YJ_CONFIG || {};
+    return String(conf[name] == null ? '' : conf[name]).trim();
+  }
+
+  /** 加载高德 JS API 2.0：同一个页面只加载一次，失败后允许下一次重试 */
+  function loadAmap() {
+    if (window.AMap && window.AMap.Map) return Promise.resolve(window.AMap);
+    if (amapLoading) return amapLoading;
+
+    const key = configValue('AMAP_KEY');
+    if (!key) return Promise.reject(new Error('未配置高德 Key'));
+
+    const security = configValue('AMAP_SECURITY_CODE');
+    if (security) window._AMapSecurityConfig = { securityJsCode: security };
+
+    amapLoading = new Promise((resolve, reject) => {
+      let settled = false;
+      const fail = message => {
+        if (settled) return;
+        settled = true;
+        amapLoading = null;
+        reject(new Error(message));
+      };
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://webapi.amap.com/maps?v=' + AMAP_VERSION +
+        '&key=' + encodeURIComponent(key) + '&plugin=' + encodeURIComponent(AMAP_PLUGINS);
+      script.onload = () => {
+        if (window.AMap && window.AMap.Map) {
+          settled = true;
+          resolve(window.AMap);
+        } else {
+          fail('高德脚本已返回但未挂载 AMap');
+        }
+      };
+      script.onerror = () => fail('高德脚本加载失败');
+      document.head.appendChild(script);
+      setTimeout(() => fail('高德脚本加载超时'), AMAP_TIMEOUT);
+    });
+    return amapLoading;
+  }
+
+  function notice(el, text) {
+    const tip = document.createElement('div');
+    tip.className = 'yj-map__fallback';
+    tip.textContent = text;
+    el.appendChild(tip);
+  }
+
+  function markerHtml(marker) {
+    if (!marker.main) {
+      // 周边 POI 只画圆点：点位密集，挂文字标签会互相压字，名称走 title 悬浮提示
+      return '<div class="yj-amap-marker is-poi"' +
+        (marker.type ? ' data-type="' + escapeHtml(marker.type) + '"' : '') + '>' +
+        '<span class="yj-map__dot"></span></div>';
+    }
+    return '<div class="yj-amap-marker is-main">' +
+      '<span class="yj-map__label">' + escapeHtml(marker.label) + '</span>' +
+      '<span class="yj-map__dot"></span></div>';
+  }
+
+  /** 高德 JS API 2.0 实现 */
+  function createAmap(AMap, el, opts) {
+    el.classList.add('yj-map', 'is-amap');
+    el.innerHTML = '';
+
+    const map = new AMap.Map(el, {
+      zoom: opts.zoom || 15,
+      center: [opts.lng, opts.lat],
+      viewMode: '2D',
+      mapStyle: 'amap://styles/whitesmoke',
+      resizeEnable: true,
+      zooms: [MIN_Z, MAX_Z],
+      showLabel: true
+    });
+
+    try {
+      map.addControl(new AMap.Scale({ position: 'RB' }));
+    } catch (error) {
+      /* 比例尺插件不影响主流程 */
+    }
+
+    const markers = (opts.markers || []).map(marker => new AMap.Marker({
+      position: [marker.lng, marker.lat],
+      content: markerHtml(marker),
+      anchor: 'center',
+      zIndex: marker.main ? 120 : 100,
+      title: marker.label || ''
+    }));
+
+    if (markers.length) {
+      map.add(markers);
+      if (markers.length > 1) {
+        // 数据里周边 POI 分布到大连全市，自适应视野能一次看全；最大 14 级避免缩得太远
+        map.setFitView(markers, false, [100, 70, 90, 110], 14);
+      } else {
+        map.setZoomAndCenter(opts.zoom || 15, [opts.lng, opts.lat]);
+      }
+    }
+
+    return {
+      kind: 'amap',
+      map,
+      render: () => map.resize()
+    };
+  }
+
+  /** 内置瓦片实现（降级链路，逻辑与升级前一致） */
+  function createTiles(el, opts) {
     const state = { lng: opts.lng, lat: opts.lat, z: opts.zoom || 15 };
     el.classList.add('yj-map');
     el.innerHTML = '<div class="yj-map__tiles"></div><div class="yj-map__markers"></div>' +
@@ -66,7 +178,7 @@
         }
       }
       tilesEl.innerHTML = html.join('');
-      markersEl.innerHTML = opts.markers.map((m, i) => {
+      markersEl.innerHTML = (opts.markers || []).map((m, i) => {
         const p = project(m.lng, m.lat, state.z);
         return '<div class="yj-map__marker' + (m.main ? ' is-main' : '') + '" data-type="' + escapeHtml(m.type || '') +
           '" style="left:' + Math.round(p.x - left) + 'px;top:' + Math.round(p.y - top) + 'px" data-i="' + i + '">' +
@@ -129,9 +241,42 @@
     });
     if (window.ResizeObserver) new ResizeObserver(render).observe(el);
     render();
-    return { render };
+    return { kind: 'tiles', render };
+  }
+
+  /**
+   * @param {HTMLElement} el 容器
+   * @param {{lng:number,lat:number,zoom?:number,markers:Array<{lng:number,lat:number,label:string,type?:string,main?:boolean}>}} opts
+   */
+  function create(el, opts) {
+    const status = { kind: 'pending', render: () => {} };
+
+    if (!configValue('AMAP_KEY')) {
+      const api = createTiles(el, opts);
+      notice(el, '未配置高德 Key，当前为内置底图');
+      status.kind = api.kind;
+      status.render = api.render;
+      return status;
+    }
+
+    loadAmap()
+      .then(AMap => {
+        const api = createAmap(AMap, el, opts);
+        status.kind = api.kind;
+        status.map = api.map;
+        status.render = api.render;
+      })
+      .catch(error => {
+        const api = createTiles(el, opts);
+        notice(el, '高德地图不可用，已降级为内置底图');
+        status.kind = api.kind;
+        status.render = api.render;
+        if (window.console && console.warn) console.warn('[house-map]', error.message);
+      });
+
+    return status;
   }
 
   window.YJ = window.YJ || {};
-  window.YJ.map = { create };
+  window.YJ.map = { create, loadAmap };
 })();
