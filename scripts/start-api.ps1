@@ -33,6 +33,22 @@ $env:PATH = "$JavaHome\bin;$env:PATH"
 $Maven = (Get-Command mvn -ErrorAction SilentlyContinue).Source
 if (-not $Maven -and (Test-Path $BundledMaven)) { $Maven = $BundledMaven }
 
+# 读取 server\.env（本地密钥文件，已被 .gitignore 忽略）：KEY=VALUE，跳过 # 注释与空值
+$EnvFile = Join-Path $ServerRoot '.env'
+if (Test-Path $EnvFile) {
+    Get-Content -LiteralPath $EnvFile | ForEach-Object {
+        $line = $_.Trim()
+        if ($line -and -not $line.StartsWith('#') -and $line -match '^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$') {
+            $name = $Matches[1]
+            $value = $Matches[2].Trim().Trim('"').Trim("'")
+            if ($value) { Set-Item -Path ("env:$name") -Value $value }
+        }
+    }
+    $llmReady = [bool]$env:SILICONFLOW_API_KEY
+    $llmState = if ($llmReady) { '已配置' } else { '未配置（走本地降级）' }
+    Write-Host "[start-api] 已加载 server\.env，大模型 API Key $llmState" -ForegroundColor Cyan
+}
+
 $listener = Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue
 if ($listener) {
     Write-Host "端口 8080 已被 PID $($listener.OwningProcess) 占用；如要重启请先停止该进程。" -ForegroundColor Yellow
