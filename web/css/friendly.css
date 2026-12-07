@@ -315,6 +315,19 @@ body {
 .yj-chip, .yj-icon-btn { border-color: #e6d7bf; }
 .yj-badge { border-radius: 10px; }
 
+/* 资讯列表行：卡片化后补内边距，避免右侧日期/阅读数/来源贴边被圆角裁掉 */
+.gao_article-row {
+  padding: 16px 22px;
+  overflow: hidden;
+}
+.gao_article-row__meta { flex-shrink: 0; }
+@media (max-width: 900px) {
+  .gao_article-row { padding: 14px 16px; }
+}
+@media (max-width: 720px) {
+  .gao_article-row { padding: 12px 14px; }
+}
+
 /* 内页页头与列表 */
 .gao_pagehead {
   background: linear-gradient(160deg, #fff6e6 0%, #f7f0dc 100%);
