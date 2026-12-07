@@ -1,0 +1,191 @@
+# Dimension 3: inline run formatting
+source: E:\hight  page\大作业\docs\report_work\source.docx
+syntax: [P<n> ...] starts a paragraph; each <r i=<n> loc=<path> ...> element is one source Run.
+defaults: font="eastAsia", size=11pt
+run_location_base: /w:document/w:body/
+text_policy: full text is emitted without truncation.
+omitted: repeated source_path; font, size, and paragraph style equal to defaults; raw XML; empty runs without text or semantic objects.
+notes: paragraph layout belongs to dimension 3; tabs, breaks, and symbols are preserved; script-specific font declarations equal to the default font are normalized.
+
+[P1 section=1 loc="/word/document.xml/w:body/*[1]"]
+<r i=1 loc="w:p[1]/w:r[1]" font_ascii="华文楷体" font_eastAsia="华文楷体" font_hAnsi="华文楷体" font_cs="华文楷体" size=16pt size_cs=16pt b>《高级网页设计</r><r i=2 loc="w:p[1]/w:r[2]" font_ascii="华文楷体" font_eastAsia="华文楷体" font_hAnsi="华文楷体" font_cs="华文楷体" size=16pt size_cs=16pt b>I</r><r i=3 loc="w:p[1]/w:r[3]" font_ascii="华文楷体" font_eastAsia="华文楷体" font_hAnsi="华文楷体" font_cs="华文楷体" size=16pt size_cs=16pt b>》</r>
+
+[P2 section=1 loc="/word/document.xml/w:body/*[2]"]
+<r i=1 loc="w:p[2]/w:r[1]" font_ascii="华文楷体" font_eastAsia="华文楷体" font_hAnsi="华文楷体" font_cs="华文楷体" size=16pt size_cs=16pt b>三级项目</r><r i=2 loc="w:p[2]/w:r[2]" font_ascii="华文楷体" font_eastAsia="华文楷体" font_hAnsi="华文楷体" font_cs="华文楷体" size=16pt size_cs=16pt b> </r><r i=3 loc="w:p[2]/w:r[3]" font_ascii="华文楷体" font_eastAsia="华文楷体" font_hAnsi="华文楷体" font_cs="华文楷体" size=16pt size_cs=16pt b>项目报告</r>
+
+[P3 section=1 table=1 row=1 cell=1 loc="/word/document.xml/w:body/*[3]/w:tr[1]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[1]/w:tr/w:tc[1]/w:p/w:r" font_ascii="思源黑体 CN" font_eastAsia="思源黑体 CN" font_hAnsi="思源黑体 CN" font_cs="思源黑体 CN" size=9pt size_cs=9pt b>学号</r>
+
+[P5 section=1 table=1 row=1 cell=3 loc="/word/document.xml/w:body/*[3]/w:tr[1]/w:tc[3]/*[2]"]
+<r i=1 loc="w:tbl[1]/w:tr/w:tc[3]/w:p/w:r" font_ascii="思源黑体 CN" font_eastAsia="思源黑体 CN" font_hAnsi="思源黑体 CN" font_cs="思源黑体 CN" size=9pt size_cs=9pt b>姓名</r>
+
+[P7 section=1 loc="/word/document.xml/w:body/*[4]" style="1"]
+<r i=1 loc="w:p[3]/w:r">一、项目需求和实现</r>
+
+[P8 section=1 table=2 row=1 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[1]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[1]/w:tc[1]/w:p/w:r" b>项目名称</r>
+
+[P9 section=1 table=2 row=1 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[1]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[1]/w:tc[2]/w:p/w:r[1]">xxx </r><r i=2 loc="w:tbl[2]/w:tr[1]/w:tc[2]/w:p/w:r[2]">的模仿与制作</r>
+
+[P10 section=1 table=2 row=2 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[2]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[2]/w:tc[1]/w:p/w:r" b>选题来源</r>
+
+[P11 section=1 table=2 row=2 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[2]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[2]/w:tc[2]/w:p/w:r[1]">□ </r><r i=2 loc="w:tbl[2]/w:tr[2]/w:tc[2]/w:p/w:r[2]">给定题目　　</r><r i=3 loc="w:tbl[2]/w:tr[2]/w:tc[2]/w:p/w:r[3]">□ </r><r i=4 loc="w:tbl[2]/w:tr[2]/w:tc[2]/w:p/w:r[4]">自拟题目</r>
+
+[P12 section=1 table=2 row=3 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[3]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[3]/w:tc[1]/w:p/w:r" b>所选端</r>
+
+[P13 section=1 table=2 row=3 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[3]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[3]/w:tc[2]/w:p/w:r[1]">□ PC </r><r i=2 loc="w:tbl[2]/w:tr[3]/w:tc[2]/w:p/w:r[2]">端　　</r><r i=3 loc="w:tbl[2]/w:tr[3]/w:tc[2]/w:p/w:r[3]">□ </r><r i=4 loc="w:tbl[2]/w:tr[3]/w:tc[2]/w:p/w:r[4]">移动端</r>
+
+[P14 section=1 table=2 row=4 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[4]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[4]/w:tc[1]/w:p/w:r" b>后端路径</r>
+
+[P15 section=1 table=2 row=4 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[4]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[4]/w:tc[2]/w:p/w:r[1]">□ </r><r i=2 loc="w:tbl[2]/w:tr[4]/w:tc[2]/w:p/w:r[2]">全栈</r><r i=3 loc="w:tbl[2]/w:tr[4]/w:tc[2]/w:p/w:r[3]">　　</r><r i=4 loc="w:tbl[2]/w:tr[4]/w:tc[2]/w:p/w:r[4]">□ </r><r i=5 loc="w:tbl[2]/w:tr[4]/w:tc[2]/w:p/w:r[5]">Baas</r><r i=6 loc="w:tbl[2]/w:tr[4]/w:tc[2]/w:p/w:r[6]">　　</r><r i=7 loc="w:tbl[2]/w:tr[4]/w:tc[2]/w:p/w:r[7]">□ </r><r i=8 loc="w:tbl[2]/w:tr[4]/w:tc[2]/w:p/w:r[8]">mock</r>
+
+[P16 section=1 table=2 row=5 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[5]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[5]/w:tc[1]/w:p/w:r[1]" b>AI </r><r i=2 loc="w:tbl[2]/w:tr[5]/w:tc[1]/w:p/w:r[2]" b>编程工具</r>
+
+[P18 section=1 table=2 row=6 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[6]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[6]/w:tc[1]/w:p/w:r" b>使用大模型</r>
+
+[P20 section=1 table=2 row=7 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[7]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[7]/w:tc[1]/w:p/w:r" b>发布地址</r>
+
+[P22 section=1 table=2 row=8 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[8]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[8]/w:tc[1]/w:p/w:r" b>前台页面数量</r>
+
+[P23 section=1 table=2 row=8 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[8]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[8]/w:tc[2]/w:p/w:r">个</r>
+
+[P24 section=1 table=2 row=9 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[9]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[9]/w:tc[1]/w:p/w:r[1]" b>JavaScript</r><r i=2 loc="w:tbl[2]/w:tr[9]/w:tc[1]/w:p/w:r[2]" b>效果数量</r><r i=3 loc="w:tbl[2]/w:tr[9]/w:tc[1]/w:p/w:r[3]" b>和名称</r>
+
+[P25 section=1 table=2 row=9 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[9]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[9]/w:tc[2]/w:p/w:r[1]">个</r><r i=2 loc="w:tbl[2]/w:tr[9]/w:tc[2]/w:p/w:r[2]">，包括：</r>
+
+[P26 section=1 table=2 row=10 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[10]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[10]/w:tc[1]/w:p/w:r" b>动画数量</r>
+
+[P27 section=1 table=2 row=10 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[10]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[10]/w:tc[2]/w:p/w:r">处</r>
+
+[P28 section=1 table=2 row=11 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[11]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[11]/w:tc[1]/w:p/w:r[1]" b>前端</r><r i=2 loc="w:tbl[2]/w:tr[11]/w:tc[1]/w:p/w:r[2]" b>使用</r><r i=3 loc="w:tbl[2]/w:tr[11]/w:tc[1]/w:p/w:r[3]" b>接口数量</r>
+
+[P29 section=1 table=2 row=11 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[11]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[11]/w:tc[2]/w:p/w:r">个</r>
+
+[P30 section=1 table=2 row=12 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[12]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[12]/w:tc[1]/w:p/w:r" b>后台管理实体数量</r>
+
+[P31 section=1 table=2 row=12 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[12]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[12]/w:tc[2]/w:p/w:r">个</r>
+
+[P32 section=1 table=2 row=13 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[13]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[13]/w:tc[1]/w:p/w:r" b>扩展功能或技术</r>
+
+[P34 section=1 table=2 row=14 cell=1 loc="/word/document.xml/w:body/*[5]/w:tr[14]/w:tc[1]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[14]/w:tc[1]/w:p/w:r" b>开发起止时间</r>
+
+[P35 section=1 table=2 row=14 cell=2 loc="/word/document.xml/w:body/*[5]/w:tr[14]/w:tc[2]/*[2]"]
+<r i=1 loc="w:tbl[2]/w:tr[14]/w:tc[2]/w:p/w:r[1]">2026</r><r i=2 loc="w:tbl[2]/w:tr[14]/w:tc[2]/w:p/w:r[2]">年　　月　　日　至　　　　</r><r i=3 loc="w:tbl[2]/w:tr[14]/w:tc[2]/w:p/w:r[3]">2026</r><r i=4 loc="w:tbl[2]/w:tr[14]/w:tc[2]/w:p/w:r[4]">年　　月　　日</r>
+
+[P36 section=1 loc="/word/document.xml/w:body/*[6]" style="1"]
+<r i=1 loc="w:p[4]/w:r[1]">二、项目实现</r><r i=2 loc="w:p[4]/w:r[2]">与发布</r>
+
+[P37 section=1 loc="/word/document.xml/w:body/*[7]" style="Subhead"]
+<r i=1 loc="w:p[5]/w:r[1]">2.1</r><r i=2 loc="w:p[5]/w:r[2]">　页面截图与说明</r><r i=3 loc="w:p[5]/w:r[3]">（</r><r i=4 loc="w:p[5]/w:r[4]">一个页面有原图</r><r i=5 loc="w:p[5]/w:r[5]">)</r>
+
+[P38 section=1 loc="/word/document.xml/w:body/*[8]" style="Subhead"]
+<r i=1 loc="w:p[6]/w:r[1]">2.1.1</r><r i=2 loc="w:p[6]/w:r[2]">　首页</r>
+
+[P39 section=1 loc="/word/document.xml/w:body/*[9]"]
+<r i=1 loc="w:p[7]/w:r" b>首页原图</r>
+
+[P41 section=1 loc="/word/document.xml/w:body/*[11]"]
+<r i=1 loc="w:p[9]/w:r" b>首页实现图</r>
+
+[P43 section=1 loc="/word/document.xml/w:body/*[13]" style="Subhead"]
+<r i=1 loc="w:p[11]/w:r[1]">2.1.2</r><r i=2 loc="w:p[11]/w:r[2]">　栏目</r><r i=3 loc="w:p[11]/w:r[3]"> / </r><r i=4 loc="w:p[11]/w:r[4]">列表页</r>
+
+[P44 section=1 loc="/word/document.xml/w:body/*[14]"]
+<r i=1 loc="w:p[12]/w:r[1]" b>栏目</r><r i=2 loc="w:p[12]/w:r[2]" b> / </r><r i=3 loc="w:p[12]/w:r[3]" b>列表页实现图</r>
+
+[P46 section=1 loc="/word/document.xml/w:body/*[16]" style="Subhead"]
+<r i=1 loc="w:p[14]/w:r[1]">2.1.3</r><r i=2 loc="w:p[14]/w:r[2]">　内容</r><r i=3 loc="w:p[14]/w:r[3]"> / </r><r i=4 loc="w:p[14]/w:r[4]">详情页</r>
+
+[P47 section=1 loc="/word/document.xml/w:body/*[17]"]
+<r i=1 loc="w:p[15]/w:r[1]" b>内容</r><r i=2 loc="w:p[15]/w:r[2]" b> / </r><r i=3 loc="w:p[15]/w:r[3]" b>详情页实现图</r>
+
+[P49 section=1 loc="/word/document.xml/w:body/*[19]" style="Subhead"]
+<r i=1 loc="w:p[17]/w:r[1]">2.1.4</r><r i=2 loc="w:p[17]/w:r[2]">　个人中心（我的）</r>
+
+[P50 section=1 loc="/word/document.xml/w:body/*[20]"]
+<r i=1 loc="w:p[18]/w:r" b>个人中心（我的）实现图</r>
+
+[P52 section=1 loc="/word/document.xml/w:body/*[22]" style="Subhead"]
+<r i=1 loc="w:p[20]/w:r[1]">2.1.5</r><r i=2 loc="w:p[20]/w:r[2]">　登录</r><r i=3 loc="w:p[20]/w:r[3]"> / </r><r i=4 loc="w:p[20]/w:r[4]">注册页</r>
+
+[P53 section=1 loc="/word/document.xml/w:body/*[23]"]
+<r i=1 loc="w:p[21]/w:r[1]" b>登录</r><r i=2 loc="w:p[21]/w:r[2]" b> / </r><r i=3 loc="w:p[21]/w:r[3]" b>注册页实现图</r>
+
+[P55 section=1 loc="/word/document.xml/w:body/*[25]" style="Subhead"]
+<r i=1 loc="w:p[23]/w:r[1]">2.1.6</r><r i=2 loc="w:p[23]/w:r[2]">　其他页面</r>
+
+[P56 section=1 loc="/word/document.xml/w:body/*[26]"]
+<r i=1 loc="w:p[24]/w:r[1]" b>其他页面实现图</r><r i=2 loc="w:p[24]/w:r[2]" b>（</r><r i=3 loc="w:p[24]/w:r[3]" b>如</r><r i=4 loc="w:p[24]/w:r[4]" b>LLM</r><r i=5 loc="w:p[24]/w:r[5]" b>调用）</r>
+
+[P58 section=1 loc="/word/document.xml/w:body/*[28]" style="Subhead"]
+<r i=1 loc="w:p[26]/w:r[1]">2.2</r><r i=2 loc="w:p[26]/w:r[2]">　其他佐证截图</r>
+
+[P59 section=1 loc="/word/document.xml/w:body/*[29]" style="Subhead"]
+<r i=1 loc="w:p[27]/w:r[1]">2.2.1</r><r i=2 loc="w:p[27]/w:r[2]">　项目目录结构</r>
+
+[P60 section=1 loc="/word/document.xml/w:body/*[30]"]
+<r i=1 loc="w:p[28]/w:r" b>项目目录结构截图</r>
+
+[P62 section=1 loc="/word/document.xml/w:body/*[32]" style="Subhead"]
+<r i=1 loc="w:p[30]/w:r[1]">2.2.2</r><r i=2 loc="w:p[30]/w:r[2]">　提示词记录文件</r>
+
+[P63 section=1 loc="/word/document.xml/w:body/*[33]"]
+<r i=1 loc="w:p[31]/w:r" b>提示词记录文件截图</r>
+
+[P65 section=1 loc="/word/document.xml/w:body/*[35]" style="Subhead"]
+<r i=1 loc="w:p[33]/w:r[1]">2.2.3</r><r i=2 loc="w:p[33]/w:r[2]">　数据库记录</r><r i=3 loc="w:p[33]/w:r[3]"> / </r><r i=4 loc="w:p[33]/w:r[4]">数据文件</r>
+
+[P66 section=1 loc="/word/document.xml/w:body/*[36]"]
+<r i=1 loc="w:p[34]/w:r" b>数据库表与测试数据截图</r>
+
+[P68 section=1 loc="/word/document.xml/w:body/*[38]" style="Subhead"]
+<r i=1 loc="w:p[36]/w:r[1]">2.2.4</r><r i=2 loc="w:p[36]/w:r[2]">　接口测试</r>
+
+[P69 section=1 loc="/word/document.xml/w:body/*[39]"]
+<r i=1 loc="w:p[37]/w:r" b>接口测试截图</r>
+
+[P71 section=1 loc="/word/document.xml/w:body/*[41]" style="Subhead"]
+<r i=1 loc="w:p[39]/w:r[1]">2.2.5</r><r i=2 loc="w:p[39]/w:r[2]">　后台管理与仪表盘</r>
+
+[P72 section=1 loc="/word/document.xml/w:body/*[42]"]
+<r i=1 loc="w:p[40]/w:r[1]" b>后台管理</r><r i=2 loc="w:p[40]/w:r[2]" b> / </r><r i=3 loc="w:p[40]/w:r[3]" b>仪表盘截图</r>
+
+[P74 section=1 loc="/word/document.xml/w:body/*[44]" style="Subhead"]
+<r i=1 loc="w:p[42]/w:r[1]">2.2.6</r><r i=2 loc="w:p[42]/w:r[2]">　项目发布</r><r i=3 loc="w:p[42]/w:r[3]">(</r><r i=4 loc="w:p[42]/w:r[4]">二选一）</r>
+
+[P75 section=1 loc="/word/document.xml/w:body/*[45]"]
+<r i=1 loc="w:p[43]/w:r[1]" b>Git </r><r i=2 loc="w:p[43]/w:r[2]" b>提交记录截图</r>
+
+[P77 section=1 loc="/word/document.xml/w:body/*[47]"]
+<r i=1 loc="w:p[45]/w:r" b>发布网址在线访问截图</r>
+
+[P79 section=1 loc="/word/document.xml/w:body/*[49]" style="Subhead"]
+<r i=1 loc="w:p[47]/w:r[1]">2.2.7</r><r i=2 loc="w:p[47]/w:r[2]">　</r><r i=3 loc="w:p[47]/w:r[3]">AI </r><r i=4 loc="w:p[47]/w:r[4]">工具使用过程</r>
+
+[P80 section=1 loc="/word/document.xml/w:body/*[50]"]
+<r i=1 loc="w:p[48]/w:r[1]" b>AI </r><r i=2 loc="w:p[48]/w:r[2]" b>工具使用截图</r>
+
+[P82 section=1 loc="/word/document.xml/w:body/*[52]" style="1"]
+<r i=1 loc="w:p[50]/w:r[1]">三、</r><r i=2 loc="w:p[50]/w:r[2]">AI </r><r i=3 loc="w:p[50]/w:r[3]">使用说明与项目总结</r>

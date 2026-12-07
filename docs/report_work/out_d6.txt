@@ -1,0 +1,64 @@
+# Dimension 6: media and embedded objects
+source: E:\hight  page\大作业\docs\24001010432-高亚妮.docx
+syntax: [OBJECT<n>] identifies a package object, [REL<n>] a reference, and [ANCHOR<n>] its source Run.
+omitted: record_type; Run formatting and raw Run XML, which belong to dimension 4.
+normalized: drawing OOXML uses compact prefix:tag(attribute,child) notation.
+
+[OBJECT1 part="word/media/image1.png" kind="media" type="image/png" size=17434 sha256="f5e0b1e697d80892d55ca2b1d6a66dfb06bc34c582024665952f0c31ecdaaaca" relationship_ids=["rId1"]]
+[REL1 part="word/header1.xml" id="rId1" type="image"]
+
+[OBJECT2 part="word/media/image2.png" kind="media" type="image/png" size=1678301 sha256="a25a74f75ded482121b0346277357f86d4722fb4d5488b9e4c62f6be9a4299ac" relationship_ids=["rId12"]]
+[REL1 part="word/document.xml" id="rId12" type="image"]
+
+[OBJECT3 part="word/media/image3.png" kind="media" type="image/png" size=1577651 sha256="69740ed47fc35649f35fce85c83b52293d0d9963d696e50aff863e64601f0c08" relationship_ids=["rId13"]]
+[REL1 part="word/document.xml" id="rId13" type="image"]
+
+[OBJECT4 part="word/media/image4.png" kind="media" type="image/png" size=1022970 sha256="55b01b8dc5fe320b551707d6b3c9b8451222123712aa5857cddc667935a0b39f" relationship_ids=["rId14"]]
+[REL1 part="word/document.xml" id="rId14" type="image"]
+
+[OBJECT5 part="word/media/image5.png" kind="media" type="image/png" size=553829 sha256="a12f281f65e2054982b4dac2eb49c9a0f2f8759cd0e45b5ebc1de316136715f4" relationship_ids=["rId15"]]
+[REL1 part="word/document.xml" id="rId15" type="image"]
+
+[OBJECT6 part="word/media/image6.png" kind="media" type="image/png" size=857306 sha256="ab18ac7d522a42acbec7130f3db607dc90afb2903f27532cbc1ae049b4bc3bbd" relationship_ids=["rId16"]]
+[REL1 part="word/document.xml" id="rId16" type="image"]
+
+[OBJECT7 part="word/media/image7.png" kind="media" type="image/png" size=610491 sha256="785be640956762a1afdfdd9d690a25ffd829e95aadcdc2ef8dba93c6f38486d9" relationship_ids=["rId17"]]
+[REL1 part="word/document.xml" id="rId17" type="image"]
+
+[OBJECT8 part="word/media/image8.png" kind="media" type="image/png" size=123171 sha256="7a31eddc84bcee3e932a9d49667188ee57892354fee568d5da473aae417adc43" relationship_ids=["rId18"]]
+[REL1 part="word/document.xml" id="rId18" type="image"]
+
+[OBJECT9 part="word/media/image9.png" kind="media" type="image/png" size=710623 sha256="275bcef073b1ad3f40a614d4da65136b41255e50308918b2490196e9bb5ccf43" relationship_ids=["rId19"]]
+[REL1 part="word/document.xml" id="rId19" type="image"]
+
+[ANCHOR1 part="word/document.xml" paragraph=43 run=1 section=1 loc="/w:document/w:body/w:p[10]/w:r"]
+[DRAWING1 relationship_id="rId12" relationship_ids=["rId12"] target="media/image2.png" resolved_target="word/media/image2.png" targets=[{"relationship_id":"rId12","target":"media/image2.png","resolved_target":"word/media/image2.png","target_mode":null}] name="web-friendly-index.png" size_emu={"cx":"3960000","cy":"6993250"} positioning="wp:inline" location="/w:document/w:body/w:p[10]/w:r/w:drawing"]
+structure=w:drawing(wp:inline(wp:extent(cx="3960000",cy="6993250"),wp:docPr(id="1",name="Picture 1"),wp:cNvGraphicFramePr(a:graphicFrameLocks(noChangeAspect="1")),a:graphic(a:graphicData(uri="http://schemas.openxmlformats.org/drawingml/2006/picture",pic:pic(pic:nvPicPr(pic:cNvPr(id="0",name="web-friendly-index.png"),pic:cNvPicPr()),pic:blipFill(a:blip(r:embed="rId12"),a:stretch(a:fillRect())),pic:spPr(a:xfrm(a:off(x="0",y="0"),a:ext(cx="3960000",cy="6993250")),a:prstGeom(prst="rect")))))))
+
+[ANCHOR2 part="word/document.xml" paragraph=46 run=1 section=1 loc="/w:document/w:body/w:p[13]/w:r"]
+[DRAWING1 relationship_id="rId13" relationship_ids=["rId13"] target="media/image3.png" resolved_target="word/media/image3.png" targets=[{"relationship_id":"rId13","target":"media/image3.png","resolved_target":"word/media/image3.png","target_mode":null}] name="web-friendly-houses.png" size_emu={"cx":"3960000","cy":"6624750"} positioning="wp:inline" location="/w:document/w:body/w:p[13]/w:r/w:drawing"]
+structure=w:drawing(wp:inline(wp:extent(cx="3960000",cy="6624750"),wp:docPr(id="2",name="Picture 2"),wp:cNvGraphicFramePr(a:graphicFrameLocks(noChangeAspect="1")),a:graphic(a:graphicData(uri="http://schemas.openxmlformats.org/drawingml/2006/picture",pic:pic(pic:nvPicPr(pic:cNvPr(id="0",name="web-friendly-houses.png"),pic:cNvPicPr()),pic:blipFill(a:blip(r:embed="rId13"),a:stretch(a:fillRect())),pic:spPr(a:xfrm(a:off(x="0",y="0"),a:ext(cx="3960000",cy="6624750")),a:prstGeom(prst="rect")))))))
+
+[ANCHOR3 part="word/document.xml" paragraph=49 run=1 section=1 loc="/w:document/w:body/w:p[16]/w:r"]
+[DRAWING1 relationship_id="rId14" relationship_ids=["rId14"] target="media/image4.png" resolved_target="word/media/image4.png" targets=[{"relationship_id":"rId14","target":"media/image4.png","resolved_target":"word/media/image4.png","target_mode":null}] name="03-house-detail.png" size_emu={"cx":"3960000","cy":"9350000"} positioning="wp:inline" location="/w:document/w:body/w:p[16]/w:r/w:drawing"]
+structure=w:drawing(wp:inline(wp:extent(cx="3960000",cy="9350000"),wp:docPr(id="3",name="Picture 3"),wp:cNvGraphicFramePr(a:graphicFrameLocks(noChangeAspect="1")),a:graphic(a:graphicData(uri="http://schemas.openxmlformats.org/drawingml/2006/picture",pic:pic(pic:nvPicPr(pic:cNvPr(id="0",name="03-house-detail.png"),pic:cNvPicPr()),pic:blipFill(a:blip(r:embed="rId14"),a:stretch(a:fillRect())),pic:spPr(a:xfrm(a:off(x="0",y="0"),a:ext(cx="3960000",cy="9350000")),a:prstGeom(prst="rect")))))))
+
+[ANCHOR4 part="word/document.xml" paragraph=52 run=1 section=1 loc="/w:document/w:body/w:p[19]/w:r"]
+[DRAWING1 relationship_id="rId15" relationship_ids=["rId15"] target="media/image5.png" resolved_target="word/media/image5.png" targets=[{"relationship_id":"rId15","target":"media/image5.png","resolved_target":"word/media/image5.png","target_mode":null}] name="08-me.png" size_emu={"cx":"3960000","cy":"4955500"} positioning="wp:inline" location="/w:document/w:body/w:p[19]/w:r/w:drawing"]
+structure=w:drawing(wp:inline(wp:extent(cx="3960000",cy="4955500"),wp:docPr(id="4",name="Picture 4"),wp:cNvGraphicFramePr(a:graphicFrameLocks(noChangeAspect="1")),a:graphic(a:graphicData(uri="http://schemas.openxmlformats.org/drawingml/2006/picture",pic:pic(pic:nvPicPr(pic:cNvPr(id="0",name="08-me.png"),pic:cNvPicPr()),pic:blipFill(a:blip(r:embed="rId15"),a:stretch(a:fillRect())),pic:spPr(a:xfrm(a:off(x="0",y="0"),a:ext(cx="3960000",cy="4955500")),a:prstGeom(prst="rect")))))))
+
+[ANCHOR5 part="word/document.xml" paragraph=55 run=1 section=1 loc="/w:document/w:body/w:p[22]/w:r"]
+[DRAWING1 relationship_id="rId16" relationship_ids=["rId16"] target="media/image6.png" resolved_target="word/media/image6.png" targets=[{"relationship_id":"rId16","target":"media/image6.png","resolved_target":"word/media/image6.png","target_mode":null}] name="web-friendly-login.png" size_emu={"cx":"3960000","cy":"2750000"} positioning="wp:inline" location="/w:document/w:body/w:p[22]/w:r/w:drawing"]
+structure=w:drawing(wp:inline(wp:extent(cx="3960000",cy="2750000"),wp:docPr(id="5",name="Picture 5"),wp:cNvGraphicFramePr(a:graphicFrameLocks(noChangeAspect="1")),a:graphic(a:graphicData(uri="http://schemas.openxmlformats.org/drawingml/2006/picture",pic:pic(pic:nvPicPr(pic:cNvPr(id="0",name="web-friendly-login.png"),pic:cNvPicPr()),pic:blipFill(a:blip(r:embed="rId16"),a:stretch(a:fillRect())),pic:spPr(a:xfrm(a:off(x="0",y="0"),a:ext(cx="3960000",cy="2750000")),a:prstGeom(prst="rect")))))))
+
+[ANCHOR6 part="word/document.xml" paragraph=58 run=1 section=1 loc="/w:document/w:body/w:p[25]/w:r"]
+[DRAWING1 relationship_id="rId17" relationship_ids=["rId17"] target="media/image7.png" resolved_target="word/media/image7.png" targets=[{"relationship_id":"rId17","target":"media/image7.png","resolved_target":"word/media/image7.png","target_mode":null}] name="web-friendly-advisor.png" size_emu={"cx":"3960000","cy":"5973000"} positioning="wp:inline" location="/w:document/w:body/w:p[25]/w:r/w:drawing"]
+structure=w:drawing(wp:inline(wp:extent(cx="3960000",cy="5973000"),wp:docPr(id="6",name="Picture 6"),wp:cNvGraphicFramePr(a:graphicFrameLocks(noChangeAspect="1")),a:graphic(a:graphicData(uri="http://schemas.openxmlformats.org/drawingml/2006/picture",pic:pic(pic:nvPicPr(pic:cNvPr(id="0",name="web-friendly-advisor.png"),pic:cNvPicPr()),pic:blipFill(a:blip(r:embed="rId17"),a:stretch(a:fillRect())),pic:spPr(a:xfrm(a:off(x="0",y="0"),a:ext(cx="3960000",cy="5973000")),a:prstGeom(prst="rect")))))))
+
+[ANCHOR7 part="word/document.xml" paragraph=74 run=1 section=1 loc="/w:document/w:body/w:p[41]/w:r"]
+[DRAWING1 relationship_id="rId18" relationship_ids=["rId18"] target="media/image8.png" resolved_target="word/media/image8.png" targets=[{"relationship_id":"rId18","target":"media/image8.png","resolved_target":"word/media/image8.png","target_mode":null}] name="11-admin-dashboard.png" size_emu={"cx":"3960000","cy":"2750000"} positioning="wp:inline" location="/w:document/w:body/w:p[41]/w:r/w:drawing"]
+structure=w:drawing(wp:inline(wp:extent(cx="3960000",cy="2750000"),wp:docPr(id="7",name="Picture 7"),wp:cNvGraphicFramePr(a:graphicFrameLocks(noChangeAspect="1")),a:graphic(a:graphicData(uri="http://schemas.openxmlformats.org/drawingml/2006/picture",pic:pic(pic:nvPicPr(pic:cNvPr(id="0",name="11-admin-dashboard.png"),pic:cNvPicPr()),pic:blipFill(a:blip(r:embed="rId18"),a:stretch(a:fillRect())),pic:spPr(a:xfrm(a:off(x="0",y="0"),a:ext(cx="3960000",cy="2750000")),a:prstGeom(prst="rect")))))))
+
+[ANCHOR8 part="word/document.xml" paragraph=82 run=1 section=1 loc="/w:document/w:body/w:p[49]/w:r"]
+[DRAWING1 relationship_id="rId19" relationship_ids=["rId19"] target="media/image9.png" resolved_target="word/media/image9.png" targets=[{"relationship_id":"rId19","target":"media/image9.png","resolved_target":"word/media/image9.png","target_mode":null}] name="04b-ai-advisor-result.png" size_emu={"cx":"3960000","cy":"7309500"} positioning="wp:inline" location="/w:document/w:body/w:p[49]/w:r/w:drawing"]
+structure=w:drawing(wp:inline(wp:extent(cx="3960000",cy="7309500"),wp:docPr(id="8",name="Picture 8"),wp:cNvGraphicFramePr(a:graphicFrameLocks(noChangeAspect="1")),a:graphic(a:graphicData(uri="http://schemas.openxmlformats.org/drawingml/2006/picture",pic:pic(pic:nvPicPr(pic:cNvPr(id="0",name="04b-ai-advisor-result.png"),pic:cNvPicPr()),pic:blipFill(a:blip(r:embed="rId19"),a:stretch(a:fillRect())),pic:spPr(a:xfrm(a:off(x="0",y="0"),a:ext(cx="3960000",cy="7309500")),a:prstGeom(prst="rect")))))))

@@ -1,0 +1,85 @@
+# Dimension 9: special nodes and parts
+source: E:\hight  page\大作业\docs\report_work\source.docx
+syntax: [NODE<n>] is an inline special node, [RUN<n>] its semantic Run reference, [PART<n>] a comments/notes part, [ENTRY<n>] one part entry, [PROPERTY<n>] document metadata, and [MACRO<n>] a VBA payload.
+text_policy: full text is emitted without truncation.
+omitted: record_type; enclosing part XML duplicated by entry structures; raw Run and drawing XML.
+normalized: OOXML structures use compact prefix:tag(attribute,child) notation.
+
+[NODE1 tag="w:fldChar" part="word/footer1.xml" loc="/w:ftr/w:p[1]/w:r[1]/w:fldChar" attrs={"w:fldCharType":"begin"}]
+structure=w:fldChar(w:fldCharType="begin")
+
+[NODE2 tag="w:instrText" part="word/footer1.xml" loc="/w:ftr/w:p[1]/w:r[2]/w:instrText" attrs={"space":"preserve"}]
+structure=w:instrText(space="preserve",text="PAGE  ")
+
+[NODE3 tag="w:fldChar" part="word/footer1.xml" loc="/w:ftr/w:p[1]/w:r[3]/w:fldChar" attrs={"w:fldCharType":"end"}]
+structure=w:fldChar(w:fldCharType="end")
+
+[NODE4 tag="w:fldChar" part="word/footer2.xml" loc="/w:ftr/w:p/w:r[1]/w:fldChar" attrs={"w:fldCharType":"begin"}]
+structure=w:fldChar(w:fldCharType="begin")
+
+[NODE5 tag="w:instrText" part="word/footer2.xml" loc="/w:ftr/w:p/w:r[2]/w:instrText" attrs={"space":"preserve"}]
+structure=w:instrText(space="preserve",text=" PAGE   \\* MERGEFORMAT ")
+
+[NODE6 tag="w:fldChar" part="word/footer2.xml" loc="/w:ftr/w:p/w:r[3]/w:fldChar" attrs={"w:fldCharType":"separate"}]
+structure=w:fldChar(w:fldCharType="separate")
+
+[NODE7 tag="w:fldChar" part="word/footer2.xml" loc="/w:ftr/w:p/w:r[5]/w:fldChar" attrs={"w:fldCharType":"end"}]
+structure=w:fldChar(w:fldCharType="end")
+
+[NODE8 tag="w:pict" part="word/header1.xml" loc="/w:hdr/w:p/w:r/w:pict" attrs={"w14:anchorId":"71FFDC08"}]
+structure=w:pict(w14:anchorId="71FFDC08",v:shapetype(id="_x0000_t75",coordsize="21600,21600",spt="75",preferrelative="t",path="m@4@5l@4@11@9@11@9@5xe",filled="f",stroked="f",v:stroke(joinstyle="miter"),v:formulas(v:f(eqn="if lineDrawn pixelLineWidth 0"),v:f(eqn="sum @0 1 0"),v:f(eqn="sum 0 0 @1"),v:f(eqn="prod @2 1 2"),v:f(eqn="prod @3 21600 pixelWidth"),v:f(eqn="prod @3 21600 pixelHeight"),v:f(eqn="sum @0 0 1"),v:f(eqn="prod @6 1 2"),v:f(eqn="prod @7 21600 pixelWidth"),v:f(eqn="sum @8 21600 0"),v:f(eqn="prod @7 21600 pixelHeight"),v:f(eqn="sum @10 21600 0")),v:path(extrusionok="f",gradientshapeok="t",connecttype="rect"),lock(v:ext="edit",aspectratio="t")),v:shape(id="图片 4",spid="_x0000_s1025",type="#_x0000_t75",style="position:absolute;left:0;text-align:left;margin-left:338.2pt;margin-top:-32.65pt;width:151.7pt;height:33.6pt;z-index:251657728;mso-wrap-style:square",v:imagedata(r:id="rId1",title=""),wrap(type="topAndBottom")))
+
+[PART1 part="word/footnotes.xml" entries=2]
+
+
+root=w:footnotes attrs={"mc:Ignorable":"w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du wp14"}
+[ENTRY1 tag="w:footnote" loc="/w:footnotes/w:footnote[1]" attrs={"w:type":"separator","w:id":"-1"}]
+structure=w:footnote(w:type="separator",w:id="-1",w:p(w14:paraId="3A90FAA6",w14:textId="77777777",w:rsidR="00DE4900",w:rsidRDefault="00DE4900",w:r(w:separator())))
+[ENTRY2 tag="w:footnote" loc="/w:footnotes/w:footnote[2]" attrs={"w:type":"continuationSeparator","w:id":"0"}]
+structure=w:footnote(w:type="continuationSeparator",w:id="0",w:p(w14:paraId="18BB5C4B",w14:textId="77777777",w:rsidR="00DE4900",w:rsidRDefault="00DE4900",w:r(w:continuationSeparator())))
+
+[PART2 part="word/endnotes.xml" entries=2]
+
+
+root=w:endnotes attrs={"mc:Ignorable":"w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du wp14"}
+[ENTRY1 tag="w:endnote" loc="/w:endnotes/w:endnote[1]" attrs={"w:type":"separator","w:id":"-1"}]
+structure=w:endnote(w:type="separator",w:id="-1",w:p(w14:paraId="63B2A92B",w14:textId="77777777",w:rsidR="00DE4900",w:rsidRDefault="00DE4900",w:r(w:separator())))
+[ENTRY2 tag="w:endnote" loc="/w:endnotes/w:endnote[2]" attrs={"w:type":"continuationSeparator","w:id":"0"}]
+structure=w:endnote(w:type="continuationSeparator",w:id="0",w:p(w14:paraId="16C3C8B6",w14:textId="77777777",w:rsidR="00DE4900",w:rsidRDefault="00DE4900",w:r(w:continuationSeparator())))
+
+[PROPERTY1 part="docProps/core.xml"]
+dc:title="大连东软信息学院"
+dc:subject=""
+dc:creator="ls"
+cp:keywords=""
+cp:lastModifiedBy="YN G"
+cp:revision="2"
+cp:lastPrinted="2015-01-15T01:02:00Z"
+dcterms:created="2026-12-04T12:41:00Z"
+dcterms:modified="2026-12-04T12:41:00Z"
+structure=cp:coreProperties(dc:title(text="大连东软信息学院"),dc:subject(),dc:creator(text="ls"),cp:keywords(),cp:lastModifiedBy(text="YN G"),cp:revision(text="2"),cp:lastPrinted(text="2015-01-15T01:02:00Z"),dcterms:created(type="dcterms:W3CDTF",text="2026-12-04T12:41:00Z"),dcterms:modified(type="dcterms:W3CDTF",text="2026-12-04T12:41:00Z"))
+
+[PROPERTY2 part="docProps/app.xml"]
+ep:Template="Normal.dotm"
+ep:TotalTime="0"
+ep:Pages="3"
+ep:Words="100"
+ep:Characters="576"
+ep:Application="Microsoft Office Word"
+ep:DocSecurity="0"
+ep:Lines="4"
+ep:Paragraphs="1"
+ep:ScaleCrop="false"
+ep:Company="neu"
+ep:LinksUpToDate="false"
+ep:CharactersWithSpaces="675"
+ep:SharedDoc="false"
+ep:HyperlinksChanged="false"
+ep:AppVersion="16.0000"
+structure=ep:Properties(ep:Template(text="Normal.dotm"),ep:TotalTime(text="0"),ep:Pages(text="3"),ep:Words(text="100"),ep:Characters(text="576"),ep:Application(text="Microsoft Office Word"),ep:DocSecurity(text="0"),ep:Lines(text="4"),ep:Paragraphs(text="1"),ep:ScaleCrop(text="false"),ep:Company(text="neu"),ep:LinksUpToDate(text="false"),ep:CharactersWithSpaces(text="675"),ep:SharedDoc(text="false"),ep:HyperlinksChanged(text="false"),ep:AppVersion(text="16.0000"))
+
+[PROPERTY3 part="docProps/custom.xml"]
+KSOProductBuildVer="2052-12.1.0.29690"
+ICV="76A35A8B0111439386C48CE8FE5E25B3"
+KSOTemplateDocerSaveRecord="eyJoZGlkIjoiMzJlNjY4MjE5ZjEwZTVlZjM5NjExODQwYTYxN2Y2NTkiLCJ1c2VySWQiOiIzNzg2MDczMTAifQ=="
+structure=Properties(property(fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}",pid="2",name="KSOProductBuildVer",lpwstr(text="2052-12.1.0.29690")),property(fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}",pid="3",name="ICV",lpwstr(text="76A35A8B0111439386C48CE8FE5E25B3")),property(fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}",pid="4",name="KSOTemplateDocerSaveRecord",lpwstr(text="eyJoZGlkIjoiMzJlNjY4MjE5ZjEwZTVlZjM5NjExODQwYTYxN2Y2NTkiLCJ1c2VySWQiOiIzNzg2MDczMTAifQ==")))

@@ -1,0 +1,255 @@
+# Dimension 2: paragraph layout
+source: E:\hight  page\大作业\docs\report_work\source.docx
+location_base: /word/document.xml/w:body/
+syntax: [P<n> ...] starts a paragraph; listed defaults apply when omitted; other missing attributes are unset/inherited; null overrides a default with unset/inherited.
+defaults: align="left", part="word/document.xml"
+definitions: @v1 indent={"firstLineChars":"300","firstLine":"630"}; @v2 spacing={"before":"200","after":"80"}; @v3 spacing={"before":"120","after":"40"}
+text_policy: full text is emitted without truncation.
+omitted: record_type=paragraph; repeated default values; xpath because it equals location; raw XML.
+normalized: loc is body[/row/cell/block] indexes relative to location_base; @v references definitions; line_spacing duplicates spacing.line; border XML is losslessly compacted by tag and attributes.
+
+[P1 section=1 loc=1 align="center"]
+《高级网页设计I》
+
+[P2 section=1 loc=2 align="center"]
+三级项目 项目报告
+
+[P3 section=1 table=1 row=1 cell=1 loc=3/1/1/2 align="center"]
+学号
+
+[P4 section=1 table=1 row=1 cell=2 loc=3/1/2/2]
+<empty/>
+
+[P5 section=1 table=1 row=1 cell=3 loc=3/1/3/2 align="center"]
+姓名
+
+[P6 section=1 table=1 row=1 cell=4 loc=3/1/4/2]
+<empty/>
+
+[P7 section=1 loc=4 style="1" align=null]
+一、项目需求和实现
+
+[P8 section=1 table=2 row=1 cell=1 loc=5/1/1/2]
+项目名称
+
+[P9 section=1 table=2 row=1 cell=2 loc=5/1/2/2]
+xxx 的模仿与制作
+
+[P10 section=1 table=2 row=2 cell=1 loc=5/2/1/2]
+选题来源
+
+[P11 section=1 table=2 row=2 cell=2 loc=5/2/2/2]
+□ 给定题目　　□ 自拟题目
+
+[P12 section=1 table=2 row=3 cell=1 loc=5/3/1/2]
+所选端
+
+[P13 section=1 table=2 row=3 cell=2 loc=5/3/2/2]
+□ PC 端　　□ 移动端
+
+[P14 section=1 table=2 row=4 cell=1 loc=5/4/1/2]
+后端路径
+
+[P15 section=1 table=2 row=4 cell=2 loc=5/4/2/2]
+□ 全栈　　□ Baas　　□ mock
+
+[P16 section=1 table=2 row=5 cell=1 loc=5/5/1/2]
+AI 编程工具
+
+[P17 section=1 table=2 row=5 cell=2 loc=5/5/2/2]
+<empty/>
+
+[P18 section=1 table=2 row=6 cell=1 loc=5/6/1/2]
+使用大模型
+
+[P19 section=1 table=2 row=6 cell=2 loc=5/6/2/2]
+<empty/>
+
+[P20 section=1 table=2 row=7 cell=1 loc=5/7/1/2]
+发布地址
+
+[P21 section=1 table=2 row=7 cell=2 loc=5/7/2/2]
+<empty/>
+
+[P22 section=1 table=2 row=8 cell=1 loc=5/8/1/2]
+前台页面数量
+
+[P23 section=1 table=2 row=8 cell=2 loc=5/8/2/2 indent=@v1]
+个
+
+[P24 section=1 table=2 row=9 cell=1 loc=5/9/1/2]
+JavaScript效果数量和名称
+
+[P25 section=1 table=2 row=9 cell=2 loc=5/9/2/2 indent=@v1]
+个，包括：
+
+[P26 section=1 table=2 row=10 cell=1 loc=5/10/1/2]
+动画数量
+
+[P27 section=1 table=2 row=10 cell=2 loc=5/10/2/2 indent=@v1]
+处
+
+[P28 section=1 table=2 row=11 cell=1 loc=5/11/1/2]
+前端使用接口数量
+
+[P29 section=1 table=2 row=11 cell=2 loc=5/11/2/2 indent=@v1]
+个
+
+[P30 section=1 table=2 row=12 cell=1 loc=5/12/1/2]
+后台管理实体数量
+
+[P31 section=1 table=2 row=12 cell=2 loc=5/12/2/2 indent=@v1]
+个
+
+[P32 section=1 table=2 row=13 cell=1 loc=5/13/1/2]
+扩展功能或技术
+
+[P33 section=1 table=2 row=13 cell=2 loc=5/13/2/2 indent=@v1]
+<empty/>
+
+[P34 section=1 table=2 row=14 cell=1 loc=5/14/1/2]
+开发起止时间
+
+[P35 section=1 table=2 row=14 cell=2 loc=5/14/2/2]
+2026年　　月　　日　至　　　　2026年　　月　　日
+
+[P36 section=1 loc=6 style="1" spacing={"beforeAutospacing":"1","afterAutospacing":"1"} align=null]
+二、项目实现与发布
+
+[P37 section=1 loc=7 style="Subhead" spacing=@v2]
+2.1　页面截图与说明（一个页面有原图)
+
+[P38 section=1 loc=8 style="Subhead"]
+2.1.1　首页
+
+[P39 section=1 loc=9 spacing=@v3]
+首页原图
+
+[P40 section=1 loc=10 align=null]
+<empty/>
+
+[P41 section=1 loc=11 spacing=@v3]
+首页实现图
+
+[P42 section=1 loc=12 align=null]
+<empty/>
+
+[P43 section=1 loc=13 style="Subhead"]
+2.1.2　栏目 / 列表页
+
+[P44 section=1 loc=14 spacing=@v3]
+栏目 / 列表页实现图
+
+[P45 section=1 loc=15 align=null]
+<empty/>
+
+[P46 section=1 loc=16 style="Subhead"]
+2.1.3　内容 / 详情页
+
+[P47 section=1 loc=17 spacing=@v3]
+内容 / 详情页实现图
+
+[P48 section=1 loc=18 align=null]
+<empty/>
+
+[P49 section=1 loc=19 style="Subhead"]
+2.1.4　个人中心（我的）
+
+[P50 section=1 loc=20 spacing=@v3]
+个人中心（我的）实现图
+
+[P51 section=1 loc=21 align=null]
+<empty/>
+
+[P52 section=1 loc=22 style="Subhead"]
+2.1.5　登录 / 注册页
+
+[P53 section=1 loc=23 spacing=@v3]
+登录 / 注册页实现图
+
+[P54 section=1 loc=24 align=null]
+<empty/>
+
+[P55 section=1 loc=25 style="Subhead"]
+2.1.6　其他页面
+
+[P56 section=1 loc=26 spacing=@v3]
+其他页面实现图（如LLM调用）
+
+[P57 section=1 loc=27 align=null]
+<empty/>
+
+[P58 section=1 loc=28 style="Subhead" spacing=@v2]
+2.2　其他佐证截图
+
+[P59 section=1 loc=29 style="Subhead"]
+2.2.1　项目目录结构
+
+[P60 section=1 loc=30 spacing=@v3]
+项目目录结构截图
+
+[P61 section=1 loc=31 align=null]
+<empty/>
+
+[P62 section=1 loc=32 style="Subhead"]
+2.2.2　提示词记录文件
+
+[P63 section=1 loc=33 spacing=@v3]
+提示词记录文件截图
+
+[P64 section=1 loc=34 align=null]
+<empty/>
+
+[P65 section=1 loc=35 style="Subhead"]
+2.2.3　数据库记录 / 数据文件
+
+[P66 section=1 loc=36 spacing=@v3]
+数据库表与测试数据截图
+
+[P67 section=1 loc=37 align=null]
+<empty/>
+
+[P68 section=1 loc=38 style="Subhead"]
+2.2.4　接口测试
+
+[P69 section=1 loc=39 spacing=@v3]
+接口测试截图
+
+[P70 section=1 loc=40 align=null]
+<empty/>
+
+[P71 section=1 loc=41 style="Subhead"]
+2.2.5　后台管理与仪表盘
+
+[P72 section=1 loc=42 spacing=@v3]
+后台管理 / 仪表盘截图
+
+[P73 section=1 loc=43 align=null]
+<empty/>
+
+[P74 section=1 loc=44 style="Subhead"]
+2.2.6　项目发布(二选一）
+
+[P75 section=1 loc=45 spacing=@v3]
+Git 提交记录截图
+
+[P76 section=1 loc=46 align=null]
+<empty/>
+
+[P77 section=1 loc=47 spacing=@v3]
+发布网址在线访问截图
+
+[P78 section=1 loc=48 align=null]
+<empty/>
+
+[P79 section=1 loc=49 style="Subhead"]
+2.2.7　AI 工具使用过程
+
+[P80 section=1 loc=50 spacing=@v3]
+AI 工具使用截图
+
+[P81 section=1 loc=51 align=null]
+<empty/>
+
+[P82 section=1 loc=52 style="1" align=null]
+三、AI 使用说明与项目总结

@@ -4,7 +4,7 @@
 >
 > 高亚妮｜24001010432｜人工智能学院｜2026-11-27
 
-悦居现在覆盖全国 **36 个城市、148 个区县、925 套示范房源**。每套房源使用一张不同的真实室内图，逐张记录来源与授权口径；前端是可直接演示的全国租房门户，后台是带真实数据的运营工作台，中间由 Spring Boot、MyBatis-Plus、MySQL、Redis、JWT 与 DeepSeek-V4-Flash / Qwen3-Omni 支撑；安卓 APP 复用同一套网页与同一个多模态接口。
+悦居现在覆盖全国 **36 个城市、148 个区县、925 套示范房源**。每套房源使用一张不同的真实室内图，逐张记录来源与授权口径；前端是可直接演示的全国租房门户，后台是带真实数据的运营工作台，中间由 Spring Boot、MyBatis-Plus、MySQL、Redis、JWT 与七牛云 `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp` 支撑；安卓 APP 复用同一套网页与同一个多模态接口。
 
 项目没有使用 Vue / React / jQuery / Bootstrap / Element UI，也没有引用 CDN。页面全部是原生 HTML5 + CSS3 + ES6 多页应用；大模型不是陪聊窗口，而是五个有明确输入、结构化输出、业务落库与审计的功能。
 
@@ -49,14 +49,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 
 ### 安卓 APP
 
-- 安装包：`yueju-android-24001010432.apk`（包名 `com.yueju.app`，版本 `1.1.0`，约 22 MB）。
-- 打开后点右上角“服务器”，模拟器填 `http://10.0.2.2:8080/api`，真机填电脑局域网地址；其余页面与网页一致。
-- 源码、Manifest、图标与手工构建说明：`android/`、`android/BUILD.md`；构建脚本 `scripts/build-apk.ps1`。
+- 安装包：`yueju-android-24001010432.apk`（包名 `com.yueju.app`，版本 `1.3.1`，versionCode 5，约 31 MB）。
+- 打开后点右上角“设置”，模拟器填 `http://10.0.2.2:8080/api`，真机填电脑局域网地址（本机 WLAN 为 `172.20.10.2`）；其余页面与网页一致。
+- 源码、Manifest、图标与手工构建说明：`android/`、`android/BUILD.md`；构建脚本 `scripts/build-apk.ps1`（需用 `pwsh` 运行）。
 
 ### 课程提交包
 
-- `yueju-rental-24001010432.zip`：当前源码包，约 32.8 MB，顶层单一英文目录，包含 22 页前端、后端源码、文档、设计板与 10 张最终截图、安卓源码与构建说明。
-- 已排除 `server/target`、`server/logs`、`server/data`、`server/uploads`、`server/.env`、`android/build`、`android/app/src/main/assets/web`、APK 与候选图库；解压后 `mvn -DskipTests package` 可成功构建。
+- `24001010432-高亚妮.zip`：源码包，约 238 MB，顶层单一英文目录 `yueju-rental/`，包含 22 页前端、后端源码、文档、设计板、安卓源码与构建脚本。
+- 已排除 `.git`、`node_modules`、`server/target`、`server/logs`、`server/data`、`server/uploads`、`server/.env`、`android/app/src/main/assets/web`（由 `scripts/prepare-app-ui.py` 从 `web/` 生成）、APK 与中间截图，解压后 `mvn -DskipTests package` 可成功构建。
 
 ### 演示账号
 
@@ -74,8 +74,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\dev.ps1
 
 ```dotenv
 SILICONFLOW_API_KEY=你的_key
-SILICONFLOW_BASE_URL=https://api.siliconflow.cn/v1/chat/completions
-SILICONFLOW_MODEL=deepseek-ai/DeepSeek-V4-Flash
+SILICONFLOW_BASE_URL=https://api.qnaigc.com/v1/chat/completions
+SILICONFLOW_MODEL=deepseek-v4-flash
+SILICONFLOW_VISION_MODEL=deepseek-v4-flash-vision-exp
 YUEJU_LLM_ENABLED=true
 ```
 
@@ -219,7 +220,7 @@ YUEJU_LLM_ENABLED=true
 | 后端 | Spring Boot 2.6.13（Java 17）、Spring MVC、Bean Validation、MyBatis-Plus 3.5.2、JWT（jjwt）、BCrypt、JdbcTemplate |
 | 数据库 | MySQL 8（默认运行库）；H2 文件库作为零安装备用 |
 | 缓存 | Redis 7，城市列表 / 首页 / 城市详情缓存，键前缀 `yueju:cache:` |
-| 大模型 | SiliconFlow OpenAI 兼容接口；文本 `deepseek-ai/DeepSeek-V4-Flash`；多模态 `Qwen/Qwen3-Omni-30B-A3B-Instruct`，降级 `Qwen/Qwen3-VL-32B-Instruct` |
+| 大模型 | 七牛云 OpenAI 兼容接口（`api.qnaigc.com`）；文本 `deepseek-v4-flash`；多模态 `deepseek-v4-flash-vision-exp`，降级 `deepseek-v4-flash` |
 | 测试 | PowerShell `Invoke-RestMethod`、Playwright Core + 本机 Chrome |
 | 运维 | PowerShell 启动脚本、零依赖 Node 静态服务、日志文件 |
 
@@ -236,12 +237,12 @@ YUEJU_LLM_ENABLED=true
 | 列表 / 详情 | 房源、小区、经纪人、资讯四组列表 + 详情；`houses.html` 自适应网格；详情内容多于列表 |
 | JS 效果 ≥6 | 筛选、分页、收藏、对比、表单校验、弹窗确认、Tab、SSE 报告、Canvas 图表、URL 同步等 14+；见 `docs/JS_EFFECTS.md` |
 | 动画 ≥3 | 导航收缩、Hero 淡入、滚动揭示、骨架微光、后台面板淡入、流式光标；标注时长/缓动 |
-| 真实数据库 / 接口 | MySQL 20 表 + 925 房源/190 小区/120 经纪人/85 资讯/1776 行情/190 POI；79 个 REST 端点；统一 `Result`；见 `docs/API.md` |
+| 真实数据库 / 接口 | MySQL 21 表 + 925 房源/190 小区/120 经纪人/295 资讯/1776 行情/190 POI；84 个 REST 端点；统一 `Result`；见 `docs/24001010432-高亚妮-interface.md` |
 | 登录 / 注册 | JWT + BCrypt + SVG 图形验证码 + 注册自动登录 |
 | 后台 ≥3 实体 CRUD | 房源、租客、分类完整增删改查；小区/经纪人/内容上下架或删除；订单、预约、评价、需求列表/搜索/分页/状态流转；`/admin/**` JWT 拦截 |
 | 图表 | 仪表盘 13 KPI + 2 个 Canvas 图表 + 区域与 AI 用量条形图 + 区域行情表；前台另有小区走势与全市行情 Canvas |
 | LLM 调用 | 五个真实功能，均可运行；提示词、效果、审计齐全 |
-| 开发过程记录 | `docs/PROMPTS.md`（12 条以上）、`docs/API.md`、`docs/DATABASE.md`、`docs/TEST_REPORT.md` |
+| 开发过程记录 | `docs/24001010432-高亚妮-prompt.md`（12 条，含提示词全文与版本）、`docs/24001010432-高亚妮-interface.md`、`docs/24001010432-高亚妮-database.md`、`docs/TEST_REPORT.md` |
 | 项目报告 / 视频 | `docs/REPORT.md`、`docs/VIDEO_SCRIPT.md`（视频需本人配音录制） |
 | 扩展技术 | SSE、RAG、JWT、Canvas、Agent 工具链、序列校正、AI 审计、本地对比存储、多模态看图 |
 | 安卓 APP | 可安装 APK，WebView 复用网页与同一 `/ai/vision/analyze` 接口 |
@@ -250,12 +251,12 @@ YUEJU_LLM_ENABLED=true
 
 ## 7. 文档索引
 
+- [接口文档](docs/24001010432-高亚妮-interface.md)（84 个接口，含真实响应示例）
+- [数据库文档](docs/24001010432-高亚妮-database.md)（21 表、执行顺序、测试数据、JSON 结构）
+- [提示词记录](docs/24001010432-高亚妮-prompt.md)（12 条，含全文与版本）
 - [设计规范](design/DESIGN_SPEC.md)
 - [设计板](design/design-board.html)
-- [接口文档](docs/API.md)
-- [数据库文档](docs/DATABASE.md)
 - [本轮升级验收](docs/FINAL_UPGRADE.md)
-- [提示词记录](docs/PROMPTS.md)
 - [JS 效果与动画](docs/JS_EFFECTS.md)
 - [测试记录](docs/TEST_REPORT.md)
 - [项目报告](docs/REPORT.md)
@@ -279,11 +280,43 @@ YUEJU_LLM_ENABLED=true
 
 ## 9. 已知边界
 
-- 演示视频需要本人出镜或本人语音讲解；仓库提供逐镜脚本与页面顺序，未代录人声。
-- 高德/百度地图未接入，通勤分钟数由本地 POI 与直线距离估算，页面已标注“估算”。
+- 演示视频需要本人出镜或本人语音讲解；仓库提供逐镜脚本（`docs/VIDEO_SCRIPT.md`）与页面顺序，未代录人声。
+- 房源地图已接入高德 JS API 2.0（`web/js/house-map.js`，Key 在 `web/js/config.js`）；周边 POI 的经纬度为演示坐标，距离按直线估算，未接驾车/公交路线规划，页面已标注“估算/示意”。
 - 合同审查为辅助工具，不构成法律意见；正式签约建议咨询执业律师。
-- APK 为课程演示签名，未上架应用商店；本轮已验证构建、签名与 APK 内资源路径，但本机没有 adb / 模拟器，未做真机安装截图。
-- 16 张网络房源图来自公开室内设计页面，仅用于课程演示，版权归原作者；`credits.json` 已记录来源页与作者。其余房源图来自项目内的 Wikimedia Commons 素材，逐张记录许可证。
+- APK 为课程演示签名，未上架应用商店；已在 MuMu 模拟器（1440×2560）安装并跑通首页、找房列表、详情页。
+- 房源图片来自项目内的 Wikimedia Commons 素材与公开室内示意图，逐张记录许可证；`credits.json` 记录来源页与作者。
+
+---
+
+## 10. 提交物清单（附录 B 对照）
+
+| 序号 | 提交物 | 本项目文件 | 状态 |
+| --- | --- | --- | --- |
+| 1 | 源码包 | `24001010432-高亚妮.zip`（238 MB，单层 `yueju-rental/`，无 node_modules/target/.env） | ✅ 已生成 |
+| 2 | 项目说明 + agents.md | 根目录 `README.md`、`agents.md` | ✅ |
+| 3 | 提示词记录（≥10 条） | `docs/24001010432-高亚妮-prompt.md`（12 条，含时间/全文/模型/产出与修改） | ✅ |
+| 4 | 接口文档 | `docs/24001010432-高亚妮-interface.md`（84 个接口，全部带真实响应示例） | ✅ |
+| 5 | 数据库文档 | `docs/24001010432-高亚妮-database.md`（21 表、执行顺序、每表测试数据、JSON 结构） | ✅ |
+| 6 | 数据库导出 | `docs/24001010432-高亚妮.sql`（MySQL 全量导出）、`docs/24001010432-高亚妮.json`（同结构 JSON） | ✅ |
+| 7 | 演示视频 | `docs/VIDEO_SCRIPT.md` 逐镜脚本；成片需本人录制旁白（1–3 分钟） | ⚠️ 待录制 |
+| 8 | 项目报告 | `E:\hight  page\大作业报告\24001010432-高亚妮.docx` 与同名 PDF（62 页 / 66 图） | ✅ |
+| 9 | 发布链接 | Gitee `https://gitee.com/gaoyanigikx/yueju-rental-0432-gyn`、GitHub `https://github.com/gynyani/yueju-rental-gaoyani0432` | ✅ |
+
+> 仓库名按课程“姓名全拼 + 学号后 4 位”建议应为 `gaoyani0432`；Gitee 远端已是 `yueju-rental-gaoyani0432` 的重定向地址，报告与 README 中统一写作该地址，如需完全合规可在 Gitee 仓库设置里改名，历史提交不受影响。
+
+## 11. 防扣分自查（附录 A 对照）
+
+| 常见错误 | 本项目自查结果 |
+| --- | --- |
+| 提交 node_modules | 项目无 node 依赖，`scripts/serve.mjs` 是零依赖静态服务；zip 打包脚本额外排除依赖与构建产物 |
+| 使用 CDN、Vue、jQuery 等 | 全部原生 HTML/CSS/ES6，无任何 CDN 外链；`grep` 可验证页面只有本地 `css/`、`js/` 引用 |
+| 详情页未用 URL 传参 | `house.html?id=`、`community.html?id=`、`agent.html?id=`、`article.html?id=` 均从 `location.search` 取 id 再请求接口 |
+| 图表数据写死 | 仪表盘 KPI 来自 `/admin/overview`，行情 Canvas 来自 `/portal/market`，小区走势来自小区接口；报告 2.2.4 附 Network 面板截图 |
+| 未登录可直接进入后台 | `/admin/**` 由 `AuthInterceptor` 校验 JWT + role=admin，未登录访问 `admin.html` 会被跳回登录页 |
+| 用带文字截图充当页面图片 | 报告 2.1 章每页均给出“设计稿原图 + 真实项目截图”成对呈现，佐证图全部来自浏览器实测 |
+| 提示词记录不足 10 条 | 12 条，第一人称时间线，含提示词全文与版本号 |
+| 中文文件名或目录名 | 代码目录、页面、资源全部英文短名；仅提交物文件按“学号-姓名”中文要求命名 |
+| 缺少 agents.md | 根目录 `agents.md` 已建立并持续更新 |
 
 ---
 

@@ -1,0 +1,1841 @@
+{
+  "health": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "status": "UP",
+      "service": "yueju-rental-server",
+      "time": "2026-12-07T14:21:11.340548900"
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "home": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "featured": [
+        {
+          "id": 1261,
+          "typeId": 1,
+          "typeName": "整租",
+          "communityId": 6,
+          "communityName": "老虎滩碧浪园",
+          "agentId": 6,
+          "agentName": "赵欣然",
+          "title": "老虎滩碧浪园·拎包入住 一室一厅 2,130 元/月",
+          "subtitle": "支持视频看房，图片为 AI 示意",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "中山区",
+          "street": "老虎滩碧浪园",
+          "address": "中山区老虎滩碧浪园 6号楼"
+        },
+        {
+          "id": 1260,
+          "typeId": 2,
+          "typeName": "合租",
+          "communityId": 5,
+          "communityName": "桃源里",
+          "agentId": 5,
+          "agentName": "陈思远",
+          "title": "桃源里·南北通透 合租主卧 1,460 元/月",
+          "subtitle": "房东直租，可预约看房",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "中山区",
+          "street": "桃源里",
+          "address": "中山区桃源里 5号楼"
+        }
+      ],
+      "districts": [
+        {
+          "name": "沙河口区",
+          "count": 8,
+          "avgRent": 2468
+        },
+        {
+          "name": "甘井子区",
+          "count": 8,
+          "avgRent": 2344
+        }
+      ],
+      "stats": {
+        "onlineHouses": 50,
+        "districts": 8,
+        "avgRent": 2432,
+        "favorites": 55,
+        "cityCount": 36,
+        "communities": 50,
+        "agents": 50,
+        "articles": 50,
+        "aiFeatures": 5
+      },
+      "types": [
+        {
+          "id": 1,
+          "typeName": "整租",
+          "remark": "独立成套住宅，适合长期稳定居住",
+          "houseCount": 666
+        },
+        {
+          "id": 2,
+          "typeName": "合租",
+          "remark": "共享公共区域，性价比优先",
+          "houseCount": 185
+        }
+      ],
+      "city": {
+        "id": 1,
+        "code": "dalian",
+        "name": "大连",
+        "pinyin": "dalian",
+        "province": "辽宁省",
+        "region": "东北",
+        "tier": "二线",
+        "lat": 38.914,
+        "lng": 121.6147,
+        "districts": "中山区,西岗区,沙河口区,甘井子区,高新园区,金州区,旅顺口区,普兰店区",
+        "hot": 1,
+        "coverImg": "assets/images/cities-final/dalian.jpg",
+        "intro": "山海之间的老牌宜居城市，软件园与东港两头发力，主城区通勤半径不大。",
+        "status": 1
+      },
+      "banners": [
+        {
+          "id": 1,
+          "title": "海景精选好房",
+          "subtitle": "一线海景与近海房源，采光通透，周末也能看海",
+          "imageUrl": "assets/images/hero-dalian.jpg",
+          "linkUrl": "houses.html?tag=海景",
+          "cityCode": "",
+          "sort": 1,
+          "status": 1,
+          "createTime": "2026-11-25T09:00:00"
+        },
+        {
+          "id": 2,
+          "title": "地铁通勤好房",
+          "subtitle": "近地铁与商圈，上下班少换乘，生活配套成熟",
+          "imageUrl": "assets/images/district-xinghai.jpg",
+          "linkUrl": "houses.html?metro=地铁",
+          "cityCode": "",
+          "sort": 2,
+          "status": 1,
+          "createTime": "2026-11-25T09:05:00"
+        }
+      ],
+      "cities": [
+        {
+          "id": 1,
+          "code": "dalian",
+          "name": "大连",
+          "pinyin": "dalian",
+          "province": "辽宁省",
+          "region": "东北",
+          "tier": "二线",
+          "lat": 38.914,
+          "lng": 121.6147,
+          "districts": "中山区,西岗区,沙河口区,甘井子区,高新园区,金州区,旅顺口区,普兰店区",
+          "hot": 1,
+          "coverImg": "assets/images/cities-final/dalian.jpg",
+          "intro": "山海之间的老牌宜居城市，软件园与东港两头发力，主城区通勤半径不大。",
+          "status": 1
+        },
+        {
+          "id": 2,
+          "code": "beijing",
+          "name": "北京",
+          "pinyin": "beijing",
+          "province": "北京市",
+          "region": "华北",
+          "tier": "一线",
+          "lat": 39.9042,
+          "lng": 116.4074,
+          "districts": "朝阳区,海淀区,丰台区,通州区",
+          "hot": 1,
+          "coverImg": "assets/images/cities-final/beijing.jpg",
+          "intro": "就业密度最高，租房选择按通勤圈分层：国贸、望京、中关村、通州各有一套价格逻辑。",
+          "status": 1
+        }
+      ],
+      "communities": [
+        {
+          "id": 32,
+          "name": "东软青年社区",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "高新园区",
+          "area": "软件园",
+          "address": "大连市高新园区软件园 41 号",
+          "buildYear": 2020,
+          "buildingCount": 5,
+          "householdCount": 700,
+          "greenRate": 33.0,
+          "parkingRate": 61.0,
+          "propertyFee": 2.8,
+          "developer": "高新园区城市建设集团"
+        },
+        {
+          "id": 34,
+          "name": "高新万达华府",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "高新园区",
+          "area": "万达",
+          "address": "大连市高新园区万达 43 号",
+          "buildYear": 2016,
+          "buildingCount": 7,
+          "householdCount": 900,
+          "greenRate": 39.0,
+          "parkingRate": 73.0,
+          "propertyFee": 3.6,
+          "developer": "高新园区城市建设集团"
+        }
+      ],
+      "articles": [
+        {
+          "id": 50,
+          "title": "从看房到入住：7 步清单与 12 个要问清的问题",
+          "category": "租房指南",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "coverImg": "assets/images/listings/cover-0013.jpg",
+          "summary": "把一次完整的租房拆成 7 步，附上 12 个必须当面问清的问题，照着做能少踩很多坑。",
+          "content": "第 1 步，定预算与通勤上限；第 2 步，在平台上按区域、租金、户型筛选并收藏；第 3 步，预约看房，一次安排 2-3 套同板块房源；第 4 步，现场核对面积、采光、隔音与家电。\n\n第 5 步，谈价格与押付方式，确认物业费、取暖费、网络与保…",
+          "author": "悦居研究院",
+          "views": 196,
+          "tags": "租房,流程,合同,清单",
+          "publishTime": "2026-10-26",
+          "status": 1,
+          "createTime": "2026-11-27T13:21:10"
+        },
+        {
+          "id": 49,
+          "title": "大连 8 个区域租金梯度：一张表看懂住哪儿更划算",
+          "category": "市场行情",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "coverImg": "assets/images/listings/cover-0012.jpg",
+          "summary": "把中山、西岗、沙河口、甘井子、高新、金州、旅顺与开发区放在同一张租金坐标里比较。",
+          "content": "按 2026 年 11 月的在租样本，大连住宅租金大致呈“高新与中山高、甘井子与金州低”的梯度。高新园区套均约 2900 元，中山区约 3200 元，沙河口区约 3000 元，西岗区约 2800 元，甘井子区约 2300 元，开发区约 19…",
+          "author": "悦居研究院",
+          "views": 1056,
+          "tags": "区域,租金,对比,行情",
+          "publishTime": "2026-10-23",
+          "status": 1,
+          "createTime": "2026-11-27T13:21:10"
+        }
+      ],
+      "marketTop": [
+        {
+          "name": "高新园区",
+          "avgPrice": 14674,
+          "rentAvg": 2844,
+          "listing": 525,
+          "rentChange": -3,
+          "trend": [
+            {
+              "month": "2025-12",
+              "price": 14885,
+              "rent": 2942,
+              "listing": 480
+            },
+            {
+              "month": "2026-01",
+              "price": 14926,
+              "rent": 2956,
+              "listing": 525
+            }
+          ]
+        },
+        {
+          "name": "中山区",
+          "avgPrice": 13569,
+          "rentAvg": 3212,
+          "listing": 305,
+          "rentChange": 2,
+          "trend": [
+            {
+              "month": "2025-12",
+              "price": 13332,
+              "rent": 3146,
+              "listing": 260
+            },
+            {
+              "month": "2026-01",
+              "price": 13435,
+              "rent": 3189,
+              "listing": 305
+            }
+          ]
+        }
+      ],
+      "market": {
+        "avgPrice": 11031,
+        "rentAvg": 2408,
+        "month": "2026-11",
+        "onlineHouses": 50,
+        "communities": 50,
+        "cityCode": "dalian"
+      },
+      "cache": "MISS"
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "cities": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "cities": [
+        {
+          "id": 1,
+          "code": "dalian",
+          "name": "大连",
+          "pinyin": "dalian",
+          "province": "辽宁省",
+          "region": "东北",
+          "tier": "二线",
+          "lat": 38.914,
+          "lng": 121.6147,
+          "districts": "中山区,西岗区,沙河口区,甘井子区,高新园区,金州区,旅顺口区,普兰店区",
+          "hot": 1,
+          "coverImg": "assets/images/cities-final/dalian.jpg",
+          "intro": "山海之间的老牌宜居城市，软件园与东港两头发力，主城区通勤半径不大。",
+          "status": 1
+        },
+        {
+          "id": 2,
+          "code": "beijing",
+          "name": "北京",
+          "pinyin": "beijing",
+          "province": "北京市",
+          "region": "华北",
+          "tier": "一线",
+          "lat": 39.9042,
+          "lng": 116.4074,
+          "districts": "朝阳区,海淀区,丰台区,通州区",
+          "hot": 1,
+          "coverImg": "assets/images/cities-final/beijing.jpg",
+          "intro": "就业密度最高，租房选择按通勤圈分层：国贸、望京、中关村、通州各有一套价格逻辑。",
+          "status": 1
+        }
+      ],
+      "hot": [
+        {
+          "id": 1,
+          "code": "dalian",
+          "name": "大连",
+          "pinyin": "dalian",
+          "province": "辽宁省",
+          "region": "东北",
+          "tier": "二线",
+          "lat": 38.914,
+          "lng": 121.6147,
+          "districts": "中山区,西岗区,沙河口区,甘井子区,高新园区,金州区,旅顺口区,普兰店区",
+          "hot": 1,
+          "coverImg": "assets/images/cities-final/dalian.jpg",
+          "intro": "山海之间的老牌宜居城市，软件园与东港两头发力，主城区通勤半径不大。",
+          "status": 1
+        },
+        {
+          "id": 2,
+          "code": "beijing",
+          "name": "北京",
+          "pinyin": "beijing",
+          "province": "北京市",
+          "region": "华北",
+          "tier": "一线",
+          "lat": 39.9042,
+          "lng": 116.4074,
+          "districts": "朝阳区,海淀区,丰台区,通州区",
+          "hot": 1,
+          "coverImg": "assets/images/cities-final/beijing.jpg",
+          "intro": "就业密度最高，租房选择按通勤圈分层：国贸、望京、中关村、通州各有一套价格逻辑。",
+          "status": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "华北",
+          "cities": [
+            {
+              "id": 2,
+              "code": "beijing",
+              "name": "北京",
+              "pinyin": "beijing",
+              "province": "北京市",
+              "region": "华北",
+              "tier": "一线",
+              "lat": 39.9042,
+              "lng": 116.4074,
+              "districts": "朝阳区,海淀区,丰台区,通州区",
+              "hot": 1,
+              "coverImg": "assets/images/cities-final/beijing.jpg",
+              "intro": "就业密度最高，租房选择按通勤圈分层：国贸、望京、中关村、通州各有一套价格逻辑。",
+              "status": 1
+            },
+            {
+              "id": 15,
+              "code": "tianjin",
+              "name": "天津",
+              "pinyin": "tianjin",
+              "province": "天津市",
+              "region": "华北",
+              "tier": "新一线",
+              "lat": 39.0842,
+              "lng": 117.2009,
+              "districts": "南开区,河西区,河北区,红桥区",
+              "hot": 0,
+              "coverImg": "assets/images/cities-final/tianjin.jpg",
+              "intro": "老城租住性价比高，河西与南开的教育、医疗资源集中。",
+              "status": 1
+            }
+          ]
+        },
+        {
+          "name": "东北",
+          "cities": [
+            {
+              "id": 1,
+              "code": "dalian",
+              "name": "大连",
+              "pinyin": "dalian",
+              "province": "辽宁省",
+              "region": "东北",
+              "tier": "二线",
+              "lat": 38.914,
+              "lng": 121.6147,
+              "districts": "中山区,西岗区,沙河口区,甘井子区,高新园区,金州区,旅顺口区,普兰店区",
+              "hot": 1,
+              "coverImg": "assets/images/cities-final/dalian.jpg",
+              "intro": "山海之间的老牌宜居城市，软件园与东港两头发力，主城区通勤半径不大。",
+              "status": 1
+            },
+            {
+              "id": 18,
+              "code": "shenyang",
+              "name": "沈阳",
+              "pinyin": "shenyang",
+              "province": "辽宁省",
+              "region": "东北",
+              "tier": "二线",
+              "lat": 41.8057,
+              "lng": 123.4315,
+              "districts": "和平区,沈河区,铁西区,大东区",
+              "hot": 0,
+              "coverImg": "assets/images/cities-final/shenyang.jpg",
+              "intro": "老工业城市，主城区配套成熟，租金在省会中偏低。",
+              "status": 1
+            }
+          ]
+        }
+      ],
+      "total": 36,
+      "totalHouses": 925
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "city": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "city": {
+        "id": 1,
+        "code": "dalian",
+        "name": "大连",
+        "pinyin": "dalian",
+        "province": "辽宁省",
+        "region": "东北",
+        "tier": "二线",
+        "lat": 38.914,
+        "lng": 121.6147,
+        "districts": "中山区,西岗区,沙河口区,甘井子区,高新园区,金州区,旅顺口区,普兰店区",
+        "hot": 1,
+        "coverImg": "assets/images/cities-final/dalian.jpg",
+        "intro": "山海之间的老牌宜居城市，软件园与东港两头发力，主城区通勤半径不大。",
+        "status": 1
+      },
+      "districts": [
+        {
+          "name": "高新园区",
+          "houseCount": 8,
+          "rentAvg": 2628,
+          "minRent": 1350
+        },
+        {
+          "name": "沙河口区",
+          "houseCount": 8,
+          "rentAvg": 2467,
+          "minRent": 1270
+        }
+      ],
+      "houses": [
+        {
+          "id": 1261,
+          "typeId": 1,
+          "typeName": "整租",
+          "communityId": 6,
+          "communityName": "老虎滩碧浪园",
+          "agentId": 6,
+          "agentName": "赵欣然",
+          "title": "老虎滩碧浪园·拎包入住 一室一厅 2,130 元/月",
+          "subtitle": "支持视频看房，图片为 AI 示意",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "中山区",
+          "street": "老虎滩碧浪园",
+          "address": "中山区老虎滩碧浪园 6号楼"
+        },
+        {
+          "id": 1260,
+          "typeId": 2,
+          "typeName": "合租",
+          "communityId": 5,
+          "communityName": "桃源里",
+          "agentId": 5,
+          "agentName": "陈思远",
+          "title": "桃源里·南北通透 合租主卧 1,460 元/月",
+          "subtitle": "房东直租，可预约看房",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "中山区",
+          "street": "桃源里",
+          "address": "中山区桃源里 5号楼"
+        }
+      ],
+      "communities": [
+        {
+          "id": 32,
+          "name": "东软青年社区",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "高新园区",
+          "area": "软件园",
+          "address": "大连市高新园区软件园 41 号",
+          "buildYear": 2020,
+          "buildingCount": 5,
+          "householdCount": 700,
+          "greenRate": 33.0,
+          "parkingRate": 61.0,
+          "propertyFee": 2.8,
+          "developer": "高新园区城市建设集团"
+        },
+        {
+          "id": 34,
+          "name": "高新万达华府",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "高新园区",
+          "area": "万达",
+          "address": "大连市高新园区万达 43 号",
+          "buildYear": 2016,
+          "buildingCount": 7,
+          "householdCount": 900,
+          "greenRate": 39.0,
+          "parkingRate": 73.0,
+          "propertyFee": 3.6,
+          "developer": "高新园区城市建设集团"
+        }
+      ],
+      "agents": [
+        {
+          "id": 30,
+          "name": "曾晶",
+          "phone": "13810229651",
+          "agency": "悦居合作·金州区安居房产",
+          "title": "金牌经纪人",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "金州区",
+          "years": 9,
+          "deals": 398,
+          "rating": 5.0,
+          "tags": "金州老城熟悉,地铁盘,长租客户",
+          "intro": "从业 9 年，主做金州区金州老城一带，累计成交 398 单，评分 5.0。看房前会先把费用、楼层与通勤说清楚，不靠“先看再说”促成。",
+          "status": 1
+        },
+        {
+          "id": 20,
+          "name": "郭强",
+          "phone": "13810150461",
+          "agency": "悦居自营·华南广场站店",
+          "title": "金牌经纪人",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "甘井子区",
+          "years": 9,
+          "deals": 388,
+          "rating": 5.0,
+          "tags": "华南熟悉,地铁盘,长租客户",
+          "intro": "从业 9 年，主做甘井子区华南一带，累计成交 388 单，评分 5.0。看房前会先把费用、楼层与通勤说清楚，不靠“先看再说”促成。",
+          "status": 1
+        }
+      ],
+      "articles": [
+        {
+          "id": 50,
+          "title": "从看房到入住：7 步清单与 12 个要问清的问题",
+          "category": "租房指南",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "coverImg": "assets/images/listings/cover-0013.jpg",
+          "summary": "把一次完整的租房拆成 7 步，附上 12 个必须当面问清的问题，照着做能少踩很多坑。",
+          "content": "第 1 步，定预算与通勤上限；第 2 步，在平台上按区域、租金、户型筛选并收藏；第 3 步，预约看房，一次安排 2-3 套同板块房源；第 4 步，现场核对面积、采光、隔音与家电。\n\n第 5 步，谈价格与押付方式，确认物业费、取暖费、网络与保…",
+          "author": "悦居研究院",
+          "views": 196,
+          "tags": "租房,流程,合同,清单",
+          "publishTime": "2026-10-26",
+          "status": 1,
+          "createTime": "2026-11-27T13:21:10"
+        },
+        {
+          "id": 49,
+          "title": "大连 8 个区域租金梯度：一张表看懂住哪儿更划算",
+          "category": "市场行情",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "coverImg": "assets/images/listings/cover-0012.jpg",
+          "summary": "把中山、西岗、沙河口、甘井子、高新、金州、旅顺与开发区放在同一张租金坐标里比较。",
+          "content": "按 2026 年 11 月的在租样本，大连住宅租金大致呈“高新与中山高、甘井子与金州低”的梯度。高新园区套均约 2900 元，中山区约 3200 元，沙河口区约 3000 元，西岗区约 2800 元，甘井子区约 2300 元，开发区约 19…",
+          "author": "悦居研究院",
+          "views": 1056,
+          "tags": "区域,租金,对比,行情",
+          "publishTime": "2026-10-23",
+          "status": 1,
+          "createTime": "2026-11-27T13:21:10"
+        }
+      ],
+      "market": {
+        "months": [
+          {
+            "month": "2025-12",
+            "price": 10995,
+            "rent": 2423,
+            "listing": 3620
+          },
+          {
+            "month": "2026-01",
+            "price": 11044,
+            "rent": 2442,
+            "listing": 3980
+          }
+        ],
+        "districts": [
+          {
+            "name": "高新园区",
+            "avgPrice": 14674,
+            "rentAvg": 2844,
+            "listing": 525,
+            "rentChange": -3,
+            "trend": [
+              {
+                "month": "2025-12",
+                "price": 14885,
+                "rent": 2942,
+                "listing": 480
+              },
+              {
+                "month": "2026-01",
+                "price": 14926,
+                "rent": 2956,
+                "listing": 525
+              }
+            ]
+          },
+          {
+            "name": "中山区",
+            "avgPrice": 13569,
+            "rentAvg": 3212,
+            "listing": 305,
+            "rentChange": 2,
+            "trend": [
+              {
+                "month": "2025-12",
+                "price": 13332,
+                "rent": 3146,
+                "listing": 260
+              },
+              {
+                "month": "2026-01",
+                "price": 13435,
+                "rent": 3189,
+                "listing": 305
+              }
+            ]
+          }
+        ],
+        "city": {
+          "avgPrice": 11031,
+          "rentAvg": 2408,
+          "month": "2026-11",
+          "onlineHouses": 50,
+          "communities": 50,
+          "cityCode": "dalian"
+        }
+      }
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "houses": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "total": 50,
+      "pageNum": 1,
+      "pageSize": 9,
+      "pages": 6,
+      "list": [
+        {
+          "id": 1261,
+          "typeId": 1,
+          "typeName": "整租",
+          "communityId": 6,
+          "communityName": "老虎滩碧浪园",
+          "agentId": 6,
+          "agentName": "赵欣然",
+          "title": "老虎滩碧浪园·拎包入住 一室一厅 2,130 元/月",
+          "subtitle": "支持视频看房，图片为 AI 示意",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "中山区",
+          "street": "老虎滩碧浪园",
+          "address": "中山区老虎滩碧浪园 6号楼"
+        },
+        {
+          "id": 1260,
+          "typeId": 2,
+          "typeName": "合租",
+          "communityId": 5,
+          "communityName": "桃源里",
+          "agentId": 5,
+          "agentName": "陈思远",
+          "title": "桃源里·南北通透 合租主卧 1,460 元/月",
+          "subtitle": "房东直租，可预约看房",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "中山区",
+          "street": "桃源里",
+          "address": "中山区桃源里 5号楼"
+        }
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "house": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "house": {
+        "id": 1261,
+        "typeId": 1,
+        "typeName": "整租",
+        "communityId": 6,
+        "communityName": "老虎滩碧浪园",
+        "agentId": 6,
+        "agentName": "赵欣然",
+        "title": "老虎滩碧浪园·拎包入住 一室一厅 2,130 元/月",
+        "subtitle": "支持视频看房，图片为 AI 示意",
+        "cityCode": "dalian",
+        "cityName": "大连",
+        "district": "中山区",
+        "street": "老虎滩碧浪园",
+        "address": "中山区老虎滩碧浪园 6号楼"
+      },
+      "comments": [
+        {
+          "id": 234,
+          "userId": 1,
+          "houseId": 1261,
+          "nickname": "张小满",
+          "houseTitle": null,
+          "content": "签约前把水电燃气读数拍下来了，交接比较顺利。周边早餐店多，早上出门不用绕路。",
+          "score": 5,
+          "isShow": 1,
+          "createTime": "2026-12-03T04:59:22"
+        }
+      ],
+      "avgScore": 5.0,
+      "favorite": false,
+      "similar": [
+        {
+          "id": 1256,
+          "typeId": 3,
+          "typeName": "公寓",
+          "communityId": 1,
+          "communityName": "东港印象",
+          "agentId": 1,
+          "agentName": "王海涛",
+          "title": "东港印象·南北通透 一室一厅 2,300 元/月",
+          "subtitle": "房东直租，可预约看房",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "中山区",
+          "street": "东港印象",
+          "address": "中山区东港印象 1号楼"
+        },
+        {
+          "id": 1257,
+          "typeId": 1,
+          "typeName": "整租",
+          "communityId": 2,
+          "communityName": "青云林海",
+          "agentId": 2,
+          "agentName": "李萌",
+          "title": "青云林海·拎包入住 两室一厅 2,600 元/月",
+          "subtitle": "支持视频看房，图片为 AI 示意",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "中山区",
+          "street": "青云林海",
+          "address": "中山区青云林海 2号楼"
+        }
+      ],
+      "prev": {
+        "id": 1260,
+        "typeId": 2,
+        "typeName": "合租",
+        "communityId": 5,
+        "communityName": "桃源里",
+        "agentId": 5,
+        "agentName": "陈思远",
+        "title": "桃源里·南北通透 合租主卧 1,460 元/月",
+        "subtitle": "房东直租，可预约看房",
+        "cityCode": "dalian",
+        "cityName": "大连",
+        "district": "中山区",
+        "street": "桃源里",
+        "address": "中山区桃源里 5号楼"
+      },
+      "next": {
+        "id": 1262,
+        "typeId": 1,
+        "typeName": "整租",
+        "communityId": 7,
+        "communityName": "人民广场壹号",
+        "agentId": 7,
+        "agentName": "孙浩",
+        "title": "人民广场壹号·南北通透 两室一厅 2,440 元/月",
+        "subtitle": "房东直租，可预约看房",
+        "cityCode": "dalian",
+        "cityName": "大连",
+        "district": "西岗区",
+        "street": "人民广场壹号",
+        "address": "西岗区人民广场壹号 7号楼"
+      },
+      "gallery": [
+        "assets/images/listings/cover-0006.jpg",
+        "assets/images/details/bedroom/bedroom-002.jpg"
+      ],
+      "community": {
+        "id": 6,
+        "name": "老虎滩碧浪园",
+        "cityCode": "dalian",
+        "cityName": "大连",
+        "district": "中山区",
+        "area": "老虎滩",
+        "address": "大连市中山区老虎滩 15 号",
+        "buildYear": 2002,
+        "buildingCount": 8,
+        "householdCount": 720,
+        "greenRate": 30.0,
+        "parkingRate": 85.0,
+        "propertyFee": 2.4,
+        "developer": "中山区城市建设集团"
+      },
+      "agent": {
+        "id": 6,
+        "name": "赵欣然",
+        "phone": "13810039595",
+        "agency": "悦居自营·金州站店",
+        "title": "资深租赁顾问",
+        "cityCode": "dalian",
+        "cityName": "大连",
+        "district": "金州区",
+        "years": 7,
+        "deals": 230,
+        "rating": 4.6,
+        "tags": "金州老城熟悉,地铁盘,长租客户",
+        "intro": "从业 7 年，主做金州区金州老城一带，累计成交 230 单，评分 4.6。看房前会先把费用、楼层与通勤说清楚，不靠“先看再说”促成。",
+        "status": 1
+      },
+      "nearby": {
+        "交通": [
+          {
+            "name": "大连站",
+            "type": "交通",
+            "remark": "青泥洼桥商圈",
+            "distance": 2.1,
+            "lat": 38.925,
+            "lng": 121.625
+          },
+          {
+            "name": "青泥洼桥地铁站",
+            "type": "交通",
+            "remark": "2 号线与商圈换乘",
+            "distance": 2.8,
+            "lat": 38.916,
+            "lng": 121.632
+          }
+        ],
+        "商圈": [
+          {
+            "name": "青泥洼桥",
+            "type": "商圈",
+            "remark": "大连传统商业中心",
+            "distance": 2.8,
+            "lat": 38.916,
+            "lng": 121.632
+          },
+          {
+            "name": "东港商务区",
+            "type": "商圈",
+            "remark": "音乐喷泉、威尼斯水城",
+            "distance": 5.1,
+            "lat": 38.925,
+            "lng": 121.66
+          }
+        ],
+        "地标": [
+          {
+            "name": "中山广场",
+            "type": "地标",
+            "remark": "老城金融与历史建筑群",
+            "distance": 3.1,
+            "lat": 38.918,
+            "lng": 121.636
+          },
+          {
+            "name": "东港音乐喷泉",
+            "type": "地标",
+            "remark": "东港晚间人流集中",
+            "distance": 5.4,
+            "lat": 38.923,
+            "lng": 121.663
+          }
+        ],
+        "景区": [
+          {
+            "name": "老虎滩海洋公园",
+            "type": "景区",
+            "remark": "滨海路东段",
+            "distance": 8.9,
+            "lat": 38.866,
+            "lng": 121.672
+          }
+        ]
+      }
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "comments": {
+    "code": 200,
+    "message": "操作成功",
+    "data": [
+      {
+        "id": 234,
+        "userId": 1,
+        "houseId": 1261,
+        "nickname": "张小满",
+        "houseTitle": null,
+        "content": "签约前把水电燃气读数拍下来了，交接比较顺利。周边早餐店多，早上出门不用绕路。",
+        "score": 5,
+        "isShow": 1,
+        "createTime": "2026-12-03T04:59:22"
+      }
+    ],
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "meta": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "city": {
+        "id": 1,
+        "code": "dalian",
+        "name": "大连",
+        "pinyin": "dalian",
+        "province": "辽宁省",
+        "region": "东北",
+        "tier": "二线",
+        "lat": 38.914,
+        "lng": 121.6147,
+        "districts": "中山区,西岗区,沙河口区,甘井子区,高新园区,金州区,旅顺口区,普兰店区",
+        "hot": 1,
+        "coverImg": "assets/images/cities-final/dalian.jpg",
+        "intro": "山海之间的老牌宜居城市，软件园与东港两头发力，主城区通勤半径不大。",
+        "status": 1
+      },
+      "districts": [
+        {
+          "name": "高新园区",
+          "houseCount": 8,
+          "rentAvg": 2628,
+          "minRent": 1350
+        },
+        {
+          "name": "沙河口区",
+          "houseCount": 8,
+          "rentAvg": 2467,
+          "minRent": 1270
+        }
+      ],
+      "types": [
+        {
+          "id": 1,
+          "typeName": "整租",
+          "remark": "独立成套住宅，适合长期稳定居住",
+          "houseCount": 666
+        },
+        {
+          "id": 2,
+          "typeName": "合租",
+          "remark": "共享公共区域，性价比优先",
+          "houseCount": 185
+        }
+      ],
+      "filters": {
+        "orientations": [
+          "南",
+          "南北"
+        ],
+        "decorations": [
+          "精装",
+          "简装"
+        ],
+        "tags": [
+          "近地铁",
+          "可开火"
+        ],
+        "rent": {
+          "min": 1160,
+          "max": 3820
+        }
+      }
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "banners": {
+    "code": 200,
+    "message": "操作成功",
+    "data": [
+      {
+        "id": 1,
+        "title": "海景精选好房",
+        "subtitle": "一线海景与近海房源，采光通透，周末也能看海",
+        "imageUrl": "assets/images/hero-dalian.jpg",
+        "linkUrl": "houses.html?tag=海景",
+        "cityCode": "",
+        "sort": 1,
+        "status": 1,
+        "createTime": "2026-11-25T09:00:00"
+      },
+      {
+        "id": 2,
+        "title": "地铁通勤好房",
+        "subtitle": "近地铁与商圈，上下班少换乘，生活配套成熟",
+        "imageUrl": "assets/images/district-xinghai.jpg",
+        "linkUrl": "houses.html?metro=地铁",
+        "cityCode": "",
+        "sort": 2,
+        "status": 1,
+        "createTime": "2026-11-25T09:05:00"
+      }
+    ],
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "communities": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "total": 50,
+      "pageNum": 1,
+      "pageSize": 12,
+      "pages": 5,
+      "list": [
+        {
+          "id": 32,
+          "name": "东软青年社区",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "高新园区",
+          "area": "软件园",
+          "address": "大连市高新园区软件园 41 号",
+          "buildYear": 2020,
+          "buildingCount": 5,
+          "householdCount": 700,
+          "greenRate": 33.0,
+          "parkingRate": 61.0,
+          "propertyFee": 2.8,
+          "developer": "高新园区城市建设集团"
+        },
+        {
+          "id": 34,
+          "name": "高新万达华府",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "高新园区",
+          "area": "万达",
+          "address": "大连市高新园区万达 43 号",
+          "buildYear": 2016,
+          "buildingCount": 7,
+          "householdCount": 900,
+          "greenRate": 39.0,
+          "parkingRate": 73.0,
+          "propertyFee": 3.6,
+          "developer": "高新园区城市建设集团"
+        }
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "agents": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "total": 50,
+      "pageNum": 1,
+      "pageSize": 12,
+      "pages": 5,
+      "list": [
+        {
+          "id": 30,
+          "name": "曾晶",
+          "phone": "13810229651",
+          "agency": "悦居合作·金州区安居房产",
+          "title": "金牌经纪人",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "金州区",
+          "years": 9,
+          "deals": 398,
+          "rating": 5.0,
+          "tags": "金州老城熟悉,地铁盘,长租客户",
+          "intro": "从业 9 年，主做金州区金州老城一带，累计成交 398 单，评分 5.0。看房前会先把费用、楼层与通勤说清楚，不靠“先看再说”促成。",
+          "status": 1
+        },
+        {
+          "id": 20,
+          "name": "郭强",
+          "phone": "13810150461",
+          "agency": "悦居自营·华南广场站店",
+          "title": "金牌经纪人",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "甘井子区",
+          "years": 9,
+          "deals": 388,
+          "rating": 5.0,
+          "tags": "华南熟悉,地铁盘,长租客户",
+          "intro": "从业 9 年，主做甘井子区华南一带，累计成交 388 单，评分 5.0。看房前会先把费用、楼层与通勤说清楚，不靠“先看再说”促成。",
+          "status": 1
+        }
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "articles": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "total": 50,
+      "pageNum": 1,
+      "pageSize": 10,
+      "pages": 5,
+      "list": [
+        {
+          "id": 50,
+          "title": "从看房到入住：7 步清单与 12 个要问清的问题",
+          "category": "租房指南",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "coverImg": "assets/images/listings/cover-0013.jpg",
+          "summary": "把一次完整的租房拆成 7 步，附上 12 个必须当面问清的问题，照着做能少踩很多坑。",
+          "content": "第 1 步，定预算与通勤上限；第 2 步，在平台上按区域、租金、户型筛选并收藏；第 3 步，预约看房，一次安排 2-3 套同板块房源；第 4 步，现场核对面积、采光、隔音与家电。\n\n第 5 步，谈价格与押付方式，确认物业费、取暖费、网络与保…",
+          "author": "悦居研究院",
+          "views": 196,
+          "tags": "租房,流程,合同,清单",
+          "publishTime": "2026-10-26",
+          "status": 1,
+          "createTime": "2026-11-27T13:21:10"
+        },
+        {
+          "id": 49,
+          "title": "大连 8 个区域租金梯度：一张表看懂住哪儿更划算",
+          "category": "市场行情",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "coverImg": "assets/images/listings/cover-0012.jpg",
+          "summary": "把中山、西岗、沙河口、甘井子、高新、金州、旅顺与开发区放在同一张租金坐标里比较。",
+          "content": "按 2026 年 11 月的在租样本，大连住宅租金大致呈“高新与中山高、甘井子与金州低”的梯度。高新园区套均约 2900 元，中山区约 3200 元，沙河口区约 3000 元，西岗区约 2800 元，甘井子区约 2300 元，开发区约 19…",
+          "author": "悦居研究院",
+          "views": 1056,
+          "tags": "区域,租金,对比,行情",
+          "publishTime": "2026-10-23",
+          "status": 1,
+          "createTime": "2026-11-27T13:21:10"
+        }
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "market": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "months": [
+        {
+          "month": "2025-12",
+          "price": 10995,
+          "rent": 2423,
+          "listing": 3620
+        },
+        {
+          "month": "2026-01",
+          "price": 11044,
+          "rent": 2442,
+          "listing": 3980
+        }
+      ],
+      "districts": [
+        {
+          "name": "高新园区",
+          "avgPrice": 14674,
+          "rentAvg": 2844,
+          "listing": 525,
+          "rentChange": -3,
+          "trend": [
+            {
+              "month": "2025-12",
+              "price": 14885,
+              "rent": 2942,
+              "listing": 480
+            },
+            {
+              "month": "2026-01",
+              "price": 14926,
+              "rent": 2956,
+              "listing": 525
+            }
+          ]
+        },
+        {
+          "name": "中山区",
+          "avgPrice": 13569,
+          "rentAvg": 3212,
+          "listing": 305,
+          "rentChange": 2,
+          "trend": [
+            {
+              "month": "2025-12",
+              "price": 13332,
+              "rent": 3146,
+              "listing": 260
+            },
+            {
+              "month": "2026-01",
+              "price": 13435,
+              "rent": 3189,
+              "listing": 305
+            }
+          ]
+        }
+      ],
+      "city": {
+        "avgPrice": 11031,
+        "rentAvg": 2408,
+        "month": "2026-11",
+        "onlineHouses": 50,
+        "communities": 50,
+        "cityCode": "dalian"
+      },
+      "communities": [
+        {
+          "id": 32,
+          "name": "东软青年社区",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "高新园区",
+          "area": "软件园",
+          "address": "大连市高新园区软件园 41 号",
+          "buildYear": 2020,
+          "buildingCount": 5,
+          "householdCount": 700,
+          "greenRate": 33.0,
+          "parkingRate": 61.0,
+          "propertyFee": 2.8,
+          "developer": "高新园区城市建设集团"
+        },
+        {
+          "id": 34,
+          "name": "高新万达华府",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "高新园区",
+          "area": "万达",
+          "address": "大连市高新园区万达 43 号",
+          "buildYear": 2016,
+          "buildingCount": 7,
+          "householdCount": 900,
+          "greenRate": 39.0,
+          "parkingRate": 73.0,
+          "propertyFee": 3.6,
+          "developer": "高新园区城市建设集团"
+        }
+      ],
+      "agents": [
+        {
+          "id": 30,
+          "name": "曾晶",
+          "phone": "13810229651",
+          "agency": "悦居合作·金州区安居房产",
+          "title": "金牌经纪人",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "金州区",
+          "years": 9,
+          "deals": 398,
+          "rating": 5.0,
+          "tags": "金州老城熟悉,地铁盘,长租客户",
+          "intro": "从业 9 年，主做金州区金州老城一带，累计成交 398 单，评分 5.0。看房前会先把费用、楼层与通勤说清楚，不靠“先看再说”促成。",
+          "status": 1
+        },
+        {
+          "id": 20,
+          "name": "郭强",
+          "phone": "13810150461",
+          "agency": "悦居自营·华南广场站店",
+          "title": "金牌经纪人",
+          "cityCode": "dalian",
+          "cityName": "大连",
+          "district": "甘井子区",
+          "years": 9,
+          "deals": 388,
+          "rating": 5.0,
+          "tags": "华南熟悉,地铁盘,长租客户",
+          "intro": "从业 9 年，主做甘井子区华南一带，累计成交 388 单，评分 5.0。看房前会先把费用、楼层与通勤说清楚，不靠“先看再说”促成。",
+          "status": 1
+        }
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "compare": {
+    "code": 200,
+    "message": "操作成功",
+    "data": [
+      {
+        "id": 1260,
+        "typeId": 2,
+        "typeName": "合租",
+        "communityId": 5,
+        "communityName": "桃源里",
+        "agentId": 5,
+        "agentName": "陈思远",
+        "title": "桃源里·南北通透 合租主卧 1,460 元/月",
+        "subtitle": "房东直租，可预约看房",
+        "cityCode": "dalian",
+        "cityName": null,
+        "district": "中山区",
+        "street": "桃源里",
+        "address": "中山区桃源里 5号楼"
+      },
+      {
+        "id": 1261,
+        "typeId": 1,
+        "typeName": "整租",
+        "communityId": 6,
+        "communityName": "老虎滩碧浪园",
+        "agentId": 6,
+        "agentName": "赵欣然",
+        "title": "老虎滩碧浪园·拎包入住 一室一厅 2,130 元/月",
+        "subtitle": "支持视频看房，图片为 AI 示意",
+        "cityCode": "dalian",
+        "cityName": null,
+        "district": "中山区",
+        "street": "老虎滩碧浪园",
+        "address": "中山区老虎滩碧浪园 6号楼"
+      }
+    ],
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "captcha": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "captchaId": "6d8b4cbebc604fc9b01a5f8ff473ecab",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMzInIGhlaWdodD0nNDQnIHZpZXdCb3…"
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "me": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "id": 1,
+      "username": "zhangsan",
+      "nickname": "张小满",
+      "email": "zhang@yueju.cn",
+      "phone": "13900000001",
+      "avatar": "",
+      "status": 1,
+      "createTime": "2026-11-27T13:21:08"
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "overview": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "favorites": 19,
+      "orders": 25,
+      "viewings": 22,
+      "demands": 3
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "favorites": {
+    "code": 200,
+    "message": "操作成功",
+    "data": [
+      {
+        "id": 1256,
+        "typeId": 3,
+        "typeName": "公寓",
+        "communityId": 1,
+        "communityName": "东港印象",
+        "agentId": 1,
+        "agentName": "王海涛",
+        "title": "东港印象·南北通透 一室一厅 2,300 元/月",
+        "subtitle": "房东直租，可预约看房",
+        "cityCode": "dalian",
+        "cityName": null,
+        "district": "中山区",
+        "street": "东港印象",
+        "address": "中山区东港印象 1号楼"
+      },
+      {
+        "id": 1259,
+        "typeId": 1,
+        "typeName": "整租",
+        "communityId": 4,
+        "communityName": "中山九号",
+        "agentId": 4,
+        "agentName": "刘畅",
+        "title": "中山九号·拎包入住 三室两厅 3,040 元/月",
+        "subtitle": "支持视频看房，图片为 AI 示意",
+        "cityCode": "dalian",
+        "cityName": null,
+        "district": "中山区",
+        "street": "中山九号",
+        "address": "中山区中山九号 4号楼"
+      }
+    ],
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "myViewings": {
+    "code": 200,
+    "message": "操作成功",
+    "data": [
+      {
+        "id": 270,
+        "userId": 1,
+        "houseId": 1304,
+        "houseTitle": "双D港青年城·南北通透 三室两厅 3,820 元/月",
+        "coverImg": "assets/images/listings/cover-0109.jpg",
+        "name": "高亚妮",
+        "phone": "13800000001",
+        "visitDate": "2026-12-09",
+        "timeSlot": "10:00-11:00",
+        "status": 1,
+        "remark": "演示预约：请提前十分钟到小区门口",
+        "createTime": "2026-11-30T14:59:22"
+      },
+      {
+        "id": 267,
+        "userId": 1,
+        "houseId": 1301,
+        "houseTitle": "开发区滨海城·拎包入住 一室一厅 2,130 元/月",
+        "coverImg": "assets/images/listings/cover-0106.jpg",
+        "name": "高亚妮",
+        "phone": "13800000001",
+        "visitDate": "2026-12-06",
+        "timeSlot": "14:00-15:00",
+        "status": 1,
+        "remark": "演示预约：请提前十分钟到小区门口",
+        "createTime": "2026-11-30T19:29:22"
+      }
+    ],
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "myOrders": {
+    "code": 200,
+    "message": "操作成功",
+    "data": [
+      {
+        "id": 280,
+        "orderNo": "YJ202611271048",
+        "userId": 1,
+        "houseId": 1304,
+        "houseTitle": "双D港青年城·南北通透 三室两厅 3,820 元/月",
+        "userName": null,
+        "coverImg": "assets/images/listings/cover-0109.jpg",
+        "startDate": "2026-12-04",
+        "months": 12,
+        "monthlyRent": 3820,
+        "depositAmount": 7640,
+        "totalAmount": 53480,
+        "status": 1,
+        "remark": "演示订单：预约后转入租约"
+      },
+      {
+        "id": 277,
+        "orderNo": "YJ202611271045",
+        "userId": 1,
+        "houseId": 1301,
+        "houseTitle": "开发区滨海城·拎包入住 一室一厅 2,130 元/月",
+        "userName": null,
+        "coverImg": "assets/images/listings/cover-0106.jpg",
+        "startDate": "2026-12-01",
+        "months": 12,
+        "monthlyRent": 2130,
+        "depositAmount": 2130,
+        "totalAmount": 27690,
+        "status": 1,
+        "remark": "演示订单：预约后转入租约"
+      }
+    ],
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "adminOverview": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "kpi": {
+        "houseTotal": 925,
+        "houseOnline": 925,
+        "userTotal": 50,
+        "orderTotal": 77,
+        "signedAmount": 419940,
+        "pendingViewings": 47,
+        "avgRent": 2438,
+        "commentTotal": 74,
+        "favoriteTotal": 55,
+        "aiRuns": 24,
+        "communityTotal": 260,
+        "agentTotal": 120,
+        "articleTotal": 295
+      },
+      "orderTrend": [
+        {
+          "date": "2026-11-24",
+          "orders": 7,
+          "viewings": 3
+        },
+        {
+          "date": "2026-11-25",
+          "orders": 7,
+          "viewings": 2
+        }
+      ],
+      "districtDistribution": [
+        {
+          "name": "沙河口区",
+          "count": 8,
+          "avgRent": 2468
+        },
+        {
+          "name": "甘井子区",
+          "count": 8,
+          "avgRent": 2344
+        }
+      ],
+      "layoutDistribution": [
+        {
+          "name": "一室一厅",
+          "count": 185
+        },
+        {
+          "name": "两室一厅",
+          "count": 185
+        }
+      ],
+      "statusDistribution": [
+        {
+          "name": "待确认",
+          "value": 23
+        },
+        {
+          "name": "已确认",
+          "value": 27
+        }
+      ],
+      "aiUsage": [
+        {
+          "name": "advisor",
+          "runs": 10,
+          "tokens": 27820,
+          "avgLatency": 14035
+        },
+        {
+          "name": "contract",
+          "runs": 7,
+          "tokens": 9301,
+          "avgLatency": 5779
+        }
+      ],
+      "topHouses": [
+        {
+          "id": 1256,
+          "title": "东港印象·南北通透 一室一厅 2,300 元/月",
+          "monthly_rent": 2300,
+          "coverImg": "assets/images/listings/cover-0001.jpg",
+          "district": "中山区",
+          "favorites": 1
+        },
+        {
+          "id": 1257,
+          "title": "青云林海·拎包入住 两室一厅 2,600 元/月",
+          "monthly_rent": 2600,
+          "coverImg": "assets/images/listings/cover-0002.jpg",
+          "district": "中山区",
+          "favorites": 1
+        }
+      ],
+      "marketTrend": [
+        {
+          "month": "2025-12",
+          "price": 22006,
+          "rent": 2378,
+          "listing": 8310
+        },
+        {
+          "month": "2026-01",
+          "price": 22180,
+          "rent": 2398,
+          "listing": 8810
+        }
+      ],
+      "districtMarket": [
+        {
+          "name": "浦东新区",
+          "avgPrice": 69647,
+          "rentAvg": 8274,
+          "listing": 37,
+          "rentChange": 10,
+          "trend": [
+            {
+              "month": "2025-12",
+              "price": 63718,
+              "rent": 7551,
+              "listing": 26
+            },
+            {
+              "month": "2026-01",
+              "price": 64259,
+              "rent": 7617,
+              "listing": 27
+            }
+          ]
+        },
+        {
+          "name": "徐汇区",
+          "avgPrice": 69000,
+          "rentAvg": 7814,
+          "listing": 42,
+          "rentChange": 10,
+          "trend": [
+            {
+              "month": "2025-12",
+              "price": 63135,
+              "rent": 7132,
+              "listing": 31
+            },
+            {
+              "month": "2026-01",
+              "price": 63668,
+              "rent": 7194,
+              "listing": 32
+            }
+          ]
+        }
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "adminHouses": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "total": 925,
+      "pageNum": 1,
+      "pageSize": 10,
+      "pages": 93,
+      "list": [
+        {
+          "id": 2111,
+          "typeId": 1,
+          "typeName": "整租",
+          "communityId": 180,
+          "communityName": "乌鲁木齐·友好家园",
+          "agentId": 116,
+          "agentName": "周静",
+          "title": "友好家园·拎包入住 一室一厅 1,480 元/月",
+          "subtitle": "支持视频看房，图片为 AI 示意",
+          "cityCode": "wulumuqi",
+          "cityName": "乌鲁木齐",
+          "district": "沙依巴克区",
+          "street": "友好家园",
+          "address": "沙依巴克区友好家园 6号楼"
+        },
+        {
+          "id": 2136,
+          "typeId": 1,
+          "typeName": "整租",
+          "communityId": 184,
+          "communityName": "呼和浩特·大召家园",
+          "agentId": 118,
+          "agentName": "刘佳",
+          "title": "大召家园·拎包入住 一室一厅 1,310 元/月",
+          "subtitle": "支持视频看房，图片为 AI 示意",
+          "cityCode": "huhehaote",
+          "cityName": "呼和浩特",
+          "district": "玉泉区",
+          "street": "大召家园",
+          "address": "玉泉区大召家园 6号楼"
+        }
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "adminUsers": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "total": 50,
+      "pageNum": 1,
+      "pageSize": 10,
+      "pages": 5,
+      "list": [
+        {
+          "id": 50,
+          "username": "user050",
+          "nickname": "朱佳怡",
+          "email": "user050@yueju.cn",
+          "phone": "13920008650",
+          "avatar": "",
+          "status": 1,
+          "createTime": "2026-11-27T13:21:10"
+        },
+        {
+          "id": 49,
+          "username": "user049",
+          "nickname": "王晨曦",
+          "email": "user049@yueju.cn",
+          "phone": "13920008477",
+          "avatar": "",
+          "status": 1,
+          "createTime": "2026-11-27T13:21:10"
+        }
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "adminBanners": {
+    "code": 200,
+    "message": "操作成功",
+    "data": [
+      {
+        "id": 1,
+        "title": "海景精选好房",
+        "subtitle": "一线海景与近海房源，采光通透，周末也能看海",
+        "imageUrl": "assets/images/hero-dalian.jpg",
+        "linkUrl": "houses.html?tag=海景",
+        "cityCode": "",
+        "sort": 1,
+        "status": 1,
+        "createTime": "2026-11-25T09:00:00"
+      },
+      {
+        "id": 2,
+        "title": "地铁通勤好房",
+        "subtitle": "近地铁与商圈，上下班少换乘，生活配套成熟",
+        "imageUrl": "assets/images/district-xinghai.jpg",
+        "linkUrl": "houses.html?metro=地铁",
+        "cityCode": "",
+        "sort": 2,
+        "status": 1,
+        "createTime": "2026-11-25T09:05:00"
+      }
+    ],
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "adminAiRuns": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "total": 24,
+      "pageNum": 1,
+      "pageSize": 10,
+      "pages": 3,
+      "list": [
+        {
+          "id": 24,
+          "feature": "contract",
+          "model": "local-fallback",
+          "promptVersion": "v1.1",
+          "inputDigest": "29b3897180059ce4bfc446f24109a069b48bda823b47b36dc9e120713231e7c0",
+          "outputDigest": "38fc92f3bf4363383b2a4d07194bdb21dc87425e435a0ef2b9b076a44b038381",
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "latencyMs": 0,
+          "status": "fallback",
+          "traceJson": "{\"findings\":4,\"score\":64}",
+          "createTime": "2026-12-07T13:17:52"
+        },
+        {
+          "id": 23,
+          "feature": "advisor",
+          "model": "deepseek/deepseek-v4-flash",
+          "promptVersion": "v1.2",
+          "inputDigest": "fc54b20c2399ab1824cc5087dc111b48a68adf43058c689522648a876c73ada3",
+          "outputDigest": "f527242b17c64d30f435cb2305e34ecef6b534e414975db27e7544a0f024872a",
+          "promptTokens": 1980,
+          "completionTokens": 5108,
+          "totalTokens": 7088,
+          "latencyMs": 50921,
+          "status": "success",
+          "traceJson": "{\"steps\":[{\"key\":\"parse\",\"title\":\"需求结构化\",\"status\":\"done\",\"detail\":\"识别到 高新园区，预算 800-2500 元/月\",\"ms\":11413,\"data\":{\"intent\"…",
+          "createTime": "2026-12-07T13:08:26"
+        }
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  },
+  "aiInfo": {
+    "code": 200,
+    "message": "操作成功",
+    "data": {
+      "model": "deepseek-v4-flash",
+      "ready": true,
+      "mode": "live",
+      "baseUrl": "https://api.qnaigc.com/v1/chat/completions",
+      "promptVersions": {
+        "advisor-parse-v1": "v1.2",
+        "advisor-report-v1": "v1.2",
+        "contract-review-v1": "v1.1",
+        "copy-v1": "v1.0",
+        "insight-v1": "v1.0"
+      },
+      "knowledgeChunks": 15,
+      "visionModel": "deepseek-v4-flash-vision-exp",
+      "visionFallbackModel": "deepseek-v4-flash",
+      "capability": "text + image understanding (Qwen3-Omni / Qwen3-VL)",
+      "features": [
+        "advisor",
+        "contract"
+      ]
+    },
+    "timestamp": "2026-12-07 14:21:11"
+  }
+}

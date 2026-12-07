@@ -34,9 +34,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1
 
 ## 4. 大模型调用约束
 
-- 文本模型 `deepseek-ai/DeepSeek-V4-Flash`。
-- 多模态主模型 `Qwen/Qwen3-Omni-30B-A3B-Instruct`，降级 `Qwen/Qwen3-VL-32B-Instruct`。
-- API Key 只放 `server/.env`，不写入前端、文档、截图、提交包。
+- 文本模型 `deepseek-v4-flash`（七牛云 `https://api.qnaigc.com/v1/chat/completions`）。
+- 多模态主模型 `deepseek-v4-flash-vision-exp`，降级 `deepseek-v4-flash`。
+- API Key 只放 `server/.env`，不写入前端、文档、截图、提交包；`scripts/start-api.ps1` 启动时解析 `.env` 注入环境变量。
+- 五个功能的提示词放在 `server/src/main/resources/prompts/`，带 `<!-- version -->` 头；改提示词必须升版本号，`ai_run.prompt_version` 会记录。
 - 多模态结果必须落 `ai_run`，记录模型、token、耗时、状态与输入输出摘要。
 - 网页与安卓共用 `/api/ai/vision/analyze`；禁止在 APP 内另写一套识别逻辑。
 
@@ -54,3 +55,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1
 - 演示数据为课程样本，不等同真实全量挂牌。
 - APK 为课程签名，真机访问本地后端需同一局域网和 HTTP 明文权限。
 - 房源图来自 Wikimedia Commons 与 16 张公开室内设计网页图，已保留作者与许可证/来源页，不声称为平台自有版权图；网络图仅用于课程演示。
+- 房源坐标与周边 POI 为演示坐标，地图只作位置示意，距离按直线估算。
+
+## 7. 提交物约定
+
+- 提交物统一放 `docs/`，命名 `24001010432-高亚妮-<用途>.md`、`24001010432-高亚妮.sql`、`24001010432-高亚妮.json`，源码包放项目根目录 `24001010432-高亚妮.zip`。
+- 报告截图一律来自真实运行的项目（浏览器 / 模拟器 / 数据库客户端），不使用手绘或生成图充当页面截图；改代码后必须重截对应实现图。
+- 每次改完代码：`scripts/pack_submit.py` 重打源码包，`docs/gen_interface.py`、`docs/snapshot_db.py` 重生成接口与数据库文档，保持文档与代码同步。

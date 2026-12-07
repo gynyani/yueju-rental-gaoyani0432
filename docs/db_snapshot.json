@@ -1,0 +1,933 @@
+{
+  "city": {
+    "desc": "城市字典：36 个城市，code 作为全局筛选键",
+    "count": 36,
+    "columns": [
+      "id",
+      "code",
+      "name",
+      "pinyin",
+      "province",
+      "region",
+      "tier",
+      "lat",
+      "lng",
+      "districts",
+      "hot",
+      "cover_img",
+      "intro",
+      "status",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "code": "dalian",
+        "name": "大连",
+        "pinyin": "dalian",
+        "province": "辽宁省",
+        "region": "东北",
+        "tier": "二线",
+        "lat": "38.914000",
+        "lng": "121.614700",
+        "districts": "中山区,西岗区,沙河口区,甘井子区,高新园区,金州区,旅顺口区,普兰店区",
+        "hot": "1",
+        "cover_img": "assets/images/cities-final/dalian.jpg",
+        "intro": "山海之间的老牌宜居城市，软件园与东港两头发力，主城区通勤半径不大。",
+        "status": "1",
+        "create_time": "2026-11-27 13:21:10"
+      },
+      {
+        "id": "2",
+        "code": "beijing",
+        "name": "北京",
+        "pinyin": "beijing",
+        "province": "北京市",
+        "region": "华北",
+        "tier": "一线",
+        "lat": "39.904200",
+        "lng": "116.407400",
+        "districts": "朝阳区,海淀区,丰台区,通州区",
+        "hot": "1",
+        "cover_img": "assets/images/cities-final/beijing.jpg",
+        "intro": "就业密度最高，租房选择按通勤圈分层：国贸、望京、中关村、通州各有一套价格逻辑。",
+        "status": "1",
+        "create_time": "2026-11-27 13:21:10"
+      }
+    ]
+  },
+  "admin": {
+    "desc": "管理员账号",
+    "count": 1,
+    "columns": [
+      "id",
+      "username",
+      "password",
+      "real_name",
+      "phone",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "username": "admin",
+        "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi",
+        "real_name": "高亚妮",
+        "phone": "13800000001",
+        "create_time": "2026-11-27 13:21:08"
+      }
+    ]
+  },
+  "tenant_user": {
+    "desc": "租客账号",
+    "count": 50,
+    "columns": [
+      "id",
+      "username",
+      "password",
+      "nickname",
+      "email",
+      "phone",
+      "avatar",
+      "status",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "username": "zhangsan",
+        "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi",
+        "nickname": "张小满",
+        "email": "zhang@yueju.cn",
+        "phone": "13900000001",
+        "avatar": "",
+        "status": "1",
+        "create_time": "2026-11-27 13:21:08"
+      },
+      {
+        "id": "2",
+        "username": "lisi",
+        "password": "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi",
+        "nickname": "李知夏",
+        "email": "li@yueju.cn",
+        "phone": "13900000002",
+        "avatar": "",
+        "status": "1",
+        "create_time": "2026-11-27 13:21:08"
+      }
+    ]
+  },
+  "house_type": {
+    "desc": "房源类型（整租 / 合租 / 公寓 / 床位）",
+    "count": 4,
+    "columns": [
+      "id",
+      "type_name",
+      "remark"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "type_name": "整租",
+        "remark": "独立成套住宅，适合长期稳定居住"
+      },
+      {
+        "id": "2",
+        "type_name": "合租",
+        "remark": "共享公共区域，性价比优先"
+      }
+    ]
+  },
+  "house": {
+    "desc": "房源主表，列表、详情、选房打分都读这张表",
+    "count": 925,
+    "columns": [
+      "id",
+      "type_id",
+      "community_id",
+      "agent_id",
+      "title",
+      "subtitle",
+      "city_code",
+      "district",
+      "street",
+      "address",
+      "layout",
+      "room_count",
+      "hall_count",
+      "area",
+      "floor",
+      "total_floor",
+      "orientation",
+      "decoration",
+      "monthly_rent",
+      "deposit_rule",
+      "service_fee",
+      "metro_line",
+      "metro_station",
+      "metro_distance",
+      "tags",
+      "cover_img",
+      "gallery",
+      "intro",
+      "highlights",
+      "lat",
+      "lng",
+      "elevator",
+      "view_count",
+      "available_date",
+      "status",
+      "featured",
+      "publish_time",
+      "create_time",
+      "update_time"
+    ],
+    "samples": [
+      {
+        "id": "1256",
+        "type_id": "3",
+        "community_id": "1",
+        "agent_id": "1",
+        "title": "东港印象·南北通透 一室一厅 2,300 元/月",
+        "subtitle": "房东直租，可预约看房",
+        "city_code": "dalian",
+        "district": "中山区",
+        "street": "东港印象",
+        "address": "中山区东港印象 1号楼",
+        "layout": "一室一厅",
+        "room_count": "1",
+        "hall_count": "1",
+        "area": "64.0",
+        "floor": "1",
+        "total_floor": "7",
+        "orientation": "南",
+        "decoration": "精装",
+        "monthly_rent": "2300",
+        "deposit_rule": "押一付一",
+        "service_fee": "115",
+        "metro_line": "2号线",
+        "metro_station": "东港站",
+        "metro_distance": "260",
+        "tags": "近地铁,可开火,随时看房",
+        "cover_img": "assets/images/listings/cover-0001.jpg",
+        "gallery": "assets/images/listings/cover-0001.jpg,assets/images/details/bedroom/bedroom-003.jpg,assets/images/listings/cover-0126.jpg",
+        "intro": "房子在中山区东港的东港印象，楼龄不算新，但电梯、门禁和楼道都正常。卫生间干湿分离，热水器是去年换的；卧室衣柜和床垫齐全。",
+        "highlights": "南向采光;独立厨房;可视频看房",
+        "lat": "38.893500",
+        "lng": "121.598600",
+        "elevator": "0",
+        "view_count": "80",
+        "available_date": "2026-12-01",
+        "status": "1",
+        "featured": "1",
+        "publish_time": "2026-09-03",
+        "create_time": "2026-12-03 14:59:21",
+        "update_time": "2026-12-03 14:59:21"
+      },
+      {
+        "id": "1257",
+        "type_id": "1",
+        "community_id": "2",
+        "agent_id": "2",
+        "title": "青云林海·拎包入住 两室一厅 2,600 元/月",
+        "subtitle": "支持视频看房，图片为 AI 示意",
+        "city_code": "dalian",
+        "district": "中山区",
+        "street": "青云林海",
+        "address": "中山区青云林海 2号楼",
+        "layout": "两室一厅",
+        "room_count": "2",
+        "hall_count": "1",
+        "area": "86.0",
+        "floor": "2",
+        "total_floor": "8",
+        "orientation": "南北",
+        "decoration": "简装",
+        "monthly_rent": "2600",
+        "deposit_rule": "押一付三",
+        "service_fee": "0",
+        "metro_line": "5号线",
+        "metro_station": "青云街站",
+        "metro_distance": "440",
+        "tags": "拎包入住,南向,房东直租",
+        "cover_img": "assets/images/listings/cover-0002.jpg",
+        "gallery": "assets/images/listings/cover-0002.jpg,assets/images/details/bedroom/bedroom-001.jpg,assets/images/listings/cover-0134.jpg",
+        "intro": "这套是房东自住过的两室一厅，青云林海在中山区，生活配套成熟，楼下买菜方便。房东不接受长租转租，签约时会把维修责任和押金退还写进合同。",
+        "highlights": "近地铁;民水民电;押一付一",
+        "lat": "38.899500",
+        "lng": "121.605600",
+        "elevator": "1",
+        "view_count": "97",
+        "available_date": "2026-12-02",
+        "status": "1",
+        "featured": "1",
+        "publish_time": "2026-09-06",
+        "create_time": "2026-12-03 14:59:21",
+        "update_time": "2026-12-03 14:59:21"
+      }
+    ]
+  },
+  "favorite": {
+    "desc": "收藏关系，user_id + house_id 唯一",
+    "count": 55,
+    "columns": [
+      "id",
+      "user_id",
+      "house_id",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "user_id": "1",
+        "house_id": "1",
+        "create_time": "2026-11-20 09:12:00"
+      },
+      {
+        "id": "2",
+        "user_id": "1",
+        "house_id": "9",
+        "create_time": "2026-11-21 18:40:00"
+      }
+    ]
+  },
+  "viewing_appointment": {
+    "desc": "预约看房单",
+    "count": 68,
+    "columns": [
+      "id",
+      "user_id",
+      "house_id",
+      "name",
+      "phone",
+      "visit_date",
+      "time_slot",
+      "status",
+      "remark",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "user_id": "1",
+        "house_id": "1",
+        "name": "张小满",
+        "phone": "13900000001",
+        "visit_date": "2026-11-26",
+        "time_slot": "14:00-15:00",
+        "status": "2",
+        "remark": "想重点看采光和家电",
+        "create_time": "2026-11-22 10:00:00"
+      },
+      {
+        "id": "2",
+        "user_id": "2",
+        "house_id": "4",
+        "name": "李知夏",
+        "phone": "13900000002",
+        "visit_date": "2026-11-26",
+        "time_slot": "10:00-11:00",
+        "status": "2",
+        "remark": "短租一个月",
+        "create_time": "2026-11-23 09:30:00"
+      }
+    ]
+  },
+  "rent_order": {
+    "desc": "租房订单",
+    "count": 77,
+    "columns": [
+      "id",
+      "order_no",
+      "user_id",
+      "house_id",
+      "start_date",
+      "months",
+      "monthly_rent",
+      "deposit_amount",
+      "total_amount",
+      "status",
+      "remark",
+      "create_time",
+      "update_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "order_no": "RO20261112001",
+        "user_id": "1",
+        "house_id": "3",
+        "start_date": "2026-12-01",
+        "months": "6",
+        "monthly_rent": "3600",
+        "deposit_amount": "3600",
+        "total_amount": "25200",
+        "status": "4",
+        "remark": "已签约，半年付",
+        "create_time": "2026-11-12 10:20:00",
+        "update_time": "2026-12-03 15:45:48"
+      },
+      {
+        "id": "2",
+        "order_no": "RO20261113001",
+        "user_id": "2",
+        "house_id": "11",
+        "start_date": "2026-12-01",
+        "months": "3",
+        "monthly_rent": "2900",
+        "deposit_amount": "2900",
+        "total_amount": "11600",
+        "status": "3",
+        "remark": "已签约",
+        "create_time": "2026-11-13 09:15:00",
+        "update_time": "2026-12-03 15:45:48"
+      }
+    ]
+  },
+  "house_comment": {
+    "desc": "房源评价",
+    "count": 74,
+    "columns": [
+      "id",
+      "user_id",
+      "house_id",
+      "content",
+      "score",
+      "is_show",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "user_id": "1",
+        "house_id": "1",
+        "content": "采光比照片还好，下午四点的光落在客厅地板上，海面是金色的。房东把家电都换新了，住进来基本没额外花钱。",
+        "score": "5",
+        "is_show": "1",
+        "create_time": "2026-11-20 19:02:00"
+      },
+      {
+        "id": "2",
+        "user_id": "2",
+        "house_id": "1",
+        "content": "海景是真的，晚上跨海大桥亮灯很好看。不过冬天海风大，阳台待不住，介意的话要有心理准备。",
+        "score": "4",
+        "is_show": "1",
+        "create_time": "2026-11-21 08:35:00"
+      }
+    ]
+  },
+  "rental_demand": {
+    "desc": "求租需求",
+    "count": 50,
+    "columns": [
+      "id",
+      "user_id",
+      "demand_type",
+      "district",
+      "layout",
+      "budget_min",
+      "budget_max",
+      "move_in_date",
+      "contact",
+      "phone",
+      "remark",
+      "status",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "user_id": "1",
+        "demand_type": "整租",
+        "district": "沙河口区",
+        "layout": "两居",
+        "budget_min": "2500",
+        "budget_max": "3500",
+        "move_in_date": "2026-12-15",
+        "contact": "张小满",
+        "phone": "13900000001",
+        "remark": "希望近地铁，能做饭，最好有烘干机",
+        "status": "2",
+        "create_time": "2026-11-18 10:20:00"
+      },
+      {
+        "id": "2",
+        "user_id": "2",
+        "demand_type": "合租",
+        "district": "高新园区",
+        "layout": "主卧",
+        "budget_min": "1200",
+        "budget_max": "1800",
+        "move_in_date": "2026-12-01",
+        "contact": "李知夏",
+        "phone": "13900000002",
+        "remark": "软件园上班，希望室友作息规律",
+        "status": "2",
+        "create_time": "2026-11-20 14:00:00"
+      }
+    ]
+  },
+  "operation_log": {
+    "desc": "后台操作日志",
+    "count": 8,
+    "columns": [
+      "id",
+      "admin_id",
+      "module",
+      "action",
+      "target_id",
+      "detail",
+      "client_ip",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "admin_id": "1",
+        "module": "房源管理",
+        "action": "新增房源",
+        "target_id": "1",
+        "detail": "发布星海广场海景两居",
+        "client_ip": "127.0.0.1",
+        "create_time": "2026-11-18 09:20:00"
+      },
+      {
+        "id": "2",
+        "admin_id": "1",
+        "module": "房源管理",
+        "action": "上架房源",
+        "target_id": "2",
+        "detail": "西安路 LOFT 复式一居上架",
+        "client_ip": "127.0.0.1",
+        "create_time": "2026-11-20 10:05:00"
+      }
+    ]
+  },
+  "ai_run": {
+    "desc": "AI 调用记录：模型、耗时、token、提示词版本",
+    "count": 24,
+    "columns": [
+      "id",
+      "feature",
+      "model",
+      "prompt_version",
+      "input_digest",
+      "output_digest",
+      "prompt_tokens",
+      "completion_tokens",
+      "total_tokens",
+      "latency_ms",
+      "status",
+      "trace_json",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "feature": "advisor",
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "prompt_version": "v1.2",
+        "input_digest": "seed",
+        "output_digest": "seed",
+        "prompt_tokens": "820",
+        "completion_tokens": "610",
+        "total_tokens": "1430",
+        "latency_ms": "6120",
+        "status": "success",
+        "trace_json": "{\"steps\":6}",
+        "create_time": "2026-11-24 10:12:00"
+      },
+      {
+        "id": "2",
+        "feature": "contract",
+        "model": "deepseek-ai/DeepSeek-V4-Flash",
+        "prompt_version": "v1.1",
+        "input_digest": "seed",
+        "output_digest": "seed",
+        "prompt_tokens": "1200",
+        "completion_tokens": "540",
+        "total_tokens": "1740",
+        "latency_ms": "8340",
+        "status": "success",
+        "trace_json": "{\"findings\":9}",
+        "create_time": "2026-11-24 16:18:00"
+      }
+    ]
+  },
+  "ai_knowledge_chunk": {
+    "desc": "RAG 知识库切片（大连租房 FAQ）",
+    "count": 15,
+    "columns": [
+      "id",
+      "doc_title",
+      "section",
+      "content",
+      "keywords",
+      "token_count",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "doc_title": "大连租房本地知识库",
+        "section": "大连租房区域选择总览",
+        "content": "大连主城区可以粗分为四条生活带：沙河口区的星海广场与西安路，适合看重海景、商圈和地铁换乘的租客；高新园区的软件园与七贤岭，适合在东软、理工、海事及软件企业上班的人；中山区的青泥洼桥、中山广场与东港，适合在 CBD 上班、喜欢老城气质的人；甘井子区的华南与泡崖，租金更低、生活配套成熟，适合家庭和预算敏感型租客。金州区的金石滩更适合度假、远程办公或短租，不适合每天进主城通勤。",
+        "keywords": "地铁,通勤,海景,预算,",
+        "token_count": "187",
+        "create_time": "2026-11-27 13:21:08"
+      },
+      {
+        "id": "2",
+        "doc_title": "大连租房本地知识库",
+        "section": "星海广场与沙河口",
+        "content": "星海广场一带是老大连的海景名片，步行可达海边、会展中心与地铁 1 号线。两居月租普遍在 2800-3800 元，一线海景三居会到 6000 元以上。优点是景观与生活氛围，缺点是旅游旺季人流大、部分海景房冬季风大。看房时要重点确认朝向、双层玻璃和阳台密封，海景不能只看照片。",
+        "keywords": "地铁,海景,",
+        "token_count": "136",
+        "create_time": "2026-11-27 13:21:08"
+      }
+    ]
+  },
+  "ai_contract_review": {
+    "desc": "合同审查结果",
+    "count": 6,
+    "columns": [
+      "id",
+      "user_id",
+      "filename",
+      "risk_score",
+      "finding_count",
+      "summary",
+      "result_json",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "user_id": "1",
+        "filename": "sample-contract.txt",
+        "risk_score": "68",
+        "finding_count": "9",
+        "summary": "押金退还与维修责任条款存在明显风险，建议签约前补充书面约定。",
+        "result_json": "{}",
+        "create_time": "2026-11-24 16:18:00"
+      },
+      {
+        "id": "2",
+        "user_id": "0",
+        "filename": "sample-contract.txt",
+        "risk_score": "82",
+        "finding_count": "6",
+        "summary": "该合同整体偏向出租方，押金无条件不退、维修全由承租方承担、费用与转租条款含糊，风险偏高，建议签约前重点修订。",
+        "result_json": "{\"filename\":\"sample-contract.txt\",\"riskScore\":82,\"riskLevel\":\"high\",\"summary\":\"该合同整体偏向出租方，押金无条件不退、维修全由承租方承担、费用与转租条款含糊，风险偏高，建议签约前重点修订。\",\"findings\":[{\"clauseIndex\":3,\"level\":\"high\",\"type\":\"押金退还\",\"title\":\"押金退还\",\"quote\":\"若房屋有损坏可全部扣除\",\"reason\":\"押金扣除条件过于宽松，未界定“损坏”属于人为损坏或自然损耗，且未提供扣减明细与验收标准，易造成押金被全额克扣。\",\"suggestion\":\"补充约定：退租时双方参照交付清单共同验收，仅对承租方人为损坏或欠费部分按实际金额扣减，并出具书面明细；押金应自验收后7个工作日内退还。\",\"source\":\"rule+llm\"},{\"clauseIndex\":4,\"level\":\"high\",\"type\":\"维修责任\",\"title\":\"维修责任\",\"quote\":\"房屋及附属设施的一切维修费用由乙方承担\",\"reason\":\"将一切维修费用转嫁给承租方，包括主体结构、管道老化、非人为损坏等应由出租方承担的项目，明显不公且违反常理。\",\"suggestion\":\"明确区分：房屋主体结构、地基、外墙、公共管线、非人为损坏或自然损耗由甲方负责维修并承担费用；乙方仅负责日常维护、易耗品（如灯泡、滤网）更换，且费用合理分担。\",\"source\":\"llm\"},{\"clauseIndex\":5,\"level\":\"high\",\"type\":\"提前解约\",\"title\":\"提前解约\",\"quote\":\"乙方提前退租的，押金不退，并需支付一个月租金作为违约金\",\"reason\":\"押金一律不退且另付违约金，双重惩罚，与房东实际损失不挂钩，属于明显不对等条款。\",\"suggestion\":\"改为：违约金以一个月租金为上限，且房东应积极重新出租，实际损失以空置期计算；若空置期少于一个月，应退还相应差额。\",\"source\":\"rule+llm\"},{\"clauseIndex\":6,\"level\":\"high\",\"type\":\"转租限制\",\"title\":\"转租限制\",\"quote\":\"乙方不得转租，否则甲方有权立即收回房屋且不退押金\",\"reason\":\"转租惩罚过重（立即收房且押金不退），且无任何灵活性，若乙方因工作变动无法履约，将承受极大损失。\",\"suggestion\":\"建议允许乙方在提前30天书面告知并征得甲方同意（不得无理拒绝）后转租，或约定友好解约方案，避免一刀切。\",\"source\":\"rule+llm\"},{\"clauseIndex\":7,\"level\":\"medium\",\"type\":\"费用承担\",\"title\":\"费用承担\",\"quote\":\"物业费、取暖费均由乙方承担\",\"reason\":\"未写明物业费、取暖费的计价标准、单价、缴费周期及交付前的读数底数，入住后易产生分摊纠纷。\",\"suggestion\":\"补充附件：列明水、电、燃气、物业、取暖、网络等各项费用的计价单位、支付方式、承担方，并附入住时各类表具读数及房屋内电器设备清单。\",\"source\":\"rule+llm\"},{\"clauseIndex\":8,\"level\":\"medium\",\"type\":\"争议解决\",\"title\":\"争议解决\",\"quote\":\"由甲方所在地法院管辖\",\"reason\":\"约定甲方所在地法院管辖，可能增加乙方维权成本（如异地起诉），虽不违法但对承租方不便。\",\"suggestion\":\"建议改为房屋所在地法院管辖，或双方协商约定就近仲裁机构，以平衡双方司法便利。\",\"source\":\"llm\"}],\"missingClauses\":[\"房屋权属证明\",\"出租方与承租方身份信息及房屋权属或授权证明\",\"房屋地址、面积、交付时清单及现状描述\",\"租金支付方式、支付日期及逾期付款处理\",\"押金退还的具体时限与扣减细则\",\"维修责任的具体划分（主体/自然损耗/易耗品）\",\"续租条件、租金调整方式及优先承租权\",\"房东进入房屋及带看需提前通知的时限\",\"定金、订金区别及违约责任明确\"],\"negotiationTips\":[\"要求把押金退还时限缩短至验收后7个工作日，并约定扣减必须提供发票或明细。\",\"争取维修责任按性质划分：主体结构、自然损耗由房东负责，乙方只承担人为损坏。\",\"提前退租违约金应限制在一个月租金以内，并约定房东重新出租后应退还部分押金。\",\"若工作流动可能大，争取允许转租，或约定在找到合适下家后可解除合同。\",\"签约前要求出示产权证明或转租授权书，并拍照留存水电表读数、墙面状态等证据。\"],\"knowledge\":[{\"id\":\"K1\",\"section\":\"合同必备条款\",\"excerpt\":\"一份规范的住宅租赁合同至少应写明：出租方与承租方身份信息、房屋权属或授权证明、租赁地址与面积、租期起止、月租与支付方式、押金金额与退还条件、水电燃气物业取暖费的承担与计价、维修责任划分、提前解约与违约金、转租条件、房屋交付清单。缺项越多，后续争议越大。\"},{\"id\":\"K2\",\"section\":\"提前解约与转租\",\"excerpt\":\"提前退租的违约金应与房东的实际损失匹配，常见做法是赔付一个月租金或押金不退，但“无论何种原因押金一律不退”属于明显不对等。转租条款要写明是否允许、需要什么书面同意、转租后的责任归属。若工作可能变动，优先选择有明确解约方案或可短租的房源。\"},{\"id\":\"K3\",\"section\":\"押金退还与维修责任\",\"excerpt\":\"押金本质是履约担保，不是房东的额外收入。合同应明确退还时限（例如退租验收后 7 个工作日内）与扣减情形，并约定以书面验房清单为准。房屋主体结构、自然损耗、非人为损坏的维修责任通常应由出租方承担；灯泡、滤网等易耗件可以约定由承租方承担。签约时把入住时的水电表读数、家电状态拍照存档。\"}],\"clauses\":[\"房屋租赁合同（节选）\",\"第一条 租赁期限：自 2026 年 12 月 1 日起至 2027 年 11 月 30 日止。\",\"第二条 租金：每月人民币 2800 元，押金为两个月租金 5600 元。租赁期满后，押金在 30 个工作日内退还，若房屋有损坏可全部扣除。\",\"第三条 维修：房屋及附属设施的一切维修费用由乙方承担。\",\"第四条 提前退租：乙方提前退租的，押金不退，并需支付一个月租金作为违约金。\",\"第五条 转租：乙方不得转租，否则甲方有权立即收回房屋且不退押金。\",\"第六条 物业与取暖：物业费、取暖费均由乙方承担。\",\"第七条 争议解决：双方协商不成，由甲方所在地法院管辖。\"],\"meta\":{\"model\":\"deepseek-ai/DeepSeek-V4-Flash\",\"promptVersion\":\"v1.1\",\"fallback\":false,\"latencyMs\":11411,\"tokens\":2556}}",
+        "create_time": "2026-11-27 18:19:54"
+      }
+    ]
+  },
+  "poi": {
+    "desc": "周边 POI 点：交通 / 商圈 / 地标 / 景区",
+    "count": 190,
+    "columns": [
+      "id",
+      "name",
+      "type",
+      "city_code",
+      "district",
+      "lat",
+      "lng",
+      "remark"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "name": "大连软件园",
+        "type": "产业园",
+        "city_code": "dalian",
+        "district": "高新园区",
+        "lat": "38.872300",
+        "lng": "121.527500",
+        "remark": "IT 与软件企业聚集区"
+      },
+      {
+        "id": "2",
+        "name": "星海广场",
+        "type": "地标",
+        "city_code": "dalian",
+        "district": "沙河口区",
+        "lat": "38.880600",
+        "lng": "121.592000",
+        "remark": "亚洲最大城市广场之一"
+      }
+    ]
+  },
+  "community": {
+    "desc": "小区档案",
+    "count": 260,
+    "columns": [
+      "id",
+      "name",
+      "city_code",
+      "district",
+      "area",
+      "address",
+      "build_year",
+      "building_count",
+      "household_count",
+      "green_rate",
+      "parking_rate",
+      "property_fee",
+      "developer",
+      "property_company",
+      "avg_unit_price",
+      "rent_avg",
+      "metro_line",
+      "metro_station",
+      "metro_distance",
+      "tags",
+      "cover_img",
+      "intro",
+      "lat",
+      "lng",
+      "status",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "name": "东港印象",
+        "city_code": "dalian",
+        "district": "中山区",
+        "area": "东港",
+        "address": "大连市中山区东港 10 号",
+        "build_year": "2016",
+        "building_count": "12",
+        "household_count": "1200",
+        "green_rate": "30.0",
+        "parking_rate": "55.0",
+        "property_fee": "2.40",
+        "developer": "中山区城市建设集团",
+        "property_company": "中山区安居物业",
+        "avg_unit_price": "14490",
+        "rent_avg": "2650",
+        "metro_line": "2号线",
+        "metro_station": "东港站",
+        "metro_distance": "600",
+        "tags": "海景,近地铁,次新",
+        "cover_img": "assets/images/stay/kitchen/k07.jpg",
+        "intro": "东港印象位于中山区东港，2016 年建成，共 12 栋、约 1200 户。社区距2号线东港站约 600 米，海景、近地铁、次新。在租以两居与三居为主，周边生活配套成熟，适合看重通勤与社区稳定度的租客。",
+        "lat": "38.860000",
+        "lng": "121.520000",
+        "status": "1",
+        "create_time": "2026-11-27 13:21:09"
+      },
+      {
+        "id": "2",
+        "name": "青云林海",
+        "city_code": "dalian",
+        "district": "中山区",
+        "area": "青云",
+        "address": "大连市中山区青云 11 号",
+        "build_year": "2008",
+        "building_count": "9",
+        "household_count": "860",
+        "green_rate": "33.0",
+        "parking_rate": "61.0",
+        "property_fee": "2.80",
+        "developer": "中山区城市建设集团",
+        "property_company": "中山区安居物业",
+        "avg_unit_price": "13930",
+        "rent_avg": "5675",
+        "metro_line": "5号线",
+        "metro_station": "青云街站",
+        "metro_distance": "400",
+        "tags": "山景,安静,老城",
+        "cover_img": "assets/images/stay/kitchen/k08.jpg",
+        "intro": "青云林海位于中山区青云，2008 年建成，共 9 栋、约 860 户。社区距5号线青云街站约 400 米，山景、安静、老城。在租以两居与三居为主，周边生活配套成熟，适合看重通勤与社区稳定度的租客。",
+        "lat": "38.871000",
+        "lng": "121.528000",
+        "status": "1",
+        "create_time": "2026-11-27 13:21:09"
+      }
+    ]
+  },
+  "banner": {
+    "desc": "首页轮播位",
+    "count": 4,
+    "columns": [
+      "id",
+      "title",
+      "subtitle",
+      "image_url",
+      "link_url",
+      "city_code",
+      "sort",
+      "status",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "title": "海景精选好房",
+        "subtitle": "一线海景与近海房源，采光通透，周末也能看海",
+        "image_url": "assets/images/hero-dalian.jpg",
+        "link_url": "houses.html?tag=海景",
+        "city_code": "",
+        "sort": "1",
+        "status": "1",
+        "create_time": "2026-11-25 09:00:00"
+      },
+      {
+        "id": "2",
+        "title": "地铁通勤好房",
+        "subtitle": "近地铁与商圈，上下班少换乘，生活配套成熟",
+        "image_url": "assets/images/district-xinghai.jpg",
+        "link_url": "houses.html?metro=地铁",
+        "city_code": "",
+        "sort": "2",
+        "status": "1",
+        "create_time": "2026-11-25 09:05:00"
+      }
+    ]
+  },
+  "agent": {
+    "desc": "经纪人",
+    "count": 120,
+    "columns": [
+      "id",
+      "name",
+      "phone",
+      "agency",
+      "title",
+      "city_code",
+      "district",
+      "years",
+      "deals",
+      "rating",
+      "tags",
+      "intro",
+      "status",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "name": "王海涛",
+        "phone": "13810000000",
+        "agency": "悦居自营·中山广场站店",
+        "title": "租赁顾问",
+        "city_code": "dalian",
+        "district": "中山区",
+        "years": "2",
+        "deals": "45",
+        "rating": "4.6",
+        "tags": "青泥洼桥熟悉,地铁盘,长租客户",
+        "intro": "从业 2 年，主做中山区青泥洼桥一带，累计成交 45 单，评分 4.6。看房前会先把费用、楼层与通勤说清楚，不靠“先看再说”促成。",
+        "status": "1",
+        "create_time": "2026-11-27 13:21:09"
+      },
+      {
+        "id": "2",
+        "name": "李萌",
+        "phone": "13810007919",
+        "agency": "悦居自营·人民广场站店",
+        "title": "租赁顾问",
+        "city_code": "dalian",
+        "district": "西岗区",
+        "years": "5",
+        "deals": "82",
+        "rating": "4.7",
+        "tags": "人民广场熟悉,地铁盘,长租客户",
+        "intro": "从业 5 年，主做西岗区人民广场一带，累计成交 82 单，评分 4.7。看房前会先把费用、楼层与通勤说清楚，不靠“先看再说”促成。",
+        "status": "1",
+        "create_time": "2026-11-27 13:21:09"
+      }
+    ]
+  },
+  "article": {
+    "desc": "资讯文章",
+    "count": 295,
+    "columns": [
+      "id",
+      "title",
+      "category",
+      "city_code",
+      "cover_img",
+      "summary",
+      "content",
+      "author",
+      "views",
+      "tags",
+      "publish_time",
+      "status",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "title": "中山区租房预算指南：3200 元/月能租到什么",
+        "category": "租房指南",
+        "city_code": "dalian",
+        "cover_img": "assets/images/listings/listing-002.jpg",
+        "summary": "以 中山区 真实在租样本，拆解一居、两居与三居的租金梯度，并给出预算错配时的替代板块。",
+        "content": "在中山区，3200 元/月是主流两居的起点。按 2026 年 11 月的在租样本，青泥洼桥与中山广场的一居集中在 2700-3300 元，两居集中在 3400-4100 元，三居则要 4700 元起步。面积每增加 20 ㎡，租金大致上浮 400-700 元，但装修与地铁距离带来的差价往往更大。"
+      },
+      {
+        "id": ""
+      }
+    ]
+  },
+  "market_stat": {
+    "desc": "行情统计（区 × 月）",
+    "count": 1776,
+    "columns": [
+      "id",
+      "city_code",
+      "district",
+      "month",
+      "avg_unit_price",
+      "rent_avg",
+      "listing_count",
+      "create_time"
+    ],
+    "samples": [
+      {
+        "id": "1",
+        "city_code": "dalian",
+        "district": "中山区",
+        "month": "2025-12",
+        "avg_unit_price": "13332",
+        "rent_avg": "3146",
+        "listing_count": "260",
+        "create_time": "2026-11-27 13:21:10"
+      },
+      {
+        "id": "2",
+        "city_code": "dalian",
+        "district": "中山区",
+        "month": "2026-01",
+        "avg_unit_price": "13435",
+        "rent_avg": "3189",
+        "listing_count": "305",
+        "create_time": "2026-11-27 13:21:10"
+      }
+    ]
+  },
+  "seed_meta": {
+    "desc": "种子数据版本标记",
+    "count": 11,
+    "columns": [
+      "seed_key",
+      "applied_time"
+    ],
+    "samples": [
+      {
+        "seed_key": "catalog-v1",
+        "applied_time": "2026-11-27 13:21:10"
+      },
+      {
+        "seed_key": "global-v10",
+        "applied_time": "2026-11-27 17:54:16"
+      }
+    ]
+  }
+}
