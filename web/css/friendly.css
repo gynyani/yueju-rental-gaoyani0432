@@ -380,7 +380,7 @@ body {
 }
 
 /* 首页轮播 Banner */
-.pt-banner { margin: 18px 0 4px; }
+.pt-banner { margin: 18px auto 4px; }
 .pt-banner__viewport {
   position: relative;
   height: 184px;
