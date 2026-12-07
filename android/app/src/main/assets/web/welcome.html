@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8e9">
+  <title>欢迎来到悦居</title>
+  <link rel="stylesheet" href="css/app-friendly.css">
+</head>
+<body class="welcome-body">
+  <main class="welcome-shell">
+    <div class="welcome-topline"><span>悦居</span><small>YUEJU</small></div>
+    <section class="welcome-illustration" aria-label="温暖的小家插画">
+      <span class="welcome-cloud cloud-one"></span>
+      <span class="welcome-cloud cloud-two"></span>
+      <span class="welcome-sun"></span>
+      <svg viewBox="0 0 360 280" role="img" aria-label="带花园的小房子">
+        <path d="M37 242c47-25 92-9 135-14 56-7 96-25 151 4v30H37z" fill="#b9dfc4"/>
+        <path d="M72 131 177 47l109 84-15 16-94-70-91 70z" fill="#ee8c68" stroke="#594c42" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M94 132h167v108H94z" fill="#fff9e9" stroke="#594c42" stroke-width="4"/>
+        <path d="M94 132 177 65l84 67" fill="none" stroke="#594c42" stroke-width="4" stroke-linecap="round"/>
+        <path d="M155 240v-66c0-10 8-18 18-18s18 8 18 18v66" fill="#77bca7" stroke="#594c42" stroke-width="4"/>
+        <circle cx="181" cy="199" r="3.5" fill="#fff4c7"/>
+        <rect x="110" y="151" width="31" height="34" rx="8" fill="#acdce5" stroke="#594c42" stroke-width="4"/>
+        <path d="M125.5 152v33m-15-17h30" stroke="#fff9e9" stroke-width="3"/>
+        <rect x="210" y="151" width="31" height="34" rx="8" fill="#acdce5" stroke="#594c42" stroke-width="4"/>
+        <path d="M225.5 152v33m-15-17h30" stroke="#fff9e9" stroke-width="3"/>
+        <path d="M237 76V48h22v49" fill="#f6c76d" stroke="#594c42" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M56 237v-50m-14 18c0-12 28-12 28 0m-14 32c-22-8-25-28-8-29 7 2 9 10 8 29Zm0-12c20-7 25-25 10-28-8 1-11 10-10 28Z" fill="#77bca7" stroke="#594c42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M291 241v-43m-17 12c3-21 34-21 36 0-3 16-32 16-36 0Z" fill="#f6c76d" stroke="#594c42" stroke-width="3"/>
+        <circle cx="291" cy="208" r="5" fill="#594c42"/>
+        <path d="M109 244c4-14 18-14 22 0m77 0c4-14 18-14 22 0" fill="#ee8c68" stroke="#594c42" stroke-width="3" stroke-linecap="round"/>
+        <path d="M42 109c12-9 23-8 34 0M277 109c12-9 23-8 34 0" fill="none" stroke="#594c42" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="welcome-hello">欢迎回家</span>
+    </section>
+
+    <section class="welcome-copy">
+      <span class="welcome-kicker">找一间房，安一个家</span>
+      <h1>把日子，<br>住进喜欢的模样</h1>
+      <p>看看真实房源，比比通勤和租金。<br>不着急，慢慢挑到适合你的小天地。</p>
+    </section>
+
+    <section class="welcome-features" aria-label="悦居服务特点">
+      <div><span class="feature-face mint">房</span><b>一房一图</b><small>看房更直观</small></div>
+      <div><span class="feature-face apricot">约</span><b>在线预约</b><small>时间自己定</small></div>
+      <div><span class="feature-face yellow">选</span><b>帮你挑选</b><small>比较多套房源</small></div>
+    </section>
+
+    <div class="welcome-actions">
+      <a class="welcome-primary" href="index.html">开启找家之旅 <span>→</span></a>
+      <a class="welcome-secondary" href="houses.html">先随便逛逛</a>
+    </div>
+    <p class="welcome-footnote">全国 36 城 · 每一套房源都有独立照片</p>
+  </main>
+  <script>
+    (function () {
+      var query = window.location.search || '';
+      document.querySelectorAll('.welcome-actions a').forEach(function (link) {
+        link.href = link.getAttribute('href') + query;
+      });
+      document.querySelector('.welcome-primary').addEventListener('click', function () {
+        try { localStorage.setItem('yj_welcome_seen', '1'); } catch (e) {}
+      });
+      document.querySelector('.welcome-secondary').addEventListener('click', function () {
+        try { localStorage.setItem('yj_welcome_seen', '1'); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

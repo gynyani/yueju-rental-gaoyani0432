@@ -8,6 +8,9 @@
   const esc = YJ.ui.escapeHtml;
   const money = YJ.ui.money;
   const PAGE_SIZE = 10;
+  // 无封面时按 id 轮换兜底图，避免后台列表整列同一张占位图。
+  const FALLBACK_COVERS = Array.from({ length: 8 }, (_, i) => 'assets/images/house-0' + (i + 1) + '.jpg');
+  const fallbackCover = id => FALLBACK_COVERS[(Number(id) || 0) % FALLBACK_COVERS.length];
 
   const state = {
     panel: 'dashboard',
@@ -34,7 +37,8 @@
     ai: ['审计', '服务记录'],
     communities: ['小区', '小区库管理'],
     agents: ['经纪人', '经纪人管理'],
-    articles: ['内容', '内容管理']
+    articles: ['内容', '内容管理'],
+    banners: ['轮播图', '首页轮播图管理']
   };
 
   const ORDER_STATUS = { 1: ['待确认', 'warning'], 2: ['已确认', 'success'], 3: ['已签约', 'teal'], 4: ['已完成', 'sand'], 5: ['已取消', 'danger'] };
@@ -576,7 +580,7 @@
       const rows = state.houseList.map(house => {
         const online = Number(house.status) === 1;
         return '<tr>' +
-          '<td><div style="display:flex;align-items:center;gap:9px"><img src="' + esc(house.coverImg || 'assets/images/house-01.jpg') + '" alt="" style="width:46px;height:36px;object-fit:cover;border-radius:6px"><span style="font-weight:500">' + esc(house.title) + '</span></div></td>' +
+          '<td><div style="display:flex;align-items:center;gap:9px"><img src="' + esc(house.coverImg || fallbackCover(house.id)) + '" alt="" style="width:46px;height:36px;object-fit:cover;border-radius:6px"><span style="font-weight:500">' + esc(house.title) + '</span></div></td>' +
           '<td>' + esc(house.district) + '</td><td>' + esc(house.layout) + '</td><td>¥' + money(house.monthlyRent) + '</td>' +
           '<td>' + badge(online ? '在架' : '下架', online ? 'success' : 'danger') + '</td>' +
           '<td><div class="yj-table__actions"><button type="button" data-house-edit="' + house.id + '">编辑</button><button type="button" data-house-toggle="' + house.id + '" data-status="' + (online ? 0 : 1) + '">' + (online ? '下架' : '上架') + '</button><button class="danger" type="button" data-house-del="' + house.id + '">删除</button></div></td>' +
@@ -1084,7 +1088,7 @@
     }
   }
 
-  async function loadAgents(page) {
+  async function load选房顾问s(page) {
     state.pages.agents = page || 1;
     $('#agentsTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
     try {
@@ -1105,10 +1109,10 @@
           (online ? 0 : 1) + '">' + (online ? '停用' : '恢复') + '</button></div></td></tr>';
       });
       $('#agentsTable').innerHTML = table(['姓名 / 职级', '区域 / 门店', '从业 / 成交', '评分', '在租', '状态', '操作'], rows, '没有匹配的经纪人');
-      pager('#agentsPager', data.total, data.pageNum, loadAgents);
+      pager('#agentsPager', data.total, data.pageNum, load选房顾问s);
     } catch (e) {
       $('#agentsTable').innerHTML = YJ.ui.emptyState('经纪人加载失败', e.message, '<button class="yj-btn" id="agentRetry">重试</button>');
-      $('#agentRetry') && $('#agentRetry').addEventListener('click', () => loadAgents(1));
+      $('#agentRetry') && $('#agentRetry').addEventListener('click', () => load选房顾问s(1));
     }
   }
 
@@ -1141,11 +1145,36 @@
     }
   }
 
+  async function loadBanners() {
+    $('#bannersTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
+    try {
+      const list = await YJ.api.get('/admin/banners') || [];
+      const rows = list.map(item => {
+        const online = Number(item.status) === 1;
+        const cover = item.imageUrl
+          ? '<img src="' + esc(item.imageUrl) + '" style="width:84px;height:48px;object-fit:cover;border-radius:8px" onerror="this.style.opacity=.3">'
+          : '<span style="color:var(--moss)">无图</span>';
+        return '<tr><td>' + cover + '</td>' +
+          '<td style="max-width:240px"><strong>' + esc(item.title) + '</strong><br><span style="font-size:11px;color:var(--moss)">' + esc(item.subtitle || '') + '</span></td>' +
+          '<td style="max-width:180px"><span style="font-size:11px;color:var(--moss)">' + esc(item.linkUrl || '') + '</span></td>' +
+          '<td>' + num(item.sort) + '</td>' +
+          '<td>' + badge(online ? '展示中' : '已下架', online ? 'success' : 'danger') + '</td>' +
+          '<td><div class="yj-table__actions"><button type="button" data-banner-toggle="' + item.id + '" data-status="' +
+          (online ? 0 : 1) + '">' + (online ? '下架' : '上架') + '</button>' +
+          '<button class="danger" type="button" data-banner-del="' + item.id + '">删除</button></div></td></tr>';
+      });
+      $('#bannersTable').innerHTML = table(['配图', '标题 / 副标题', '跳转链接', '排序', '状态', '操作'], rows, '暂无轮播图');
+    } catch (e) {
+      $('#bannersTable').innerHTML = YJ.ui.emptyState('轮播图加载失败', e.message, '<button class="yj-btn" id="bannerRetry">重试</button>');
+      $('#bannerRetry') && $('#bannerRetry').addEventListener('click', () => loadBanners());
+    }
+  }
+
   ['community', 'agent', 'article'].forEach(kind => {
     const searchBtn = document.getElementById(kind + 'Search');
     if (searchBtn) searchBtn.addEventListener('click', () => {
       if (kind === 'community') loadCommunities(1);
-      if (kind === 'agent') loadAgents(1);
+      if (kind === 'agent') load选房顾问s(1);
       if (kind === 'article') loadArticles(1);
     });
   });
@@ -1166,7 +1195,7 @@
     try {
       await YJ.api.put('/admin/agents/' + btn.dataset.agentToggle + '/status', { status: Number(btn.dataset.status) });
       YJ.ui.toast('经纪人状态已更新');
-      loadAgents(state.pages.agents);
+      load选房顾问s(state.pages.agents);
     } catch (e) { YJ.ui.toast(e.message, 'error'); }
   });
 
@@ -1188,6 +1217,27 @@
       await YJ.api.del('/admin/articles/' + del.dataset.articleDel);
       YJ.ui.toast('文章已删除');
       loadArticles(state.pages.articles);
+    } catch (e) { YJ.ui.toast(e.message, 'error'); }
+  });
+
+  $('#bannersTable') && $('#bannersTable').addEventListener('click', async event => {
+    const toggle = event.target.closest('[data-banner-toggle]');
+    if (toggle) {
+      try {
+        await YJ.api.put('/admin/banners/' + toggle.dataset.bannerToggle + '/status', { status: Number(toggle.dataset.status) });
+        YJ.ui.toast('轮播图状态已更新');
+        loadBanners();
+      } catch (e) { YJ.ui.toast(e.message, 'error'); }
+      return;
+    }
+    const del = event.target.closest('[data-banner-del]');
+    if (!del) return;
+    const confirmed = await YJ.ui.confirmDialog({ title: '删除轮播图', message: '删除后不可恢复，确定继续吗？', danger: true });
+    if (!confirmed) return;
+    try {
+      await YJ.api.del('/admin/banners/' + del.dataset.bannerDel);
+      YJ.ui.toast('轮播图已删除');
+      loadBanners();
     } catch (e) { YJ.ui.toast(e.message, 'error'); }
   });
 
@@ -1214,8 +1264,9 @@
     users: loadUsers,
     demands: loadDemands,
     communities: loadCommunities,
-    agents: loadAgents,
+    agents: load选房顾问s,
     articles: loadArticles,
+    banners: loadBanners,
     ai: loadAi
   };
 

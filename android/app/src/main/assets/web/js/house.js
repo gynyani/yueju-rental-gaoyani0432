@@ -197,7 +197,7 @@
     $('#communityBlock').hidden = false;
     $('#communityLink').href = 'community.html?id=' + community.id;
     $('#communityInline').innerHTML =
-      '<div class="gao_community-inline__media"><img src="' + YJ.ui.escapeHtml(community.coverImg || 'assets/images/district-xinghai.jpg') +
+      '<div class="gao_community-inline__media"><img src="' + YJ.ui.escapeHtml(community.coverImg || ('assets/images/house-0' + ((Number(community.id) || 0) % 8 + 1) + '.jpg')) +
       '" alt="' + YJ.ui.escapeHtml(community.name) + '"></div>' +
       '<div class="gao_community-inline__body"><h3><a href="community.html?id=' + community.id + '">' +
       YJ.ui.escapeHtml(community.name) + '</a></h3>' +
@@ -211,7 +211,7 @@
       '<span><b>' + YJ.ui.money(community.houseCount || 0) + '</b> 套在租</span></div></div>';
   }
 
-  function renderAgent(agent) {
+  function render选房顾问(agent) {
     if (!agent) return;
     $('#agentPanel').hidden = false;
     $('#agentPanel').innerHTML =
@@ -267,7 +267,7 @@
       renderComments(page.comments, data.avgScore);
       renderPoi(house, data.nearby);
       renderCommunity(data.community);
-      renderAgent(data.agent);
+      render选房顾问(data.agent);
       const compareBtn = $('#detailCompare');
       if (compareBtn) {
         compareBtn.dataset.compareId = house.id;

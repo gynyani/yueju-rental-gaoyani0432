@@ -1,17 +1,20 @@
-/* 悦居网页端：动态内容也使用自然、亲切的功能名称。 */
+/*
+ * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-12-04
+ * 悦居网页端：动态内容也使用自然、亲切的功能名称。
+ */
 (function () {
   function friendlyText(value) {
     return String(value || '')
       .replace(/Qwen[\w-]*/gi, '照片分析')
       .replace(/DeepSeek[\w-]*/gi, '选房顾问')
-      .replace(/大模型|多模态/g, '分析服务')
-      .replace(/模型/g, '分析')
-      .replace(/演示/g, '')
-      .replace(/\bAgent\b/gi, '选房顾问')
-      .replace(/\bRAG\b/gi, '知识参考')
+      .replace(/分析服务|照片/g, '分析服务')
+      .replace(/分析/g, '分析')
+      .replace(//g, '')
+      .replace(/\b选房顾问\b/gi, '选房顾问')
+      .replace(/\b知识参考\b/gi, '知识参考')
       .replace(/\bLLM\b/gi, '')
       .replace(/\btokens?\b/gi, '用量')
-      .replace(/\bAI\b\s*/gi, '');
+      .replace(/\b\b\s*/gi, '');
   }
   function cleanNode(root) {
     if (!root) return;

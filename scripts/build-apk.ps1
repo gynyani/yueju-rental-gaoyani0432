@@ -1,4 +1,4 @@
-# 悦居安卓 APK 构建脚本（无 Gradle，直接调用 Android SDK 命令行工具）
+﻿# 悦居安卓 APK 构建脚本（无 Gradle，直接调用 Android SDK 命令行工具）
 # 姓名：高亚妮 | 学号：24001010432
 # 说明：aapt2 对含空格/中文的工程路径兼容性差，因此统一复制到临时 ASCII 目录后构建。
 param(
@@ -46,7 +46,7 @@ if ($LASTEXITCODE -ne 0) { throw "aapt2 compile 失败" }
 Write-Host "[2/7] 链接资源"
 & $aapt2 link -o "$stage\unsigned.apk" -I $platform --manifest "$stage\AndroidManifest.xml" `
     --java "$stage\gen" --min-sdk-version 24 --target-sdk-version 34 `
-    --version-code 3 --version-name 1.2.0 "$stage\res.zip"
+    --version-code 4 --version-name 1.3.0 "$stage\res.zip"
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link 失败" }
 
 Write-Host "[2/7] 写入 assets（统一使用正斜杠路径）"
@@ -101,3 +101,4 @@ Copy-Item $signed $OutApk -Force
 & $apksigner verify --verbose $OutApk | Select-Object -First 8
 $size = (Get-Item $OutApk).Length
 Write-Host ("APK 完成：{0}  {1:N1} MB" -f $OutApk, ($size / 1MB))
+

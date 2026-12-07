@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
     private static final String PREFS = "yueju_app";
     private static final String KEY_API = "api_base";
     private static final String KEY_WELCOME = "welcome_seen";
-    private static final String DEFAULT_API = "http://10.0.2.2:8080/api";
+    private static final String DEFAULT_API = "http://172.20.10.2:8080/api";
     private static final int FILE_CHOOSER = 4102;
 
     private WebView webView;

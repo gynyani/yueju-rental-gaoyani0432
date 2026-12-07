@@ -18,6 +18,7 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/friendly-base.css">
   <link rel="stylesheet" href="css/friendly.css">
+  <link rel="stylesheet" href="css/app-friendly.css">
 </head>
 <body>
   <header class="gao_nav">
@@ -96,10 +97,12 @@
             </div>
           </form>
 
-          <div class="pt-hero__badges">
-            <span><i></i>一房一图，不重复套图</span>
-            <span><i></i>在线预约看房</span>
-            <span><i></i>网页与 APP 共用 照片分析</span>
+          <div class="pt-hero__tip">
+            <i>提醒</i>
+            <div>
+              <strong>租房小提醒</strong>
+              <p>先定通勤上限和预算，再沿地铁沿线筛选；看房带上证件，把押金退还、维修责任和水电交接都写进合同。</p>
+            </div>
           </div>
         </div>
 
@@ -128,6 +131,13 @@
           </div>
         </aside>
       </div>
+    </section>
+
+    <section class="pt-container pt-banner" id="homeBanner" aria-label="平台推荐" hidden>
+      <div class="pt-banner__viewport">
+        <div class="pt-banner__track" id="bannerTrack"></div>
+      </div>
+      <div class="pt-banner__dots" id="bannerDots" role="tablist" aria-label="推荐切换"></div>
     </section>
 
     <nav class="pt-container pt-quick" aria-label="快捷入口">
@@ -224,5 +234,6 @@
   <script src="js/ui.js"></script>
   <script src="js/index.js"></script>
   <script src="js/friendly.js"></script>
+  <script src="js/app-friendly.js"></script>
 </body>
 </html>

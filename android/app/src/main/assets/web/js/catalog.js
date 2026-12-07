@@ -11,6 +11,12 @@
   const districts = ['中山区', '西岗区', '沙河口区', '甘井子区', '高新园区', '金州区', '旅顺口区', '开发区'];
   function cityParams(params) { params.set('city', city.code); return params; }
   const AVATAR_COLORS = ['#0e3b36', '#c75b39', '#7c8f86', '#8a6a3f', '#175a50', '#9c4a33'];
+  // 无封面时按 id 轮换兜底图，避免一列卡片全部落到同一张占位图上。
+  const FALLBACK_COVERS = ['house-01.jpg', 'house-02.jpg', 'house-03.jpg', 'house-04.jpg',
+    'house-05.jpg', 'house-06.jpg', 'house-07.jpg', 'house-08.jpg'].map(n => 'assets/images/' + n);
+  function fallbackCover(id) {
+    return FALLBACK_COVERS[(Number(id) || 0) % FALLBACK_COVERS.length];
+  }
 
   function tagsOf(value, limit) {
     return String(value || '').split(',').map(tag => tag.trim()).filter(Boolean).slice(0, limit || 4);
@@ -80,7 +86,7 @@
     const tags = tagsOf(item.tags, 3);
     return '<article class="gao_community-card reveal">' +
       '<div class="gao_community-card__media">' +
-      '<a href="community.html?id=' + item.id + '"><img src="' + esc(item.coverImg || 'assets/images/district-xinghai.jpg') +
+      '<a href="community.html?id=' + item.id + '"><img src="' + esc(item.coverImg || fallbackCover(item.id)) +
       '" alt="' + esc(item.name) + '" loading="lazy"></a>' +
       '<span class="yj-badge">' + esc(item.district) + '</span></div>' +
       '<div class="gao_community-card__body">' +
@@ -121,12 +127,12 @@
         '<div style="display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap">' +
         badge(item.category) + badge(dateText(item.publishTime), 'sand') +
         '<span style="color:rgba(247,243,234,.7);font-size:11px">' + (item.views || 0) + ' 次阅读</span></div></div>' +
-        '<div class="gao_article-feature__media"><img src="' + esc(item.coverImg || 'assets/images/district-xinghai.jpg') +
+        '<div class="gao_article-feature__media"><img src="' + esc(item.coverImg || fallbackCover(item.id)) +
         '" alt="' + esc(item.title) + '"></div></div>';
     }
     return '<article class="gao_article-row reveal">' +
       '<div class="gao_article-row__thumb"><a href="article.html?id=' + item.id + '">' +
-      '<img src="' + esc(item.coverImg || 'assets/images/district-xinghai.jpg') + '" alt="' + esc(item.title) +
+      '<img src="' + esc(item.coverImg || fallbackCover(item.id)) + '" alt="' + esc(item.title) +
       '" loading="lazy"></a></div>' +
       '<div class="gao_article-row__body">' + badge(item.category) +
       '<h3><a href="article.html?id=' + item.id + '">' + esc(item.title) + '</a></h3>' +
@@ -337,7 +343,7 @@
   }
 
   // ==================== 经纪人 ====================
-  function initAgents() {
+  function init选房顾问s() {
     const grid = $('#agentGrid');
     const pager = $('#agentPager');
     const count = $('#agentCount');
@@ -405,7 +411,7 @@
     load(state.page);
   }
 
-  function initAgentDetail() {
+  function init选房顾问Detail() {
     const id = new URLSearchParams(location.search).get('id') || '1';
     const main = $('#agentDetail');
     YJ.api.get('/portal/agents/' + encodeURIComponent(id)).then(data => {
@@ -523,7 +529,7 @@
         esc(article.title) + '</h1>' +
         '<p style="color:var(--moss)">' + esc(article.author) + ' · ' + (article.views || 0) + ' 次阅读</p>' +
         '<div style="aspect-ratio:16/7;overflow:hidden;border-radius:var(--radius);margin:22px 0;background:var(--sand)">' +
-        '<img src="' + esc(article.coverImg || 'assets/images/district-xinghai.jpg') + '" alt="' + esc(article.title) +
+        '<img src="' + esc(article.coverImg || fallbackCover(article.id)) + '" alt="' + esc(article.title) +
         '" style="width:100%;height:100%;object-fit:cover"></div>' +
         '<p style="font-size:17px;color:var(--ink-soft);font-weight:500">' + esc(article.summary) + '</p>' +
         '<div class="gao_article-content" style="max-width:760px">' +
@@ -709,8 +715,8 @@
   const initializers = {
     communities: initCommunities,
     community: initCommunityDetail,
-    agents: initAgents,
-    agent: initAgentDetail,
+    agents: init选房顾问s,
+    agent: init选房顾问Detail,
     articles: initArticles,
     article: initArticleDetail,
     market: initMarket,

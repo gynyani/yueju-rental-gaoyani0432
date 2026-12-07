@@ -51,10 +51,10 @@
   .gao_menu a.is-active::after { display: none; }
   .gao_nav__actions > a, .gao_nav__actions .yj-btn { border-radius: 13px; }
   .gao_city-trigger { border-radius: 12px; background: #fffdf7; }
-  .gao_pagehead { padding: 54px 0 42px; }
-  .gao_section { padding: 70px 0; }
-  .gao_section--tight { padding: 48px 0; }
-  .gao_footer { padding: 56px 0 26px; }
+  .gao_pagehead { padding: 32px 0 24px; }
+  .gao_section { padding: 38px 0; }
+  .gao_section--tight { padding: 28px 0; }
+  .gao_footer { padding: 42px 0 24px; }
   .gao_footer__inner { padding-bottom: 30px; }
   .yj-house-card:hover { transform: translateY(-3px); box-shadow: 0 7px 0 rgba(111, 91, 66, .08); border-color: #cbbda5; }
   .gao_auth-card { padding: 38px; }
@@ -94,3 +94,365 @@
 
 /* 照片页的空预览不显示破图图标。 */
 #visionImage:not([src]), #visionImage[src=""] { visibility: hidden; }
+
+/* ============================================================
+   温馨亲切化收尾：暖奶油底色、柔和圆角、轻暖阴影，减少空旷冷感
+   ============================================================ */
+body {
+  background-color: #fff8e9;
+  background-image:
+    radial-gradient(rgba(126, 155, 128, .08) .8px, transparent .8px),
+    linear-gradient(180deg, #fff8e9 0%, #fdf3e2 100%);
+  background-size: 16px 16px, 100% 100%;
+  line-height: 1.75;
+}
+
+/* 首屏：暖米色渐变 + 柔和色块，文字换成暖棕 */
+.pt-hero {
+  background: linear-gradient(155deg, #fff6e6 0%, #f8f0dc 58%, #f1f3e1 100%);
+  border-bottom: 2px solid #ecdcc2;
+  padding: 12px 0 20px;
+  position: relative;
+  overflow: hidden;
+}
+.pt-hero::before {
+  content: "";
+  position: absolute;
+  width: 230px; height: 230px;
+  right: -70px; top: -90px;
+  border-radius: 50%;
+  background: #fbe3b8;
+  opacity: .5;
+  pointer-events: none;
+}
+.pt-hero::after {
+  content: "";
+  position: absolute;
+  width: 160px; height: 160px;
+  right: 180px; bottom: -100px;
+  border-radius: 50%;
+  background: #f6cfc0;
+  opacity: .32;
+  pointer-events: none;
+}
+.pt-hero__inner { position: relative; z-index: 1; }
+.pt-hero h1 { color: #4a4036; }
+.pt-hero__lead { color: #7b6f60; margin: 8px 0 14px; }
+.pt-hero__count { color: #8a7c6a; }
+.pt-breadcrumb, .pt-breadcrumb a { color: #a08f7a; }
+.pt-breadcrumb { margin-bottom: 10px; }
+
+/* 首屏温馨提示小卡 */
+.pt-hero__tip {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: rgba(255, 253, 247, .82);
+  border: 1px dashed #d9c3a0;
+  border-radius: 18px;
+}
+.pt-hero__tip i {
+  width: 38px; height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #fde8dc;
+  color: #bd6d50;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pt-hero__tip strong { display: block; font-size: 14px; color: #4a4036; }
+.pt-hero__tip p { margin-top: 3px; font-size: 12.5px; line-height: 1.7; color: #7b6f60; }
+
+/* 搜索框：暖白卡片、圆角、暖阴影 */
+.pt-search {
+  background: #fffdf7;
+  border: 2px solid #ecdcc2;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(120, 92, 58, .10);
+}
+.pt-field span { color: #9b8a73; }
+.pt-field select, .pt-field input {
+  background: #fff;
+  border: 1.5px solid #e6d7bf;
+  border-radius: 13px;
+  color: #51483f;
+}
+.pt-search__hot button {
+  background: #fffaf0;
+  border: 1px solid #ecdcc2;
+  border-radius: 11px;
+  color: #857665;
+}
+
+/* 首屏右侧概况卡片 */
+.pt-side-card {
+  background: #fffdf7;
+  border: 2px solid #ecdcc2;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(120, 92, 58, .09);
+}
+.pt-side-card__head h2 { color: #4a4036; }
+.pt-stat-grid { border-top-color: #f0e6d3; border-left-color: #f0e6d3; margin-top: 12px; }
+.pt-stat-grid > div { border-right-color: #f0e6d3; border-bottom-color: #f0e6d3; padding: 10px; }
+.pt-stat-grid span { color: #9b8a73; }
+.pt-stat-grid b { color: #51483f; }
+.pt-side-card__districts { border-top-color: #f0e6d3; margin-top: 12px; padding-top: 10px; }
+.pt-side-card__districts ul { gap: 6px; }
+.pt-side-card__districts li { color: #6b5f51; }
+
+/* 快捷入口 */
+.pt-quick { margin-top: 16px; gap: 14px; }
+.pt-content__side { gap: 14px; }
+.pt-quick a {
+  background: #fffdf7;
+  border: 2px solid #ecdcc2;
+  border-radius: 19px;
+  min-height: 64px;
+  box-shadow: 0 6px 16px rgba(120, 92, 58, .07);
+  transition: transform .18s var(--ease), border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.pt-quick a:hover { transform: translateY(-2px); border-color: #d9c3a0; }
+.pt-quick strong { color: #4a4036; }
+.pt-quick span { color: #9b8a73; }
+
+/* 内容区块与侧栏小卡 */
+.pt-content { gap: 22px; margin-top: 20px; }
+.pt-block-head { border-bottom-color: #e6d7bf; padding-bottom: 10px; }
+.pt-block-head h2 { color: #4a4036; display: flex; align-items: center; gap: 10px; }
+.pt-block-head h2::before {
+  content: "";
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--coral, #ec8b68);
+  box-shadow: 0 0 0 4px rgba(236, 139, 104, .18);
+  flex: 0 0 9px;
+}
+.pt-block-head p { color: #9b8a73; }
+.pt-block-head a { color: #4e8c76; }
+.pt-city-section { margin-top: 22px; }
+.pt-ai-band { margin-top: 22px; }
+.pt-side-box {
+  background: #fffdf7;
+  border: 2px solid #ecdcc2;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(120, 92, 58, .07);
+}
+.pt-side-box h3 {
+  color: #4a4036;
+  border-bottom-color: #f0e6d3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pt-side-box h3::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #5ca992;
+  flex: 0 0 7px;
+}
+.pt-rank-list a { color: #6b5f51; }
+.pt-rank-list .n { background: #f3ead6; color: #9b8a73; }
+.pt-mini-market th { color: #9b8a73; }
+.pt-mini-market td { border-bottom-color: #f0e6d3; color: #6b5f51; }
+.pt-guide-list strong { color: #4a4036; }
+.pt-guide-list span { color: #9b8a73; }
+.pt-guide-list a { border-bottom-color: #f0e6d3; }
+
+/* 房源卡片：更圆润、暖边框、暖阴影，内边距略放松 */
+.pt-listing-grid { gap: 18px; margin-top: 12px; }
+.yj-house-card {
+  border: 2px solid #ecdcc2;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(120, 92, 58, .08);
+}
+.yj-house-card__body { padding: 17px 18px 18px; }
+.yj-house-card h3 { color: #4a4036; }
+.yj-house-card__meta { color: #8b7e70; }
+.yj-house-card:hover {
+  box-shadow: 0 14px 32px rgba(120, 92, 58, .14);
+  border-color: #d9c3a0;
+}
+
+/* 城市卡片 */
+.pt-city-tile { border-radius: 17px; border: 2px solid #fff; }
+
+/* AI 推荐条：暖绿渐变替代冷深青 */
+.pt-ai-band {
+  background: linear-gradient(120deg, #55997f 0%, #3f826e 58%, #2f6b5c 100%);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 14px 34px rgba(57, 124, 107, .25);
+}
+.pt-ai-band h2 { color: #ffffff; }
+.pt-ai-band p { color: rgba(255, 255, 255, .94); }
+.pt-ai-band__actions a {
+  border-color: rgba(255, 255, 255, .55);
+  color: #ffffff;
+}
+.pt-ai-band__actions a:first-child {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+
+/* 通用内容卡片统一暖调 */
+.yj-card, .gao_community-card, .gao_agent-card, .gao_article-row,
+.gao_market-panel, .gao_advisor-panel, .gao_contract-panel, .gao_booking,
+.gao_list-aside, .gao_profile__aside, .gao_settings-card {
+  border: 2px solid #ecdcc2;
+  box-shadow: 0 6px 18px rgba(120, 92, 58, .07);
+}
+
+/* 分页与标签的暖棕描边 */
+.yj-chip, .yj-icon-btn { border-color: #e6d7bf; }
+.yj-badge { border-radius: 10px; }
+
+/* 资讯列表行：卡片化后补内边距，避免右侧日期/阅读数/来源贴边被圆角裁掉 */
+.gao_article-row {
+  padding: 16px 22px;
+  overflow: hidden;
+}
+.gao_article-row__meta { flex-shrink: 0; }
+@media (max-width: 900px) {
+  .gao_article-row { padding: 14px 16px; }
+}
+@media (max-width: 720px) {
+  .gao_article-row { padding: 12px 14px; }
+}
+
+/* 内页页头与列表 */
+.gao_pagehead {
+  background: linear-gradient(160deg, #fff6e6 0%, #f7f0dc 100%);
+  border-bottom-color: #ecdcc2;
+}
+.gao_pagehead h1 { color: #4a4036; }
+.gao_pagehead__lead { color: #7b6f60; }
+.gao_list-grid, .gao_collection-grid, .gao_home-featured { gap: 18px; }
+.yj-city-card {
+  background: #fffdf7;
+  border: 2px solid #ecdcc2;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(120, 92, 58, .07);
+}
+
+/* ============================================================
+   内页间距统一收紧：页头 / 区块 / 列表 / 详情 / 顾问布局
+   ============================================================ */
+.gao_pagehead { padding: 24px 0 18px; }
+.gao_pagehead h1 { margin-top: 6px; }
+.gao_pagehead__lead { margin-top: 8px; }
+
+.gao_section { padding: 32px 0; }
+.gao_section--tight { padding: 24px 0; }
+.gao_section__head { margin-bottom: 22px; }
+
+/* 列表页：侧栏与卡片网格 */
+.gao_list-layout { gap: 22px; }
+.gao_list-aside { gap: 14px; }
+.gao_list-grid,
+.gao_collection-grid,
+.gao_home-featured { gap: 16px; }
+
+/* 房源详情：左右两栏与分块 */
+.gao_detail-top { gap: 28px; }
+.gao_detail-sections { gap: 28px; margin-top: 30px; }
+.gao_detail-block { padding: 22px; }
+.gao_detail-block + .gao_detail-block { margin-top: 14px; }
+
+/* AI 顾问 / 合同 / 需求表单布局 */
+.gao_advisor-layout,
+.gao_contract-layout,
+.gao_demand-layout { gap: 22px; }
+.gao_advisor-panel { padding: 22px; }
+
+/* 小区 / 经纪人网格、行情指标与我的页 */
+.gao_community-grid,
+.gao_agent-grid { gap: 16px; }
+.gao_market-metrics { margin-bottom: 20px; }
+.gao_me-panels { margin-top: 20px; }
+.gao_admin-panel__head { margin: 16px 0 10px; }
+
+/* 资讯头条大卡内边距 */
+.gao_article-feature { margin-bottom: 24px; }
+.gao_article-feature__copy { padding: 26px 28px; }
+
+@media (max-width: 720px) {
+  .pt-hero { padding: 24px 0 26px; }
+  .pt-side-card, .pt-side-box { padding: 16px; }
+  .pt-ai-band { padding: 20px; border-radius: 20px; }
+  .gao_section, .gao_section--tight { padding: 22px 0; }
+  .gao_detail-sections { margin-top: 20px; }
+}
+
+/* 首页轮播 Banner */
+.pt-banner { margin: 18px auto 4px; }
+.pt-banner__viewport {
+  position: relative;
+  height: 184px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(60, 48, 32, .16);
+}
+.pt-banner__track { position: absolute; inset: 0; }
+.pt-banner__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  text-decoration: none;
+  color: #fff;
+  opacity: 0;
+  transition: opacity .5s ease;
+  z-index: 0;
+}
+.pt-banner__slide.is-active { opacity: 1; z-index: 1; }
+.pt-banner__mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(30, 26, 18, .05) 30%, rgba(30, 26, 18, .55) 100%);
+}
+.pt-banner__text {
+  position: relative;
+  z-index: 1;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pt-banner__text strong { font-size: 19px; font-weight: 700; letter-spacing: .5px; }
+.pt-banner__text span { font-size: 13px; opacity: .92; }
+.pt-banner__dots {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.pt-banner__dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+  cursor: pointer;
+  padding: 0;
+  transition: all .2s ease;
+}
+.pt-banner__dot.is-active { width: 20px; border-radius: 6px; background: #fff; }
+
+@media (max-width: 720px) {
+  .pt-banner__viewport { height: 150px; border-radius: 16px; }
+  .pt-banner__text { padding: 16px 18px; }
+  .pt-banner__text strong { font-size: 16px; }
+}

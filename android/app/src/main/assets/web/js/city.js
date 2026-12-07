@@ -3,7 +3,7 @@
  * city.js：全国城市上下文、顶部切换器与城市选择弹层
  */
 (function () {
-  const STORAGE_KEY = 'yueju.city.v1';
+  const STO知识参考E_KEY = 'yueju.city.v1';
   const fallback = Array.isArray(window.YJ_CITY_FALLBACK) ? window.YJ_CITY_FALLBACK : [];
   let listCache = [];
   let loading = null;
@@ -32,7 +32,7 @@
 
   function read() {
     try {
-      return normalize(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'));
+      return normalize(JSON.parse(localStorage.getItem(STO知识参考E_KEY) || 'null'));
     } catch (e) {
       return null;
     }
@@ -69,7 +69,7 @@
 
   function save(city) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(city));
+      localStorage.setItem(STO知识参考E_KEY, JSON.stringify(city));
     } catch (e) { /* 本地存储不可用时仅影响下次默认城市 */ }
   }
 
@@ -226,7 +226,7 @@
     cover: coverOf,
     open: openModal,
     close: closeModal,
-    storageKey: STORAGE_KEY
+    storageKey: STO知识参考E_KEY
   };
 
   if (document.readyState === 'loading') {
