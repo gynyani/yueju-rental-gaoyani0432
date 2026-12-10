@@ -1,0 +1,20 @@
+# Netlify 部署配置：发布目录为前端 web/，无需构建命令
+# 后端是 SpringBoot + MySQL，静态托管跑不了，因此线上版本读取 web/assets/demo 里的数据快照
+[build]
+  publish = "web"
+  command = ""
+
+# 快照与静态资源允许浏览器缓存一小时，减少重复下载
+[[headers]]
+  for = "/assets/demo/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# 关掉 Netlify 对 HTML/JS 的自动加工，避免改写代码影响 <use> 引用
+[build.processing]
+  skip_processing = true

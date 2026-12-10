@@ -1,0 +1,22 @@
+{
+ "ai/info": "d001.json",
+ "portal/agents/1": "d002.json",
+ "portal/agents?pageNum=1&pageSize=12&city=dalian": "d003.json",
+ "portal/articles/1": "d004.json",
+ "portal/articles?pageNum=1&pageSize=10&city=dalian": "d005.json",
+ "portal/cities": "d006.json",
+ "portal/cities/dalian": "d007.json",
+ "portal/communities/1": "d008.json",
+ "portal/communities?pageNum=1&pageSize=12&city=dalian": "d009.json",
+ "portal/communities?pageSize=50&sort=default&city=%E5%A4%A7%E8%BF%9E": "d010.json",
+ "portal/communities?pageSize=50&sort=default&city=dalian": "d011.json",
+ "portal/home?city=dalian": "d012.json",
+ "portal/houses/1256": "d013.json",
+ "portal/houses/1261": "d014.json",
+ "portal/houses?pageNum=1&pageSize=9&city=%E5%A4%A7%E8%BF%9E&sort=latest": "d015.json",
+ "portal/houses?pageNum=1&pageSize=9&city=dalian&keyword=%E5%9C%B0%E9%93%81&sort=latest": "d016.json",
+ "portal/houses?pageNum=1&pageSize=9&city=dalian&sort=latest": "d017.json",
+ "portal/market?city=dalian": "d018.json",
+ "portal/meta?city=%E5%A4%A7%E8%BF%9E": "d019.json",
+ "portal/meta?city=dalian": "d020.json"
+}

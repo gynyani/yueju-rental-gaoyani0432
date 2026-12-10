@@ -57,9 +57,46 @@
     return h;
   }
 
+  // 【部署演示模式】Netlify 等静态托管只能放前端，后端 Java 服务跑不起来。
+  // 判断依据：当前不是 localhost / 127.0.0.1 打开，就认为是在线预览，
+  // 此时所有 GET 请求改为读取 assets/demo 下的静态数据快照，页面照样有内容。
+  const DEMO = !/^(localhost|127\.0\.0\.1|::1|)$/.test(location.hostname)
+    || /[?&]demo=1/.test(location.search);   // 本地想看演示效果时，地址后加 ?demo=1
+  let demoIndex = null;
+
+  // 从静态快照取数据（path 已包含查询串）
+  async function demoData(path) {
+    if (!demoIndex) {
+      try {
+        const res = await fetch('assets/demo/index.json', { cache: 'no-store' });
+        demoIndex = await res.json();
+      } catch (e) {
+        demoIndex = {};
+      }
+    }
+    const key = String(path).replace(/^\/+/, '');
+    let file = demoIndex[key];
+    if (!file) {
+      // 查询串不同（分页、筛选）时退一步，按接口路径匹配同一份快照
+      const clean = key.split('?')[0];
+      const hit = Object.keys(demoIndex).find(function (k) { return k.split('?')[0] === clean; });
+      if (hit) file = demoIndex[hit];
+    }
+    if (!file) throw new Error('演示环境暂无该数据，本地运行后端可查看完整内容');
+    const res = await fetch('assets/demo/' + file, { cache: 'no-store' });
+    const payload = await res.json();
+    return payload && typeof payload === 'object' && 'data' in payload ? payload.data : payload;
+  }
+
   // 请求（path, options）
   async function request(path, options) {
     const opt = options || {};
+    if (DEMO) {
+      if ((opt.method || 'GET').toUpperCase() !== 'GET') {
+        throw new Error('在线演示为只读版本：登录、收藏、下单等写操作请在本地启动后端后使用');
+      }
+      return demoData(path);
+    }
     const init = {
       method: opt.method || 'GET',
       headers: headers(opt.headers, opt.auth),
@@ -104,6 +141,9 @@
 
   // 流式输出（path, body, handlers）
   async function stream(path, body, handlers) {
+    if (DEMO) {
+      throw new Error('在线演示为只读版本：AI 流式对话需要本地启动后端服务');
+    }
     const h = headers({ 'Content-Type': 'application/json', Accept: 'text/event-stream' }, true);
     let response;
     try {
