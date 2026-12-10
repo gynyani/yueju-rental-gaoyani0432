@@ -12,7 +12,9 @@
  */
 (function () {
   /*
-   * 【图标清单】ICON_NAMES：全站使用的 47 个图标名，全部取自阿里巴巴 iconfont（www.iconfont.cn）
+   * 【图标清单】ICON_NAMES：脚本动态渲染用的 47 个图标名，全部取自阿里巴巴 iconfont（www.iconfont.cn）
+   * 另有 23 个页面装饰用的线性图标（品牌 logo、搜索放大镜、登录输入框、后台导航等）
+   * 不经过本函数，直接在 HTML 里写 <use href="#icon-名字">，两者合并成雪碧图的 70 个 symbol
    * 来源：① Ant Design 官方图标库（cid=9402）② SDICS 通用图标库-单色（cid=54209）
    *       ③ 公寓配套设施小图标（cid=21410）④ 单图标搜索：树叶 / 阳台 / 引号
    * 图标本体不写在这里，统一放在 assets/icons/iconfont.js 的 SVG Symbol 雪碧图中，
