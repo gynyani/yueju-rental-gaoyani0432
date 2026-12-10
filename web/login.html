@@ -24,6 +24,9 @@
   <link rel="stylesheet" href="css/friendly.css">
 </head>
 <body>
+<!-- Symbol 图标雪碧图：整页图标只在这里定义一次，页面里用 <svg class="yj-icon"><use href="#icon-名字"></use></svg> 引用 -->
+<script src="assets/icons/iconfont.js"></script>
+
   <div class="gao_auth">
     <aside class="gao_auth__visual">
       <img src="assets/images/footer-community.png" alt="绿树与花园环绕的温馨住宅">
@@ -54,14 +57,14 @@
           <div class="yj-field">
             <label for="loginUsername">用户名</label>
             <div class="yj-input-group">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.6-3.4 3.4-5 7-5s6.4 1.6 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <svg class="yj-icon"><use href="#icon-user-line"></use></svg>
               <input id="loginUsername" autocomplete="username" placeholder="租客用户名" required>
             </div>
           </div>
           <div class="yj-field">
             <label for="loginPassword">密码</label>
             <div class="yj-input-group">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></svg>
+              <svg class="yj-icon"><use href="#icon-lock-line"></use></svg>
               <input id="loginPassword" type="password" autocomplete="current-password" placeholder="至少 6 位密码" required>
               <button type="button" id="togglePassword" aria-label="显示密码" style="background:transparent;color:var(--moss);padding:0 12px">显示</button>
             </div>

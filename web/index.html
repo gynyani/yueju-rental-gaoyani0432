@@ -26,14 +26,13 @@
   <link rel="stylesheet" href="css/friendly.css">
 </head>
 <body>
+<!-- Symbol 图标雪碧图：整页图标只在这里定义一次，页面里用 <svg class="yj-icon"><use href="#icon-名字"></use></svg> 引用 -->
+<script src="assets/icons/iconfont.js"></script>
+
   <header class="gao_nav">
     <div class="gao_nav__inner">
       <a class="gao_brand" href="index.html" aria-label="悦居首页">
-        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M6 19.5 20 7l14 12.5" stroke="#0f6b5b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M10 18v15h20V18" stroke="#0f6b5b" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M16 33V23h8v10" stroke="#e6532f" stroke-width="1.8" stroke-linejoin="round"/>
-        </svg>
+        <svg class="yj-icon" aria-hidden="true"><use href="#icon-brand-green"></use></svg>
         <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span>
       </a>
       <nav class="gao_menu" aria-label="主导航">
@@ -149,7 +148,7 @@
       <a href="houses.html"><i>房</i><div><strong>找房源</strong><span>区域、租金、户型、地铁</span></div></a>
       <a href="communities.html"><i>区</i><div><strong>找小区</strong><span>小区底价与在租套数</span></div></a>
       <a href="market.html"><i>价</i><div><strong>查行情</strong><span>城市与区县租金走势</span></div></a>
-      <a href="ai-advisor.html"><i></i><div><strong>帮你选房</strong><span>按预算和通勤给出取舍</span></div></a>
+      <a href="ai-advisor.html"><i><svg class="yj-icon" aria-hidden="true"><use href="#icon-spark"></use></svg></i><div><strong>帮你选房</strong><span>按预算和通勤给出取舍</span></div></a>
     </nav>
 
     <div class="pt-container pt-content">

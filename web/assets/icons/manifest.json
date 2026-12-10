@@ -2,7 +2,7 @@
   "project": "悦居租房",
   "source_platform": "阿里巴巴 iconfont（https://www.iconfont.cn/）",
   "count": 47,
-  "usage": "web/js/ui.js 内联渲染；本目录保留可独立使用、可离线查看的 SVG 原文件。",
+  "usage": "推荐用法：页面引入 assets/icons/iconfont.js 后，写 <svg class=\"yj-icon\"><use href=\"#icon-名字\"></use></svg>。项目实际入口为 web/js/ui.js 的 icon(name, extra)。",
   "license_note": "图标权利归对应作者/图标库所有。本课程项目保留来源信息；再分发或商用时请遵守 iconfont 平台及源图标库的授权说明。",
   "icons": [
     {
@@ -566,5 +566,40 @@
       "fill": "currentColor",
       "sha256": "1ea681a64a6d24ba46e11831ff19f911fb70aa2e9470106c7679104aa6f34645"
     }
-  ]
+  ],
+  "sprite": {
+    "file": "iconfont.js",
+    "type": "svg-symbol-sprite",
+    "count": 70,
+    "note": "由 70 个 <symbol> 组成：47 个阿里 iconfont 图标 + 23 个页面手绘线性图标（品牌 logo 4 个配色变体、登录输入框、后台导航等），id 统一为 icon-图标名"
+  },
+  "hand_drawn": {
+    "count": 23,
+    "suffix_note": "手绘线性图标保留原始 stroke 线条，<symbol> 上标注 fill=none，外观与改造前一致",
+    "names": [
+      "brand",
+      "brand-teal",
+      "brand-green",
+      "brand-current",
+      "search-line",
+      "search-lg",
+      "shield-check",
+      "warn-line",
+      "spark-line",
+      "user-line",
+      "lock-line",
+      "admin-grid",
+      "admin-home",
+      "admin-building",
+      "admin-user-add",
+      "admin-doc",
+      "admin-image",
+      "admin-file",
+      "admin-calendar",
+      "admin-chat",
+      "admin-users",
+      "admin-target",
+      "admin-spark"
+    ]
+  }
 }

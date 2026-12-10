@@ -25,14 +25,13 @@
   <link rel="stylesheet" href="css/friendly.css">
 </head>
 <body>
+<!-- Symbol 图标雪碧图：整页图标只在这里定义一次，页面里用 <svg class="yj-icon"><use href="#icon-名字"></use></svg> 引用 -->
+<script src="assets/icons/iconfont.js"></script>
+
   <header class="gao_nav">
     <div class="gao_nav__inner">
       <a class="gao_brand" href="index.html" aria-label="悦居首页">
-        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M6 19.5 20 7l14 12.5" stroke="#0E3B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M10 18v15h20V18" stroke="#0E3B36" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
-        </svg>
+        <svg class="yj-icon" aria-hidden="true"><use href="#icon-brand"></use></svg>
         <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span>
       </a>
       <nav class="gao_menu" aria-label="主导航">
@@ -97,7 +96,7 @@
               <button class="yj-btn yj-btn--coral" type="button" id="reviewSubmit">开始审查 <span>→</span></button>
             </div>
             <div class="gao_booking__note" style="margin-top:16px">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 6v6c0 5-4 8-8 9.5C8 20 4 17 4 12V6l8-3.2Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.6 12 2.2 2.2 4.6-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <svg class="yj-icon"><use href="#icon-shield-check"></use></svg>
               <span>合同内容仅用于本次审查与本地审计记录，不会写入前端缓存。审查结果不构成法律意见，正式签约前建议咨询执业律师。</span>
             </div>
           </div>
@@ -129,7 +128,7 @@
               </div>
               <div id="findingList">
                 <div class="gao_ai-placeholder" style="padding:36px 12px">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2.8 20h18.4L12 3Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 9v5m0 3v.2" stroke="currentColor" stroke-width="1.8"/></svg>
+                  <svg class="yj-icon"><use href="#icon-warn-line"></use></svg>
                   <h3>结果会逐条列出</h3>
                   <p>每条风险都会带原文引用、风险原因和修改建议，点击可展开。</p>
                 </div>

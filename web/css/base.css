@@ -49,6 +49,17 @@
   box-sizing: border-box;
 }
 
+/* Symbol 图标：统一 1em 大小、颜色跟随父元素 color
+   具体组件（如 .yj-house-card__meta svg）的尺寸规则优先级更高，会覆盖这里的 1em */
+.yj-icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: currentColor;
+  vertical-align: -0.125em;
+  overflow: hidden;
+}
+
 /* 页面根样式：底色、字体、行高、滚动行为 */
 html {
   scroll-behavior: smooth;

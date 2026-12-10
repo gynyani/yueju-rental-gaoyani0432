@@ -25,14 +25,13 @@
   <link rel="stylesheet" href="css/friendly.css">
 </head>
 <body data-catalog-page="agents">
+<!-- Symbol 图标雪碧图：整页图标只在这里定义一次，页面里用 <svg class="yj-icon"><use href="#icon-名字"></use></svg> 引用 -->
+<script src="assets/icons/iconfont.js"></script>
+
   <header class="gao_nav">
     <div class="gao_nav__inner">
       <a class="gao_brand" href="index.html" aria-label="悦居首页">
-        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M6 19.5 20 7l14 12.5" stroke="#0E3B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M10 18v15h20V18" stroke="#0E3B36" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M16 33V23h8v10" stroke="#C75B39" stroke-width="1.8" stroke-linejoin="round"/>
-        </svg>
+        <svg class="yj-icon" aria-hidden="true"><use href="#icon-brand"></use></svg>
         <span class="gao_brand__name">悦居<span class="gao_brand__en">YUEJU · CHINA</span></span>
       </a>
       <nav class="gao_menu" aria-label="主导航">
@@ -68,7 +67,7 @@
         <div class="gao_cat-toolbar">
           <div class="gao_cat-toolbar__filters">
             <div class="yj-input-group gao_cat-toolbar__search">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.2 16.2 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="yj-icon" aria-hidden="true"><use href="#icon-search-lg"></use></svg>
               <input id="agentKeyword" type="search" placeholder="姓名 / 门店 / 标签">
             </div>
             <button class="yj-btn yj-btn--ghost yj-btn--sm" type="button" id="agentSearch">搜索</button>
