@@ -53,6 +53,9 @@ public class WebConfig implements WebMvcConfigurer {
     }
 
     @Override
+    // 【答辩 Q5｜为什么记录里存了 URL，页面就能再次显示这张图】
+    // 把访问路径 /uploads/** 映射到磁盘上的 uploads 目录：浏览器请求 /api/uploads/xxx.jpg 时，
+    // Spring 直接读盘把文件返回，不经过任何 Controller。所以“记录里有 URL + 磁盘上文件还在”就能一直显示。
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         Path absolute = Paths.get(uploadDir).toAbsolutePath().normalize();
         registry.addResourceHandler("/uploads/**")

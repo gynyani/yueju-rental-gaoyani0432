@@ -1,14 +1,24 @@
 /*
+ * 【文件说明】api.js
+ * 职责：统一请求层：token 读写、自动补 Authorization、fetch 解包、SSE 流式请求、登录态广播、角色校验
+ * 依赖：config.js（必须在本文件之前加载）
+ * 被引用：所有页面
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * api.js：统一 fetch 封装、登录态、逐步生成读取
  */
 (function () {
   const cfg = YJ.config;
 
+  // token
   function token() {
     return localStorage.getItem(cfg.TOKEN_KEY) || '';
   }
 
+  // 用户
   function user() {
     try {
       return JSON.parse(localStorage.getItem(cfg.USER_KEY) || 'null');
@@ -17,22 +27,28 @@
     }
   }
 
+  // 角色
   function role() {
     return localStorage.getItem(cfg.ROLE_KEY) || 'guest';
   }
 
+  // 保存鉴权（data）
   function saveAuth(data) {
     localStorage.setItem(cfg.TOKEN_KEY, data.token);
     localStorage.setItem(cfg.USER_KEY, JSON.stringify(data.user || { name: data.name }));
     localStorage.setItem(cfg.ROLE_KEY, data.role);
   }
 
+  // 清除鉴权
   function clearAuth() {
     localStorage.removeItem(cfg.TOKEN_KEY);
     localStorage.removeItem(cfg.USER_KEY);
     localStorage.removeItem(cfg.ROLE_KEY);
   }
 
+  // 【答辩 Q4｜前端怎么把 Token 带上】
+  // 登录成功后 Token 存进 localStorage，这里每个请求自动补 Authorization: Bearer <token>，
+  // 业务代码只写 YJ.api.get('/favorites')，不用每个页面自己拼请求头。
   function headers(extra, withAuth) {
     const h = Object.assign({ Accept: 'application/json' }, extra || {});
     if (withAuth !== false && token()) {
@@ -41,6 +57,7 @@
     return h;
   }
 
+  // 请求（path, options）
   async function request(path, options) {
     const opt = options || {};
     const init = {
@@ -85,6 +102,7 @@
     return payload ? payload.data : null;
   }
 
+  // 流式输出（path, body, handlers）
   async function stream(path, body, handlers) {
     const h = headers({ 'Content-Type': 'application/json', Accept: 'text/event-stream' }, true);
     let response;
@@ -113,6 +131,7 @@
     let buffer = '';
     let event = 'message';
     let data = '';
+    // 派发事件
     function dispatch() {
       if (!data) return;
       let payload = {};
@@ -145,6 +164,7 @@
     dispatch();
   }
 
+  // 要求角色（expected）
   function requireRole(expected) {
     if (!token() || role() !== expected) {
       const target = expected === 'admin' ? 'login.html?role=admin' : 'login.html';

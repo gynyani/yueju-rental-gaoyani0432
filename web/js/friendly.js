@@ -1,8 +1,17 @@
 /*
+ * 【文件说明】friendly.js
+ * 职责：全站装饰增强：页脚插画与细节，不改业务数据
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：所有页面最后加载
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-12-04
  * 悦居网页端：动态内容也使用自然、亲切的功能名称。
  */
 (function () {
+  // 温馨皮肤文字（value）
   function friendlyText(value) {
     return String(value || '')
       .replace(/Qwen[\w-]*/gi, '照片分析')
@@ -16,6 +25,7 @@
       .replace(/\btokens?\b/gi, '用量')
       .replace(/\bAI\b\s*/gi, '');
   }
+  // 清洗节点（root）
   function cleanNode(root) {
     if (!root) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -44,6 +54,7 @@
     }
   }
   var timer = 0;
+  // 排期清洗
   function scheduleClean() {
     clearTimeout(timer);
     timer = setTimeout(function () { cleanNode(document.body); }, 70);

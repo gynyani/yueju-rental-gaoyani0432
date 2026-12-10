@@ -32,10 +32,10 @@ DROP TABLE IF EXISTS `admin`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `admin` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `username` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `password` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `real_name` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `phone` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `username` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `real_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`)
@@ -61,17 +61,17 @@ DROP TABLE IF EXISTS `agent`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `agent` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `name` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `phone` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `agency` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `title` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `city_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
-  `district` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `agency` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `city_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
+  `district` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `years` int DEFAULT '1',
   `deals` int DEFAULT '0',
   `rating` decimal(3,1) DEFAULT '5.0',
-  `tags` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `intro` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tags` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `intro` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `status` tinyint DEFAULT '1',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
@@ -98,11 +98,11 @@ DROP TABLE IF EXISTS `ai_contract_review`;
 CREATE TABLE `ai_contract_review` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `user_id` bigint DEFAULT NULL,
-  `filename` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `filename` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `risk_score` int DEFAULT NULL,
   `finding_count` int DEFAULT NULL,
-  `summary` varchar(1000) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `result_json` text COLLATE utf8mb4_unicode_ci,
+  `summary` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `result_json` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -127,10 +127,10 @@ DROP TABLE IF EXISTS `ai_knowledge_chunk`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ai_knowledge_chunk` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `doc_title` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `section` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `content` text COLLATE utf8mb4_unicode_ci,
-  `keywords` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `doc_title` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `section` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `keywords` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `token_count` int DEFAULT '0',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
@@ -156,17 +156,17 @@ DROP TABLE IF EXISTS `ai_run`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ai_run` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `feature` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `model` varchar(80) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `prompt_version` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `input_digest` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `output_digest` varchar(64) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `feature` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `model` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `prompt_version` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `input_digest` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `output_digest` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `prompt_tokens` int DEFAULT '0',
   `completion_tokens` int DEFAULT '0',
   `total_tokens` int DEFAULT '0',
   `latency_ms` int DEFAULT '0',
-  `status` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `trace_json` text COLLATE utf8mb4_unicode_ci,
+  `status` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `trace_json` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -191,15 +191,15 @@ DROP TABLE IF EXISTS `article`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `article` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `title` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `category` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `city_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
-  `cover_img` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `summary` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `content` text COLLATE utf8mb4_unicode_ci,
-  `author` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `category` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `city_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
+  `cover_img` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `summary` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `author` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `views` int DEFAULT '0',
-  `tags` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tags` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `publish_time` date DEFAULT NULL,
   `status` tinyint DEFAULT '1',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
@@ -226,11 +226,11 @@ DROP TABLE IF EXISTS `banner`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `banner` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `title` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `subtitle` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `image_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `link_url` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `city_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `title` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `subtitle` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `image_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `link_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `city_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT '',
   `sort` int DEFAULT '0',
   `status` tinyint DEFAULT '1',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
@@ -257,18 +257,18 @@ DROP TABLE IF EXISTS `city`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `city` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `code` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `name` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `pinyin` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `province` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `region` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `tier` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `pinyin` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `province` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `region` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tier` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `lat` decimal(10,6) DEFAULT NULL,
   `lng` decimal(10,6) DEFAULT NULL,
-  `districts` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `districts` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `hot` tinyint DEFAULT '0',
-  `cover_img` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `intro` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cover_img` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `intro` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `status` tinyint DEFAULT '1',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -295,27 +295,27 @@ DROP TABLE IF EXISTS `community`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `community` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `name` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `city_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
-  `district` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `area` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `address` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `city_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
+  `district` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `area` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `build_year` int DEFAULT NULL,
   `building_count` int DEFAULT NULL,
   `household_count` int DEFAULT NULL,
   `green_rate` decimal(4,1) DEFAULT NULL,
   `parking_rate` decimal(4,1) DEFAULT NULL,
   `property_fee` decimal(5,2) DEFAULT NULL,
-  `developer` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `property_company` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `developer` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `property_company` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `avg_unit_price` int DEFAULT NULL,
   `rent_avg` int DEFAULT NULL,
-  `metro_line` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `metro_station` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `metro_line` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `metro_station` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `metro_distance` int DEFAULT NULL,
-  `tags` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `cover_img` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `intro` text COLLATE utf8mb4_unicode_ci,
+  `tags` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cover_img` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `intro` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `lat` decimal(10,6) DEFAULT NULL,
   `lng` decimal(10,6) DEFAULT NULL,
   `status` tinyint DEFAULT '1',
@@ -374,31 +374,31 @@ CREATE TABLE `house` (
   `type_id` bigint NOT NULL,
   `community_id` bigint DEFAULT NULL,
   `agent_id` bigint DEFAULT NULL,
-  `title` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `subtitle` varchar(180) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `city_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
-  `district` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `street` varchar(60) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `address` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `layout` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `subtitle` varchar(180) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `city_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
+  `district` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `street` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `layout` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `room_count` int DEFAULT '1',
   `hall_count` int DEFAULT '1',
   `area` decimal(8,1) DEFAULT '0.0',
   `floor` int DEFAULT NULL,
   `total_floor` int DEFAULT NULL,
-  `orientation` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `decoration` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `orientation` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `decoration` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `monthly_rent` int NOT NULL,
-  `deposit_rule` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `deposit_rule` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `service_fee` int DEFAULT '0',
-  `metro_line` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `metro_station` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `metro_line` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `metro_station` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `metro_distance` int DEFAULT '0',
-  `tags` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `cover_img` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `gallery` varchar(1000) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `intro` text COLLATE utf8mb4_unicode_ci,
-  `highlights` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tags` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cover_img` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `gallery` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `intro` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `highlights` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `lat` decimal(10,6) DEFAULT NULL,
   `lng` decimal(10,6) DEFAULT NULL,
   `elevator` tinyint DEFAULT '1',
@@ -434,7 +434,7 @@ CREATE TABLE `house_comment` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `user_id` bigint NOT NULL,
   `house_id` bigint NOT NULL,
-  `content` varchar(1000) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `content` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `score` tinyint DEFAULT '5',
   `is_show` tinyint DEFAULT '1',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
@@ -461,8 +461,8 @@ DROP TABLE IF EXISTS `house_type`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `house_type` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `type_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `remark` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `type_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `remark` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `type_name` (`type_name`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -487,9 +487,9 @@ DROP TABLE IF EXISTS `market_stat`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `market_stat` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `city_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
-  `district` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `month` varchar(7) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `city_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
+  `district` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `month` varchar(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `avg_unit_price` int DEFAULT NULL,
   `rent_avg` int DEFAULT NULL,
   `listing_count` int DEFAULT '0',
@@ -519,11 +519,11 @@ DROP TABLE IF EXISTS `operation_log`;
 CREATE TABLE `operation_log` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `admin_id` bigint DEFAULT NULL,
-  `module` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `action` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `target_id` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `detail` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `client_ip` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `module` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `action` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `target_id` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `detail` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `client_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -548,13 +548,13 @@ DROP TABLE IF EXISTS `poi`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `poi` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `name` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `city_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
-  `district` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `name` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `city_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'dalian',
+  `district` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `lat` decimal(10,6) DEFAULT NULL,
   `lng` decimal(10,6) DEFAULT NULL,
-  `remark` varchar(200) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remark` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=191 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -578,7 +578,7 @@ DROP TABLE IF EXISTS `rent_order`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `rent_order` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `order_no` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `order_no` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `user_id` bigint NOT NULL,
   `house_id` bigint NOT NULL,
   `start_date` date NOT NULL,
@@ -587,7 +587,7 @@ CREATE TABLE `rent_order` (
   `deposit_amount` int DEFAULT '0',
   `total_amount` int NOT NULL,
   `status` tinyint DEFAULT '1',
-  `remark` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -615,15 +615,15 @@ DROP TABLE IF EXISTS `rental_demand`;
 CREATE TABLE `rental_demand` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `user_id` bigint DEFAULT NULL,
-  `demand_type` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `district` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `layout` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `demand_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `district` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `layout` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `budget_min` int DEFAULT NULL,
   `budget_max` int DEFAULT NULL,
   `move_in_date` date DEFAULT NULL,
-  `contact` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `phone` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `remark` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `contact` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `status` tinyint DEFAULT '1',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
@@ -648,7 +648,7 @@ DROP TABLE IF EXISTS `seed_meta`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `seed_meta` (
-  `seed_key` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `seed_key` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `applied_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`seed_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -673,12 +673,12 @@ DROP TABLE IF EXISTS `tenant_user`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `tenant_user` (
   `id` bigint NOT NULL AUTO_INCREMENT,
-  `username` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `password` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `nickname` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `email` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `phone` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `avatar` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `username` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nickname` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `status` tinyint DEFAULT '1',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -707,12 +707,12 @@ CREATE TABLE `viewing_appointment` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `user_id` bigint DEFAULT NULL,
   `house_id` bigint NOT NULL,
-  `name` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `phone` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `visit_date` date NOT NULL,
-  `time_slot` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `time_slot` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `status` tinyint DEFAULT '1',
-  `remark` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=272 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -727,6 +727,10 @@ LOCK TABLES `viewing_appointment` WRITE;
 INSERT INTO `viewing_appointment` VALUES (1,1,1,'张小满','13900000001','2026-11-26','14:00-15:00',2,'想重点看采光和家电','2026-11-22 02:00:00'),(2,2,4,'李知夏','13900000002','2026-11-26','10:00-11:00',2,'短租一个月','2026-11-23 01:30:00'),(3,3,2,'王一舟','13900000003','2026-11-27','18:00-19:00',1,'下班后看房','2026-11-23 13:10:00'),(4,1,9,'张小满','13900000001','2026-11-27','15:00-16:00',1,'三个人合住','2026-11-24 03:20:00'),(5,4,12,'陈曦','13900000004','2026-11-28','09:00-10:00',1,'想养猫','2026-11-24 07:40:00'),(6,2,1,'李知夏','13900000002','2026-11-22','16:00-17:00',3,'已看过，考虑中','2026-11-20 00:50:00'),(7,3,4,'王一舟','13900000003','2026-11-23','11:00-12:00',3,'已看过','2026-11-21 11:30:00'),(8,1,3,'张小满','13900000001','2026-11-21','14:00-15:00',3,'已看过，满意','2026-11-19 02:10:00'),(9,4,6,'陈曦','13900000004','2026-11-24','15:00-16:00',2,'带家人一起看','2026-11-22 09:05:00'),(10,2,11,'李知夏','13900000002','2026-11-25','19:00-20:00',2,'下班后','2026-11-23 04:45:00'),(11,3,7,'王一舟','13900000003','2026-11-25','10:00-11:00',2,'一家人看','2026-11-23 08:00:00'),(12,1,14,'张小满','13900000001','2026-11-26','20:00-21:00',1,'合租主卧','2026-11-24 12:30:00'),(13,4,8,'陈曦','13900000004','2026-11-29','14:00-15:00',1,'周末度假用','2026-11-25 00:20:00'),(14,2,13,'李知夏','13900000002','2026-11-22','10:00-11:00',3,'已看过','2026-11-20 03:40:00'),(15,3,16,'王一舟','13900000003','2026-11-23','16:00-17:00',3,'已看过','2026-11-21 05:15:00'),(16,1,15,'张小满','13900000001','2026-11-24','18:30-19:30',2,'CBD 上班','2026-11-22 01:00:00'),(17,4,5,'陈曦','13900000004','2026-11-25','14:00-15:00',2,'喜欢老城','2026-11-23 07:00:00'),(18,2,18,'李知夏','13900000002','2026-11-30','11:00-12:00',1,'短租两周','2026-11-25 02:30:00'),(222,1,1256,'高亚妮','13800000001','2026-12-01','10:00-11:00',1,'演示预约：请提前十分钟到小区门口','2026-12-03 06:59:22'),(223,2,1257,'高亚妮','13800000001','2026-12-02','14:00-15:00',2,'演示预约：请提前十分钟到小区门口','2026-12-03 05:29:22'),(224,3,1258,'高亚妮','13800000001','2026-12-03','16:00-17:00',3,'演示预约：请提前十分钟到小区门口','2026-12-03 03:59:22'),(225,1,1259,'高亚妮','13800000001','2026-12-04','19:00-20:00',1,'演示预约：请提前十分钟到小区门口','2026-12-03 02:29:22'),(226,2,1260,'高亚妮','13800000001','2026-12-05','10:00-11:00',2,'演示预约：请提前十分钟到小区门口','2026-12-03 00:59:22'),(227,3,1261,'高亚妮','13800000001','2026-12-06','14:00-15:00',3,'演示预约：请提前十分钟到小区门口','2026-12-02 23:29:22'),(228,1,1262,'高亚妮','13800000001','2026-12-07','16:00-17:00',1,'演示预约：请提前十分钟到小区门口','2026-12-02 21:59:22'),(229,2,1263,'高亚妮','13800000001','2026-12-08','19:00-20:00',2,'演示预约：请提前十分钟到小区门口','2026-12-02 20:29:22'),(230,3,1264,'高亚妮','13800000001','2026-12-09','10:00-11:00',3,'演示预约：请提前十分钟到小区门口','2026-12-02 18:59:22'),(231,1,1265,'高亚妮','13800000001','2026-12-10','14:00-15:00',1,'演示预约：请提前十分钟到小区门口','2026-12-02 17:29:22'),(232,2,1266,'高亚妮','13800000001','2026-12-11','16:00-17:00',2,'演示预约：请提前十分钟到小区门口','2026-12-02 15:59:22'),(233,3,1267,'高亚妮','13800000001','2026-12-12','19:00-20:00',3,'演示预约：请提前十分钟到小区门口','2026-12-02 14:29:22'),(234,1,1268,'高亚妮','13800000001','2026-12-13','10:00-11:00',1,'演示预约：请提前十分钟到小区门口','2026-12-02 12:59:22'),(235,2,1269,'高亚妮','13800000001','2026-12-14','14:00-15:00',2,'演示预约：请提前十分钟到小区门口','2026-12-02 11:29:22'),(236,3,1270,'高亚妮','13800000001','2026-12-15','16:00-17:00',3,'演示预约：请提前十分钟到小区门口','2026-12-02 09:59:22'),(237,1,1271,'高亚妮','13800000001','2026-12-16','19:00-20:00',1,'演示预约：请提前十分钟到小区门口','2026-12-02 08:29:22'),(238,2,1272,'高亚妮','13800000001','2026-12-17','10:00-11:00',2,'演示预约：请提前十分钟到小区门口','2026-12-02 06:59:22'),(239,3,1273,'高亚妮','13800000001','2026-12-18','14:00-15:00',3,'演示预约：请提前十分钟到小区门口','2026-12-02 05:29:22'),(240,1,1274,'高亚妮','13800000001','2026-12-19','16:00-17:00',1,'演示预约：请提前十分钟到小区门口','2026-12-02 03:59:22'),(241,2,1275,'高亚妮','13800000001','2026-12-20','19:00-20:00',2,'演示预约：请提前十分钟到小区门口','2026-12-02 02:29:22'),(242,3,1276,'高亚妮','13800000001','2026-12-01','10:00-11:00',3,'演示预约：请提前十分钟到小区门口','2026-12-02 00:59:22'),(243,1,1277,'高亚妮','13800000001','2026-12-02','14:00-15:00',1,'演示预约：请提前十分钟到小区门口','2026-12-01 23:29:22'),(244,2,1278,'高亚妮','13800000001','2026-12-03','16:00-17:00',2,'演示预约：请提前十分钟到小区门口','2026-12-01 21:59:22'),(245,3,1279,'高亚妮','13800000001','2026-12-04','19:00-20:00',3,'演示预约：请提前十分钟到小区门口','2026-12-01 20:29:22'),(246,1,1280,'高亚妮','13800000001','2026-12-05','10:00-11:00',1,'演示预约：请提前十分钟到小区门口','2026-12-01 18:59:22'),(247,2,1281,'高亚妮','13800000001','2026-12-06','14:00-15:00',2,'演示预约：请提前十分钟到小区门口','2026-12-01 17:29:22'),(248,3,1282,'高亚妮','13800000001','2026-12-07','16:00-17:00',3,'演示预约：请提前十分钟到小区门口','2026-12-01 15:59:22'),(249,1,1283,'高亚妮','13800000001','2026-12-08','19:00-20:00',1,'演示预约：请提前十分钟到小区门口','2026-12-01 14:29:22'),(250,2,1284,'高亚妮','13800000001','2026-12-09','10:00-11:00',2,'演示预约：请提前十分钟到小区门口','2026-12-01 12:59:22'),(251,3,1285,'高亚妮','13800000001','2026-12-10','14:00-15:00',3,'演示预约：请提前十分钟到小区门口','2026-12-01 11:29:22'),(252,1,1286,'高亚妮','13800000001','2026-12-11','16:00-17:00',1,'演示预约：请提前十分钟到小区门口','2026-12-01 09:59:22'),(253,2,1287,'高亚妮','13800000001','2026-12-12','19:00-20:00',2,'演示预约：请提前十分钟到小区门口','2026-12-01 08:29:22'),(254,3,1288,'高亚妮','13800000001','2026-12-13','10:00-11:00',3,'演示预约：请提前十分钟到小区门口','2026-12-01 06:59:22'),(255,1,1289,'高亚妮','13800000001','2026-12-14','14:00-15:00',1,'演示预约：请提前十分钟到小区门口','2026-12-01 05:29:22'),(256,2,1290,'高亚妮','13800000001','2026-12-15','16:00-17:00',2,'演示预约：请提前十分钟到小区门口','2026-12-01 03:59:22'),(257,3,1291,'高亚妮','13800000001','2026-12-16','19:00-20:00',3,'演示预约：请提前十分钟到小区门口','2026-12-01 02:29:22'),(258,1,1292,'高亚妮','13800000001','2026-12-17','10:00-11:00',1,'演示预约：请提前十分钟到小区门口','2026-12-01 00:59:22'),(259,2,1293,'高亚妮','13800000001','2026-12-18','14:00-15:00',2,'演示预约：请提前十分钟到小区门口','2026-11-30 23:29:22'),(260,3,1294,'高亚妮','13800000001','2026-12-19','16:00-17:00',3,'演示预约：请提前十分钟到小区门口','2026-11-30 21:59:22'),(261,1,1295,'高亚妮','13800000001','2026-12-20','19:00-20:00',1,'演示预约：请提前十分钟到小区门口','2026-11-30 20:29:22'),(262,2,1296,'高亚妮','13800000001','2026-12-01','10:00-11:00',2,'演示预约：请提前十分钟到小区门口','2026-11-30 18:59:22'),(263,3,1297,'高亚妮','13800000001','2026-12-02','14:00-15:00',3,'演示预约：请提前十分钟到小区门口','2026-11-30 17:29:22'),(264,1,1298,'高亚妮','13800000001','2026-12-03','16:00-17:00',1,'演示预约：请提前十分钟到小区门口','2026-11-30 15:59:22'),(265,2,1299,'高亚妮','13800000001','2026-12-04','19:00-20:00',2,'演示预约：请提前十分钟到小区门口','2026-11-30 14:29:22'),(266,3,1300,'高亚妮','13800000001','2026-12-05','10:00-11:00',3,'演示预约：请提前十分钟到小区门口','2026-11-30 12:59:22'),(267,1,1301,'高亚妮','13800000001','2026-12-06','14:00-15:00',1,'演示预约：请提前十分钟到小区门口','2026-11-30 11:29:22'),(268,2,1302,'高亚妮','13800000001','2026-12-07','16:00-17:00',2,'演示预约：请提前十分钟到小区门口','2026-11-30 09:59:22'),(269,3,1303,'高亚妮','13800000001','2026-12-08','19:00-20:00',3,'演示预约：请提前十分钟到小区门口','2026-11-30 08:29:22'),(270,1,1304,'高亚妮','13800000001','2026-12-09','10:00-11:00',1,'演示预约：请提前十分钟到小区门口','2026-11-30 06:59:22'),(271,2,1305,'高亚妮','13800000001','2026-12-10','14:00-15:00',2,'演示预约：请提前十分钟到小区门口','2026-11-30 05:29:22');
 /*!40000 ALTER TABLE `viewing_appointment` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Dumping routines for database 'yueju_rental'
+--
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -737,4 +741,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 15:33:28
+-- Dump completed on 2026-12-08 14:48:03

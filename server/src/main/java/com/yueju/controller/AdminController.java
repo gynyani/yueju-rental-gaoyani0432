@@ -67,6 +67,9 @@ public class AdminController {
         this.cacheService = cacheService;
     }
 
+    // 【答辩 Q1｜“你怎么证明缓存真在工作”——给老师看这个接口】
+    // 返回 hit / miss / set / error 四个计数、hitRate 命中率、available（对 Redis 做 PING 的结果）。
+    // 把 Redis 服务停掉再调一次：available 变 false、error 开始增长，而首页接口照样有数据。
     @GetMapping("/cache/stats")
     public Result<Map<String, Object>> cacheStats() {
         Map<String, Object> result = cacheService.stats();
@@ -124,6 +127,9 @@ public class AdminController {
         return Result.ok("房源已更新", houseService.update(id, house, adminId, request));
     }
 
+    // 【答辩 Q3｜删除成功的判断，从这一行开始讲】
+    // 顺序是：拦截器先验 Token 拿到 adminId → Service 里先 findById 确认这条记录存在（不存在直接 404）
+    // → 执行 DELETE → 再写一条 operation_log。所以能返回“房源已删除”，说明“库里有这行 + 这行已经没了 + 日志留痕”。
     @DeleteMapping("/houses/{id}")
     public Result<String> deleteHouse(@RequestAttribute(name = AuthInterceptor.ATTR_ID) Long adminId,
                                       @PathVariable Long id, HttpServletRequest request) {
@@ -372,6 +378,9 @@ public class AdminController {
         return Result.ok("轮播图状态已更新", "ok");
     }
 
+    // 【答辩 Q3｜这里可以主动交底一个改进点】
+    // deleteById 的返回值就是受影响行数（1 = 删到了，0 = 没这行），当前简化实现没接。
+    // 规范写法：int affected = bannerMapper.deleteById(id); if (affected == 0) throw new BusinessException(404, "轮播图不存在");
     @DeleteMapping("/banners/{id}")
     public Result<String> deleteBanner(@PathVariable Long id) {
         bannerMapper.deleteById(id);

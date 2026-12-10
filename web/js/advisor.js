@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】advisor.js
+ * 职责：AI 选房顾问：POST /ai/advisor/stream，SSE 逐字渲染回答
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：ai-advisor.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * advisor.js：逐步生成 帮你选房、选房顾问 轨迹、候选卡片与 Markdown 报告
  */
@@ -22,6 +30,7 @@
   let reportText = '';
   let running = false;
 
+  // 设置状态（text, mode）
   function setStatus(text, mode) {
     if (!statusEl) return;
     const color = mode === 'running' ? 'var(--coral)' : mode === 'error' ? 'var(--danger)' : 'var(--success)';
@@ -29,6 +38,7 @@
     statusEl.style.color = color;
   }
 
+  // 渲染追踪（doneKeys, idle）
   function renderTrace(doneKeys, idle) {
     const done = doneKeys || [];
     traceEl.innerHTML = STEP_KEYS.map((key, index) => {
@@ -43,6 +53,7 @@
     if (count) count.textContent = done.length + ' / ' + STEP_KEYS.length;
   }
 
+  // 完成步骤（payload）
   function completeStep(payload) {
     const node = traceEl.querySelector('[data-step="' + payload.key + '"]');
     if (!node) return;
@@ -66,15 +77,18 @@
     }
   }
 
+  // Markdown转成HTML（text）
   function markdownToHtml(text) {
     const lines = String(text || '').split('\n');
     let html = '';
     let listOpen = false;
+    // 内联（value）
     function inline(value) {
       return YJ.ui.escapeHtml(value)
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
         .replace(/`([^`]+)`/g, '<span style="background:var(--paper);padding:1px 4px;border-radius:4px">$1</span>');
     }
+    // 关闭列表
     function closeList() {
       if (listOpen) {
         html += '</ul>';
@@ -117,6 +131,7 @@
     return html;
   }
 
+  // 结构化
   function structured() {
     const data = {};
     const district = $('#advDistrict').value;
@@ -136,6 +151,7 @@
     return data;
   }
 
+  // 渲染元信息（result）
   function renderMeta(result) {
     const meta = result.meta || {};
     const items = [
@@ -147,6 +163,7 @@
     ).join('');
   }
 
+  // 渲染候选（list）
   function renderCandidates(list) {
     const box = $('#advisorCandidates');
     if (!box) return;
@@ -165,6 +182,7 @@
       }).join('');
   }
 
+  // 渲染知识库（list）
   function renderKnowledge(list) {
     const box = $('#advisorKnowledge');
     if (!box) return;
@@ -176,11 +194,13 @@
       list.map(item => '<span class="yj-badge" title="' + YJ.ui.escapeHtml(item.excerpt || '') + '">' + YJ.ui.escapeHtml(item.id || '') + ' · ' + YJ.ui.escapeHtml(item.section || '') + '</span>').join('');
   }
 
+  // 重置报告
   function resetReport() {
     reportText = '';
     reportEl.innerHTML = '<div class="gao_report-body" id="streamBody"></div><div class="gao_ai-placeholder" id="reportWait"><p style="color:var(--moss);font-size:12px">正在整理选房建议…</p></div>';
   }
 
+  // 追加token（token）
   function appendToken(token) {
     const wait = document.getElementById('reportWait');
     if (wait) wait.remove();
@@ -196,6 +216,7 @@
     }
   }
 
+  // 运行
   async function run() {
     if (running) return;
     const text = query.value.trim();

@@ -1,3 +1,11 @@
+/*
+ * 【文件说明】friendly-base.css
+ * 职责：温暖化皮肤基础：奶油底色、圆润卡片、轻手绘质感
+ * 依赖：base.css（先加载，本篇才能复用或覆盖）
+ * 被引用：全站（也可只打包进安卓 WebView）
+ * 阅读提示：本文件只有样式，没有逻辑；同名属性后加载的会覆盖先加载的
+ */
+
 /* 悦居手机端：奶油底色、圆润卡片与轻手绘质感。仅打包进安卓 APP。 */
 :root {
   --ink: #51483f;
@@ -29,6 +37,7 @@
 }
 
 html { background: var(--paper); }
+/* 页面根样式：底色、字体、行高、滚动行为 */
 body {
   color: var(--ink);
   background-color: var(--paper);
@@ -106,6 +115,7 @@ button, .yj-btn, .pt-search__submit { font-family: var(--sans); }
 .yj-badge--success { background: #e0f1e4; color: #4c8763; }
 .yj-chip { background: #fffdf7; border: 2px solid var(--line); border-radius: 13px; color: var(--ink-soft); }
 .yj-chip.is-active { background: #dff0e5; border-color: #80b39d; color: #397c6b; }
+/* 样式：通用组件 输入框；圆角 */
 .yj-input, .yj-select, .yj-textarea, .yj-input-group,
 .pt-field select, .pt-field input, .yj-vision-form select, .yj-vision-form textarea {
   border: 2px solid var(--line);
@@ -192,6 +202,7 @@ input::placeholder, textarea::placeholder { color: #b1a594; }
 body.has-app-tabbar .gao_footer { padding-bottom: 95px; }
 body.has-app-tabbar .yj-compare-bar { bottom: 86px; }
 
+/* 响应式断点：视口宽度 ≤ 720px 时生效 */
 @media (max-width: 720px) {
   :root { --nav-h: 64px; }
   body { font-size: 14px; }
@@ -281,6 +292,7 @@ body.has-app-tabbar .yj-compare-bar { bottom: 86px; }
 .welcome-secondary { display: block; margin-top: 12px; text-align: center; color: #768c79; font-size: 12px; }
 .welcome-footnote { margin: 14px 0 0; text-align: center; color: #b1a18b; font-size: 9px; }
 @keyframes welcomeFloat { 0%,100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-5px) rotate(.4deg); } }
+/* 响应式断点：@media (max-height: 760px) */
 @media (max-height: 760px) {
   .welcome-shell { padding-top: 15px; }
   .welcome-illustration { height: 235px; }

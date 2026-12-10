@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】me.js
+ * 职责：个人中心：/auth/me、/auth/profile、/auth/password，资料与密码修改
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：me.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * me.js：租客个人中心、订单/预约/评价列表与资料修改
  */
@@ -14,6 +22,7 @@
     4: ['已取消', 'danger']
   };
 
+  // 设置个人资料（data）
   function setProfile(data) {
     const name = data.nickname || data.name || data.username || '租客';
     $('#meName').textContent = name;
@@ -32,6 +41,7 @@
     $('#profileAvatar').value = data.avatar || '';
   }
 
+  // 加载个人资料
   async function loadProfile() {
     try {
       const me = await YJ.api.get('/auth/me');
@@ -43,6 +53,7 @@
     }
   }
 
+  // 加载统计格
   async function loadStats() {
     try {
       const data = await YJ.api.get('/users/overview');
@@ -53,6 +64,7 @@
     } catch (e) { /* 统计失败不阻塞列表 */ }
   }
 
+  // 渲染订单列表（items）
   function renderOrders(items) {
     const list = $('#orderList');
     if (!items.length) {
@@ -88,6 +100,7 @@
     });
   }
 
+  // 渲染看房预约（items）
   function renderViewings(items) {
     const list = $('#viewingList');
     if (!items.length) {
@@ -106,6 +119,7 @@
     }).join('');
   }
 
+  // 渲染评论列表（items）
   function renderComments(items) {
     const list = $('#commentList');
     if (!items.length) {
@@ -121,6 +135,7 @@
     ).join('');
   }
 
+  // 加载订单列表
   async function loadOrders() {
     try {
       const items = await YJ.api.get('/orders/my');
@@ -130,6 +145,7 @@
     }
   }
 
+  // 加载看房预约
   async function loadViewings() {
     try {
       const items = await YJ.api.get('/viewings/my');
@@ -139,6 +155,7 @@
     }
   }
 
+  // 加载评论列表
   async function loadComments() {
     try {
       const items = await YJ.api.get('/comments/my');

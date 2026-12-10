@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>悦居·全国租房平台 · 接口测试台</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#f7f3ec; color:#243b36; }
+  header { background:#0e3b36; color:#f6f1e6; padding:14px 22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; font-weight:600; letter-spacing:.5px; }
+  header .who { margin-left:auto; font-size:13px; opacity:.9; }
+  .bar { background:#fffdf8; border-bottom:1px solid #e6ddcd; padding:12px 22px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .bar input, .bar select { padding:7px 10px; border:1px solid #d8cdb8; border-radius:6px; font-size:13px; background:#fff; }
+  .bar input[type=text] { width:130px; }
+  .bar .cap { height:38px; border:1px solid #d8cdb8; border-radius:6px; cursor:pointer; background:#f3efe6; }
+  button { padding:7px 14px; border:none; border-radius:6px; background:#0e3b36; color:#f6f1e6; font-size:13px; cursor:pointer; }
+  button:hover { background:#14524a; }
+  button.ghost { background:#e9e2d4; color:#0e3b36; }
+  .wrap { display:flex; gap:0; align-items:flex-start; }
+  nav { width:230px; padding:16px 12px; position:sticky; top:0; }
+  nav a { display:block; padding:8px 10px; border-radius:6px; color:#24524a; text-decoration:none; font-size:13px; margin-bottom:4px; }
+  nav a:hover { background:#ece5d6; }
+  nav a .tip { display:block; font-size:11px; color:#8b8067; margin-top:2px; }
+  main { flex:1; padding:16px 24px 60px; max-width:1100px; }
+  h2.sec { font-size:15px; margin:26px 0 10px; padding-left:10px; border-left:4px solid #c9a86a; color:#0e3b36; }
+  .card { background:#fffdf8; border:1px solid #e6ddcd; border-radius:8px; margin-bottom:10px; overflow:hidden; }
+  .head { display:flex; align-items:center; gap:10px; padding:10px 14px; cursor:pointer; }
+  .head:hover { background:#faf6ec; }
+  .m { font-size:11px; font-weight:700; color:#fff; padding:3px 8px; border-radius:4px; letter-spacing:.5px; }
+  .m.GET { background:#2f7d6d; } .m.POST { background:#b07d2b; } .m.PUT { background:#4a6fa5; } .m.DELETE { background:#a54a4a; }
+  .p { font-family:Consolas,monospace; font-size:13px; color:#3d4f4a; }
+  .n { font-size:13px; color:#0e3b36; margin-left:auto; text-align:right; }
+  .lock { font-size:11px; color:#a57a2b; border:1px solid #e0cfa8; border-radius:4px; padding:2px 6px; }
+  .body { display:none; padding:12px 14px; border-top:1px dashed #e6ddcd; background:#fffefb; }
+  .card.open .body { display:block; }
+  .row { display:flex; gap:10px; align-items:center; margin-bottom:8px; flex-wrap:wrap; }
+  .row label { font-size:13px; color:#5b6b66; min-width:110px; }
+  .row input, .row textarea { border:1px solid #d8cdb8; border-radius:6px; padding:6px 9px; font-size:13px; }
+  .row input { width:220px; }
+  .row textarea { width:100%; min-height:110px; font-family:Consolas,monospace; }
+  .out { margin-top:10px; font-size:13px; }
+  .out pre { background:#0e3b36; color:#e8f2ea; padding:12px; border-radius:6px; overflow:auto; max-height:340px; font-size:12px; line-height:1.6; }
+  .ok { color:#2f7d6d; font-weight:700; } .bad { color:#a54a4a; font-weight:700; }
+  .hint { font-size:12px; color:#8b8067; margin:4px 0 10px; }
+  .search { width:260px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>悦居 · 全国租房平台　接口测试台</h1>
+  <span class="who" id="who">未登录</span>
+</header>
+
+<div class="bar">
+  <span style="font-size:13px;color:#5b6b66;">登录：</span>
+  <input id="u" type="text" placeholder="用户名" value="zhangsan">
+  <input id="p" type="password" placeholder="密码" value="123456">
+  <select id="r">
+    <option value="tenant">租客</option>
+    <option value="admin">管理员</option>
+  </select>
+  <img id="cap" class="cap" title="点击刷新验证码" alt="验证码">
+  <input id="cc" type="text" placeholder="验证码" style="width:90px;">
+  <button onclick="login()">登录</button>
+  <button class="ghost" onclick="logout()">退出</button>
+  <span style="margin-left:auto;font-size:12px;color:#8b8067;">接口地址：<span id="base"></span></span>
+</div>
+
+<div class="bar">
+  <input class="search" id="q" type="text" placeholder="搜接口：房源、收藏、缓存…" oninput="render()">
+  <span class="hint" id="cnt" style="margin:0;"></span>
+</div>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<script>
+const GROUPS = [{"k": "portal-controller", "n": "门户 · 首页与房源", "tip": "公开"}, {"k": "catalog-controller", "n": "门户 · 城市/小区/资讯", "tip": "公开"}, {"k": "tenant-controller", "n": "租客中心", "tip": "需租客登录"}, {"k": "auth-controller", "n": "登录与账号", "tip": "部分公开"}, {"k": "admin-controller", "n": "后台管理", "tip": "需管理员登录"}, {"k": "ai-controller", "n": "AI 智能助手", "tip": "部分需登录"}, {"k": "upload-controller", "n": "上传与健康检查", "tip": "混合"}];
+const OPS = [{"g": "portal-controller", "m": "GET", "p": "/portal/banners", "n": "首页轮播图", "auth": "", "params": [{"n": "city", "in": "query", "req": false, "t": "string"}], "body": null}, {"g": "portal-controller", "m": "GET", "p": "/portal/cities", "n": "城市列表（走 Redis 缓存）", "auth": "", "params": [], "body": null}, {"g": "portal-controller", "m": "GET", "p": "/portal/cities/{code}", "n": "城市详情聚合", "auth": "", "params": [{"n": "code", "in": "path", "req": true, "t": "string"}], "body": null}, {"g": "portal-controller", "m": "GET", "p": "/portal/cities/{code}/districts", "n": "城市区域列表", "auth": "", "params": [{"n": "code", "in": "path", "req": true, "t": "string"}], "body": null}, {"g": "portal-controller", "m": "GET", "p": "/portal/home", "n": "首页聚合数据（含缓存 MISS/HIT 标记）", "auth": "", "params": [{"n": "city", "in": "query", "req": false, "t": "string"}], "body": null}, {"g": "portal-controller", "m": "GET", "p": "/portal/houses", "n": "房源列表（筛选 + 排序 + 分页）", "auth": "", "params": [{"n": "city", "in": "query", "req": false, "t": "string"}, {"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "district", "in": "query", "req": false, "t": "string"}, {"n": "roomCount", "in": "query", "req": false, "t": "integer"}, {"n": "minRent", "in": "query", "req": false, "t": "integer"}, {"n": "maxRent", "in": "query", "req": false, "t": "integer"}, {"n": "metro", "in": "query", "req": false, "t": "string"}, {"n": "tag", "in": "query", "req": false, "t": "string"}, {"n": "typeId", "in": "query", "req": false, "t": "integer"}, {"n": "communityId", "in": "query", "req": false, "t": "integer"}, {"n": "orientation", "in": "query", "req": false, "t": "string"}, {"n": "decoration", "in": "query", "req": false, "t": "string"}, {"n": "elevator", "in": "query", "req": false, "t": "integer"}, {"n": "sort", "in": "query", "req": false, "t": "string"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "portal-controller", "m": "GET", "p": "/portal/houses/{id}", "n": "房源详情", "auth": "", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "portal-controller", "m": "GET", "p": "/portal/houses/{id}/comments", "n": "房源评价列表", "auth": "", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "portal-controller", "m": "GET", "p": "/portal/meta", "n": "筛选选项字典（房型/朝向/装修等）", "auth": "", "params": [{"n": "city", "in": "query", "req": false, "t": "string"}], "body": null}, {"g": "catalog-controller", "m": "GET", "p": "/portal/agents", "n": "经纪人列表", "auth": "", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "city", "in": "query", "req": false, "t": "string"}, {"n": "district", "in": "query", "req": false, "t": "string"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "catalog-controller", "m": "GET", "p": "/portal/agents/{id}", "n": "经纪人详情", "auth": "", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "catalog-controller", "m": "GET", "p": "/portal/article-categories", "n": "资讯分类", "auth": "", "params": [{"n": "city", "in": "query", "req": false, "t": "string"}], "body": null}, {"g": "catalog-controller", "m": "GET", "p": "/portal/articles", "n": "资讯列表", "auth": "", "params": [{"n": "category", "in": "query", "req": false, "t": "string"}, {"n": "city", "in": "query", "req": false, "t": "string"}, {"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "catalog-controller", "m": "GET", "p": "/portal/articles/{id}", "n": "资讯详情", "auth": "", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "catalog-controller", "m": "GET", "p": "/portal/communities", "n": "小区列表", "auth": "", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "city", "in": "query", "req": false, "t": "string"}, {"n": "district", "in": "query", "req": false, "t": "string"}, {"n": "sort", "in": "query", "req": false, "t": "string"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "catalog-controller", "m": "GET", "p": "/portal/communities/{id}", "n": "小区详情", "auth": "", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "catalog-controller", "m": "GET", "p": "/portal/compare", "n": "房源对比", "auth": "", "params": [{"n": "ids", "in": "query", "req": false, "t": "string"}], "body": null}, {"g": "catalog-controller", "m": "GET", "p": "/portal/market", "n": "租房行情统计", "auth": "", "params": [{"n": "city", "in": "query", "req": false, "t": "string"}], "body": null}, {"g": "tenant-controller", "m": "POST", "p": "/comments", "n": "发表房源评价", "auth": "tenant", "params": [], "body": "{\n  \"houseId\": 0,\n  \"content\": \"\",\n  \"score\": 0\n}"}, {"g": "tenant-controller", "m": "GET", "p": "/comments/my", "n": "我的评价", "auth": "tenant", "params": [], "body": null}, {"g": "tenant-controller", "m": "POST", "p": "/demands", "n": "发布求租需求", "auth": "tenant", "params": [], "body": "{\n  \"demandType\": \"\",\n  \"district\": \"\",\n  \"layout\": \"\",\n  \"budgetMin\": 0,\n  \"budgetMax\": 0,\n  \"moveInDate\": \"\",\n  \"contact\": \"\",\n  \"phone\": \"\"\n}"}, {"g": "tenant-controller", "m": "GET", "p": "/demands/my", "n": "我的求租需求", "auth": "tenant", "params": [], "body": null}, {"g": "tenant-controller", "m": "GET", "p": "/favorites", "n": "我的收藏列表（不带头会 401）", "auth": "tenant", "params": [], "body": null}, {"g": "tenant-controller", "m": "POST", "p": "/favorites", "n": "收藏房源", "auth": "tenant", "params": [], "body": "{}"}, {"g": "tenant-controller", "m": "DELETE", "p": "/favorites/{houseId}", "n": "取消收藏", "auth": "tenant", "params": [{"n": "houseId", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "tenant-controller", "m": "POST", "p": "/orders", "n": "提交租房申请", "auth": "tenant", "params": [], "body": "{\n  \"houseId\": 0,\n  \"startDate\": \"\",\n  \"months\": 0,\n  \"remark\": \"\"\n}"}, {"g": "tenant-controller", "m": "GET", "p": "/orders/my", "n": "我的租房订单", "auth": "tenant", "params": [], "body": null}, {"g": "tenant-controller", "m": "PUT", "p": "/orders/{id}/cancel", "n": "取消订单", "auth": "tenant", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "tenant-controller", "m": "GET", "p": "/users/overview", "n": "个人中心概览", "auth": "tenant", "params": [], "body": null}, {"g": "tenant-controller", "m": "GET", "p": "/users/summary", "n": "个人数据统计", "auth": "tenant", "params": [], "body": null}, {"g": "tenant-controller", "m": "POST", "p": "/viewings", "n": "预约看房", "auth": "tenant", "params": [], "body": "{\n  \"houseId\": 0,\n  \"name\": \"\",\n  \"phone\": \"\",\n  \"visitDate\": \"\",\n  \"timeSlot\": \"\",\n  \"remark\": \"\"\n}"}, {"g": "tenant-controller", "m": "GET", "p": "/viewings/my", "n": "我的看房预约", "auth": "tenant", "params": [], "body": null}, {"g": "auth-controller", "m": "GET", "p": "/auth/captcha", "n": "获取图形验证码", "auth": "", "params": [], "body": null}, {"g": "auth-controller", "m": "POST", "p": "/auth/login", "n": "登录（拿 token）", "auth": "", "params": [], "body": "{\n  \"username\": \"\",\n  \"password\": \"\",\n  \"role\": \"\"\n}"}, {"g": "auth-controller", "m": "POST", "p": "/auth/logout", "n": "退出登录", "auth": "", "params": [], "body": null}, {"g": "auth-controller", "m": "GET", "p": "/auth/me", "n": "当前登录用户信息", "auth": "", "params": [], "body": null}, {"g": "auth-controller", "m": "PUT", "p": "/auth/password", "n": "修改密码", "auth": "", "params": [], "body": "{\n  \"oldPassword\": \"\",\n  \"newPassword\": \"\"\n}"}, {"g": "auth-controller", "m": "PUT", "p": "/auth/profile", "n": "修改个人资料", "auth": "", "params": [], "body": "{\n  \"nickname\": \"\",\n  \"email\": \"\",\n  \"phone\": \"\",\n  \"avatar\": \"\"\n}"}, {"g": "auth-controller", "m": "POST", "p": "/auth/register", "n": "注册租客账号", "auth": "", "params": [], "body": "{\n  \"username\": \"\",\n  \"password\": \"\",\n  \"nickname\": \"\",\n  \"email\": \"\",\n  \"phone\": \"\",\n  \"captchaId\": \"\",\n  \"captchaCode\": \"\"\n}"}, {"g": "admin-controller", "m": "GET", "p": "/admin/agents", "n": "经纪人列表", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "district", "in": "query", "req": false, "t": "string"}, {"n": "status", "in": "query", "req": false, "t": "integer"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/agents/{id}/status", "n": "启用 / 停用经纪人", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": "{}"}, {"g": "admin-controller", "m": "GET", "p": "/admin/ai-meta", "n": "AI 模型信息", "auth": "admin", "params": [], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/ai-runs", "n": "AI 调用记录", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/articles", "n": "资讯管理列表", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "category", "in": "query", "req": false, "t": "string"}, {"n": "status", "in": "query", "req": false, "t": "integer"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "DELETE", "p": "/admin/articles/{id}", "n": "删除资讯", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/articles/{id}/status", "n": "资讯上架 / 下架", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": "{}"}, {"g": "admin-controller", "m": "GET", "p": "/admin/banners", "n": "轮播图列表", "auth": "admin", "params": [], "body": null}, {"g": "admin-controller", "m": "POST", "p": "/admin/banners", "n": "新增 / 修改轮播图", "auth": "admin", "params": [], "body": "{\n  \"id\": 0,\n  \"title\": \"\",\n  \"subtitle\": \"\",\n  \"imageUrl\": \"\",\n  \"linkUrl\": \"\",\n  \"cityCode\": \"\",\n  \"sort\": 0,\n  \"status\": 0\n}"}, {"g": "admin-controller", "m": "DELETE", "p": "/admin/banners/{id}", "n": "删除轮播图", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/banners/{id}/status", "n": "轮播图上架 / 下架", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": "{}"}, {"g": "admin-controller", "m": "POST", "p": "/admin/cache/clear", "n": "清空 Redis 缓存", "auth": "admin", "params": [], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/cache/stats", "n": "Redis 缓存统计（命中率/可用性）", "auth": "admin", "params": [], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/comments", "n": "评价管理列表", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "isShow", "in": "query", "req": false, "t": "integer"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/comments/show", "n": "评价显示 / 隐藏", "auth": "admin", "params": [], "body": "{}"}, {"g": "admin-controller", "m": "DELETE", "p": "/admin/comments/{id}", "n": "删除评价", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/communities", "n": "小区管理列表", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "district", "in": "query", "req": false, "t": "string"}, {"n": "status", "in": "query", "req": false, "t": "integer"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/communities/{id}/status", "n": "小区上架 / 下架", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": "{}"}, {"g": "admin-controller", "m": "GET", "p": "/admin/demands", "n": "求租需求列表", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "status", "in": "query", "req": false, "t": "integer"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/demands/status", "n": "修改需求状态", "auth": "admin", "params": [], "body": "{}"}, {"g": "admin-controller", "m": "DELETE", "p": "/admin/demands/{id}", "n": "删除求租需求", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/house-types", "n": "房型分类列表", "auth": "admin", "params": [], "body": null}, {"g": "admin-controller", "m": "POST", "p": "/admin/house-types", "n": "新增房型分类", "auth": "admin", "params": [], "body": "{\n  \"id\": 0,\n  \"typeName\": \"\",\n  \"remark\": \"\",\n  \"houseCount\": 0\n}"}, {"g": "admin-controller", "m": "DELETE", "p": "/admin/house-types/{id}", "n": "删除房型分类", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/house-types/{id}", "n": "修改房型分类", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": "{\n  \"id\": 0,\n  \"typeName\": \"\",\n  \"remark\": \"\",\n  \"houseCount\": 0\n}"}, {"g": "admin-controller", "m": "GET", "p": "/admin/houses", "n": "后台房源列表", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "city", "in": "query", "req": false, "t": "string"}, {"n": "district", "in": "query", "req": false, "t": "string"}, {"n": "roomCount", "in": "query", "req": false, "t": "integer"}, {"n": "minRent", "in": "query", "req": false, "t": "integer"}, {"n": "maxRent", "in": "query", "req": false, "t": "integer"}, {"n": "typeId", "in": "query", "req": false, "t": "integer"}, {"n": "status", "in": "query", "req": false, "t": "integer"}, {"n": "sort", "in": "query", "req": false, "t": "string"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "POST", "p": "/admin/houses", "n": "新增房源", "auth": "admin", "params": [], "body": "{\n  \"id\": 0,\n  \"typeId\": 0,\n  \"typeName\": \"\",\n  \"communityId\": 0,\n  \"communityName\": \"\",\n  \"agentId\": 0,\n  \"agentName\": \"\",\n  \"title\": \"\"\n}"}, {"g": "admin-controller", "m": "PUT", "p": "/admin/houses/status", "n": "房源上架 / 下架", "auth": "admin", "params": [], "body": "{}"}, {"g": "admin-controller", "m": "DELETE", "p": "/admin/houses/{id}", "n": "删除房源（答辩演示：404 与日志）", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/houses/{id}", "n": "后台房源详情", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/houses/{id}", "n": "修改房源", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": "{\n  \"id\": 0,\n  \"typeId\": 0,\n  \"typeName\": \"\",\n  \"communityId\": 0,\n  \"communityName\": \"\",\n  \"agentId\": 0,\n  \"agentName\": \"\",\n  \"title\": \"\"\n}"}, {"g": "admin-controller", "m": "GET", "p": "/admin/logs", "n": "操作日志（谁在何时做了什么）", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/orders", "n": "订单列表", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "status", "in": "query", "req": false, "t": "integer"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/orders/status", "n": "修改订单状态", "auth": "admin", "params": [], "body": "{}"}, {"g": "admin-controller", "m": "DELETE", "p": "/admin/orders/{id}", "n": "删除订单", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/overview", "n": "后台数据概览", "auth": "admin", "params": [], "body": null}, {"g": "admin-controller", "m": "GET", "p": "/admin/users", "n": "用户列表", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "status", "in": "query", "req": false, "t": "integer"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "POST", "p": "/admin/users", "n": "新增用户", "auth": "admin", "params": [], "body": "{\n  \"id\": 0,\n  \"username\": \"\",\n  \"nickname\": \"\",\n  \"email\": \"\",\n  \"phone\": \"\",\n  \"avatar\": \"\",\n  \"status\": 0,\n  \"createTime\": \"\"\n}"}, {"g": "admin-controller", "m": "PUT", "p": "/admin/users/status", "n": "启用 / 禁用用户", "auth": "admin", "params": [], "body": "{}"}, {"g": "admin-controller", "m": "DELETE", "p": "/admin/users/{id}", "n": "删除用户", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/users/{id}", "n": "修改用户", "auth": "admin", "params": [{"n": "id", "in": "path", "req": true, "t": "integer"}], "body": "{\n  \"id\": 0,\n  \"username\": \"\",\n  \"nickname\": \"\",\n  \"email\": \"\",\n  \"phone\": \"\",\n  \"avatar\": \"\",\n  \"status\": 0,\n  \"createTime\": \"\"\n}"}, {"g": "admin-controller", "m": "GET", "p": "/admin/viewings", "n": "看房预约列表", "auth": "admin", "params": [{"n": "keyword", "in": "query", "req": false, "t": "string"}, {"n": "status", "in": "query", "req": false, "t": "integer"}, {"n": "pageNum", "in": "query", "req": false, "t": "integer"}, {"n": "pageSize", "in": "query", "req": false, "t": "integer"}], "body": null}, {"g": "admin-controller", "m": "PUT", "p": "/admin/viewings/status", "n": "修改预约状态", "auth": "admin", "params": [], "body": "{}"}, {"g": "ai-controller", "m": "POST", "p": "/admin/ai/copy", "n": "AI 文案生成", "auth": "admin", "params": [], "body": "{}"}, {"g": "ai-controller", "m": "POST", "p": "/admin/ai/insight", "n": "AI 经营洞察", "auth": "admin", "params": [], "body": null}, {"g": "ai-controller", "m": "POST", "p": "/ai/advisor/plan", "n": "AI 选房方案", "auth": "", "params": [], "body": "{}"}, {"g": "ai-controller", "m": "POST", "p": "/ai/advisor/stream", "n": "AI 选房方案（流式）", "auth": "", "params": [], "body": "{}"}, {"g": "ai-controller", "m": "POST", "p": "/ai/contract/review", "n": "AI 合同风险审查", "auth": "", "params": [], "body": "{}"}, {"g": "ai-controller", "m": "GET", "p": "/ai/info", "n": "AI 功能说明", "auth": "", "params": [], "body": null}, {"g": "ai-controller", "m": "POST", "p": "/ai/vision/analyze", "n": "AI 图片识别（Vision）", "auth": "", "params": [], "body": "{}"}, {"g": "upload-controller", "m": "POST", "p": "/admin/upload", "n": "上传图片（返回 /api/uploads/ 地址）", "auth": "admin", "params": [], "body": "{}"}, {"g": "upload-controller", "m": "GET", "p": "/health", "n": "健康检查", "auth": "", "params": [], "body": null}];
+const BASE = (location.pathname.replace(/\/doc\/index\.html$/, "") || "/api");
+const TOKEN_KEY = "yueju_doc_token";
+let stat = JSON.parse(localStorage.getItem("yueju_doc_stat") || "{}");
+
+document.getElementById("base").textContent = BASE;
+render();
+loadCaptcha();
+refreshWho();
+
+function token() { return localStorage.getItem(TOKEN_KEY) || ""; }
+function refreshWho() {
+  const t = token();
+  const s = JSON.parse(localStorage.getItem("yueju_doc_user") || "null");
+  document.getElementById("who").textContent = t && s
+    ? "已登录：" + (s.name || s.username) + "（" + (s.role === "admin" ? "管理员" : "租客") + "）"
+    : "未登录";
+}
+
+async function loadCaptcha() {
+  try {
+    const r = await fetch(BASE + "/auth/captcha");
+    const j = await r.json();
+    if (j.code === 200 && j.data) {
+      document.getElementById("cap").src = j.data.image;
+      document.getElementById("cap").dataset.id = j.data.captchaId;
+    }
+  } catch (e) {}
+}
+
+async function login() {
+  const body = {
+    username: document.getElementById("u").value.trim(),
+    password: document.getElementById("p").value,
+    role: document.getElementById("r").value,
+    captchaId: document.getElementById("cap").dataset.id,
+    captchaCode: document.getElementById("cc").value.trim()
+  };
+  try {
+    const r = await fetch(BASE + "/auth/login", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+    });
+    const j = await r.json();
+    if (j.code === 200 && j.data && j.data.token) {
+      localStorage.setItem(TOKEN_KEY, j.data.token);
+      localStorage.setItem("yueju_doc_user", JSON.stringify({ name: j.data.name, role: j.data.role }));
+      refreshWho();
+      alert("登录成功：" + (j.data.name || body.username) + "，后面需要登录的接口会自动带 token。");
+    } else {
+      alert("登录失败：" + (j.message || "请检查用户名/密码/验证码"));
+      loadCaptcha();
+    }
+  } catch (e) { alert("请求失败：" + e.message); }
+}
+
+function logout() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem("yueju_doc_user");
+  refreshWho();
+}
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const nav = document.getElementById("nav");
+  const main = document.getElementById("main");
+  nav.innerHTML = "";
+  main.innerHTML = "";
+  let count = 0;
+  GROUPS.forEach(g => {
+    const list = OPS.filter(o => o.g === g.k && (!q || (o.p + o.n + o.m).toLowerCase().includes(q)));
+    if (!list.length) return;
+    const a = document.createElement("a");
+    a.href = "javascript:void(0)";
+    a.innerHTML = g.n + '<span class="tip">' + g.tip + " · " + list.length + " 个</span>";
+    a.onclick = () => document.getElementById("sec_" + g.k).scrollIntoView({ behavior: "smooth" });
+    nav.appendChild(a);
+
+    const h = document.createElement("h2");
+    h.className = "sec"; h.id = "sec_" + g.k;
+    h.textContent = g.n + "（" + g.tip + "）";
+    main.appendChild(h);
+
+    list.forEach((o, i) => {
+      count++;
+      const id = g.k + "_" + i;
+      const card = document.createElement("div");
+      card.className = "card";
+      card.id = id;
+      card.innerHTML = '<div class="head" onclick="this.parentNode.classList.toggle(\'open\')">'
+        + '<span class="m ' + o.m + '">' + o.m + '</span>'
+        + '<span class="p">' + o.p + '</span>'
+        + (o.auth ? '<span class="lock">' + (o.auth === "admin" ? "需管理员" : "需租客") + '登录</span>' : '')
+        + '<span class="n">' + o.n + '</span></div>';
+      const body = document.createElement("div");
+      body.className = "body";
+      let fields = "";
+      o.params.forEach(prm => {
+        const label = (prm.in === "path" ? "路径参数 " : "查询参数 ") + prm.n + (prm.req ? "（必填）" : "（可选）");
+        fields += '<div class="row"><label>' + label + '</label><input data-k="' + prm.n + '" data-in="' + prm.in + '" placeholder="输入 ' + prm.n + '"></div>';
+      });
+      if (o.p === "/admin/upload") {
+        fields += '<div class="row"><label>选择要上传的图片（multipart/form-data，字段名 file）</label></div>'
+          + '<div class="row"><input type="file" data-k="__file" accept="image/*"></div>';
+      } else if (o.body !== null) {
+        fields += '<div class="row"><label>请求体 JSON</label></div>'
+          + '<div class="row"><textarea data-k="__body">' + esc(o.body) + '</textarea></div>';
+      }
+      body.innerHTML = fields
+        + '<div class="row"><button onclick="send(\'' + id + '\')">发送请求</button>'
+        + '<button class="ghost" onclick="this.closest(\'.body\').querySelector(\'.out\').innerHTML=\'\'">清空结果</button></div>'
+        + '<div class="out"></div>';
+      card.appendChild(body);
+      card._op = o;
+      main.appendChild(card);
+    });
+  });
+  document.getElementById("cnt").textContent = q ? "匹配 " + count + " 个接口" : "共 " + count + " 个接口";
+}
+
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+async function send(id) {
+  const card = document.getElementById(id);
+  const op = card._op;
+  const out = card.querySelector(".out");
+  let url = BASE + op.p;
+  const qs = [];
+  card.querySelectorAll("input[data-k]").forEach(inp => {
+    const v = inp.value.trim();
+    if (!v) return;
+    if (inp.dataset.in === "path") url = url.replace("{" + inp.dataset.k + "}", encodeURIComponent(v));
+    else qs.push(inp.dataset.k + "=" + encodeURIComponent(v));
+  });
+  if (qs.length) url += (url.includes("?") ? "&" : "?") + qs.join("&");
+  const opt = { method: op.m, headers: {} };
+  if (token()) opt.headers["Authorization"] = "Bearer " + token();
+  const fi = card.querySelector("input[type=file][data-k='__file']");
+  const ta = card.querySelector("textarea[data-k='__body']");
+  if (fi) {
+    if (!fi.files.length) { out.innerHTML = '<div class="bad">请先点上面的按钮选一张图片，再点发送</div>'; return; }
+    const fd = new FormData();
+    fd.append("file", fi.files[0]);
+    opt.body = fd;
+  } else if (ta) {
+    opt.headers["Content-Type"] = "application/json";
+    opt.body = ta.value;
+  }
+  out.innerHTML = '<span style="color:#8b8067;">请求中…</span>';
+  const t0 = performance.now();
+  try {
+    const r = await fetch(url, opt);
+    const ms = Math.round(performance.now() - t0);
+    let text = await r.text();
+    let pretty = text;
+    try { pretty = JSON.stringify(JSON.parse(text), null, 2); } catch (e) {}
+    const cls = r.ok ? "ok" : "bad";
+    const cn = { 200: "成功", 400: "请求有误", 401: "未登录/登录失效", 403: "没有权限", 404: "资源不存在", 500: "服务器异常" }[r.status] || "";
+    out.innerHTML = '<div class="' + cls + '">HTTP ' + r.status + " " + cn + "　耗时 " + ms + " ms</div>"
+      + '<pre>' + esc(pretty) + '</pre>';
+  } catch (e) {
+    out.innerHTML = '<div class="bad">请求发不出去：' + esc(e.message) + '</div><div class="hint">检查后端是否启动（8080），以及页面地址是否带 /api。</div>';
+  }
+}
+</script>
+</body>
+</html>

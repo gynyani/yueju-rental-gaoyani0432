@@ -51,6 +51,9 @@ public class PortalController {
 
     @GetMapping("/home")
     public Result<Map<String, Object>> home(@RequestParam(defaultValue = "dalian") String city) {
+        // 【答辩 Q1｜首页缓存 5 分钟，能现场演示】第二次刷新会命中 if，返回时把 cache 字段标成 HIT；
+        // 第一次（或 Redis 挂掉）走下面查库聚合，最后标 MISS 再 put。
+        // 演示方法：连刷两次首页，看返回 JSON 里 cache 从 MISS 变 HIT。
         Map<String, Object> cached = cache.get("home:" + city, Map.class);
         if (cached != null) {
             cached.put("cache", "HIT");
@@ -104,6 +107,10 @@ public class PortalController {
         return Result.ok(cityService.districtStats(code));
     }
 
+    // 【答辩 Q2｜房源列表的总入口】
+    // 16 个参数 = 13 个筛选项（城市、关键词、区域、室数、租金下限/上限、地铁、标签、房型、小区、朝向、装修、电梯）
+    // + 3 个控制参数（sort 排序、pageNum 页码、pageSize 每页条数），默认值 default / 1 / 9。
+    // 前端没选的那项传过来就是 null，后端自然跳过，所以不用为每种筛选组合作 if-else。
     @GetMapping("/houses")
     public Result<PageResult<House>> houses(@RequestParam(required = false) String city,
                                             @RequestParam(required = false) String keyword,

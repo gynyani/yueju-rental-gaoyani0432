@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】contract.js
+ * 职责：AI 合同检查：POST /ai/contract/review，输出风险条款与建议
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：ai-contract.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * contract.js：合同文本载入、风险审查、仪表盘与折叠条款
  */
@@ -19,10 +27,12 @@
 第六条 物业与取暖：物业费、取暖费均由乙方承担。
 第七条 争议解决：双方协商不成，由甲方所在地法院管辖。`;
 
+  // 更新数量
   function updateCount() {
     count.textContent = textarea.value.trim().length + ' 字';
   }
 
+  // 加载示例（silent）
   function loadSample(silent) {
     textarea.value = SAMPLE;
     filename = 'sample-contract.txt';
@@ -31,11 +41,13 @@
     if (!silent) YJ.ui.toast('合同范本已载入，可以直接审查');
   }
 
+  // 设置加载态（loading）
   function setLoading(loading) {
     submit.classList.toggle('is-loading', loading);
     submit.innerHTML = loading ? '<span class="yj-spinner"></span> 审查中' : '再次审查 <span>→</span>';
   }
 
+  // 仪表图（score）
   function gauge(score) {
     const value = Math.max(8, Math.min(96, Number(score || 0)));
     const angle = value * 3.6;
@@ -44,12 +56,14 @@
     $('#riskScore').textContent = value;
   }
 
+  // 风险等级（level, score）
   function riskLevel(level, score) {
     if (level === 'high' || score >= 70) return ['高风险合同', 'yj-badge--danger'];
     if (level === 'medium' || score >= 40) return ['中等风险', 'yj-badge--warning'];
     return ['风险可控', 'yj-badge--success'];
   }
 
+  // 渲染检查结论（findings）
   function renderFindings(findings) {
     const list = $('#findingList');
     if (!findings || !findings.length) {
@@ -76,6 +90,7 @@
     });
   }
 
+  // 渲染（result）
   function render(result) {
     gauge(result.riskScore);
     const level = riskLevel(result.riskLevel, result.riskScore);
@@ -102,6 +117,7 @@
     YJ.ui.toast('审查完成，已识别 ' + (result.findings || []).length + ' 处风险');
   }
 
+  // 评价
   async function review() {
     const text = textarea.value.trim();
     if (text.length < 80) {

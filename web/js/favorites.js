@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】favorites.js
+ * 职责：我的收藏：本地收藏 id 批量取 /portal/houses/{id} 详情后渲染
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：favorites.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * favorites.js：登录租客收藏同步；未登录时读取本机收藏
  */
@@ -7,6 +15,7 @@
   const empty = document.getElementById('favoriteEmpty');
   const summary = document.getElementById('favoriteSummary');
 
+  // 加载
   async function load() {
     grid.innerHTML = '<div class="yj-skeleton yj-skeleton--card"></div><div class="yj-skeleton yj-skeleton--card"></div><div class="yj-skeleton yj-skeleton--card"></div>';
     empty.innerHTML = '';

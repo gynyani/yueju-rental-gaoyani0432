@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】index.js
+ * 职责：首页逻辑：取 /portal/home 与 /portal/meta，渲染推荐房源、侧栏统计、城市宫格、轮播
+ * 依赖：config/api/ui/city（必须在本文件之前加载）
+ * 被引用：index.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27
  * index.js：首页按城市加载在租房源、区县行情、热门城市与租房指南
  */
@@ -8,16 +16,19 @@
   const money = value => Number(value || 0).toLocaleString('zh-CN');
   const current = YJ.city ? YJ.city.get() : { code: 'dalian', name: '大连' };
 
+  // 设置统计（key, value）
   function setStat(key, value) {
     document.querySelectorAll('[data-stat="' + key + '"]').forEach(el => {
       el.textContent = typeof value === 'number' ? money(value) : value;
     });
   }
 
+  // 城市封面（city）
   function cityCover(city) {
     return city.cover || city.coverImg || ('assets/images/cities-final/' + city.code + '.jpg');
   }
 
+  // 渲染推荐位（houses）
   function renderFeatured(houses) {
     const grid = $('#featuredGrid');
     if (!grid) return;
@@ -31,6 +42,7 @@
     if (YJ.ui.initReveal) YJ.ui.initReveal();
   }
 
+  // 渲染区县列表（districts）
   function renderDistricts(districts) {
     const box = $('#homeDistricts');
     if (!box) return;
@@ -44,6 +56,7 @@
       '<b>' + money(item.avgRent || 0) + '</b></li>').join('');
   }
 
+  // 渲染热门城市列表（cities）
   function renderHotCities(cities) {
     const box = $('#hotCities');
     if (!box) return;
@@ -54,6 +67,7 @@
       '<span>' + esc(city.name) + '</span><strong>' + money(city.rentAvg || 0) + '</strong></a></li>').join('');
   }
 
+  // 渲染首页城市列表（cities）
   function renderHomeCities(cities) {
     const box = $('#homeCities');
     if (!box) return;
@@ -67,6 +81,7 @@
       money(city.houseCount || 0) + ' 套在租</span></span></a>').join('');
   }
 
+  // 渲染行情（cities）
   function renderMarket(cities) {
     const body = $('#marketRows');
     if (!body) return;
@@ -77,6 +92,7 @@
       '<td><b>' + money(city.rentAvg || 0) + '</b> 元</td></tr>').join('');
   }
 
+  // 渲染资讯列表（articles）
   function renderArticles(articles) {
     const box = $('#homeArticles');
     if (!box) return;
@@ -91,6 +107,7 @@
 
   let bannerTimer = null;
 
+  // 渲染轮播列表（banners）
   function renderBanners(banners) {
     const box = $('#homeBanner');
     const track = $('#bannerTrack');
@@ -114,6 +131,7 @@
     box.hidden = false;
 
     let current = 0;
+    // 跳转（next）
     function go(next) {
       current = (next + list.length) % list.length;
       track.querySelectorAll('.pt-banner__slide').forEach(function (el, idx) {
@@ -131,6 +149,7 @@
     });
     box.addEventListener('mouseenter', function () { if (bannerTimer) clearInterval(bannerTimer); });
     box.addEventListener('mouseleave', restart);
+    // 重启
     function restart() {
       if (bannerTimer) clearInterval(bannerTimer);
       bannerTimer = setInterval(function () { go(current + 1); }, 5000);
@@ -138,6 +157,7 @@
     restart();
   }
 
+  // 填充城市选择（cities）
   function fillCitySelect(cities) {
     const select = $('#heroCity');
     if (!select) return;
@@ -147,6 +167,7 @@
       esc(city.name) + '</option>').join('');
   }
 
+  // 填充区县列表（code）
   async function fillDistricts(code) {
     const select = $('#heroDistrict');
     if (!select) return;
@@ -162,6 +183,7 @@
     } catch (e) { /* 保留“全部区县” */ }
   }
 
+  // 应用统计格（data）
   function applyStats(data) {
     const stats = data.stats || {};
     setStat('onlineHouses', stats.onlineHouses || 0);
@@ -170,6 +192,7 @@
     setStat('cityCount', stats.cityCount || 0);
   }
 
+  // 绑定搜索
   function bindSearch() {
     const form = $('#heroSearch');
     if (!form) return;
@@ -217,6 +240,7 @@
     }
   }
 
+  // 启动
   async function boot() {
     const city = YJ.city ? YJ.city.get() : current;
     bindSearch();

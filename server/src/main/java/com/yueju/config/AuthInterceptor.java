@@ -28,6 +28,11 @@ public class AuthInterceptor implements HandlerInterceptor {
     }
 
     @Override
+    // 【答辩 Q4｜每个请求是怎么被验的，四步走完】
+    // 1) 取请求头 Authorization，必须以 "Bearer " 开头，否则 401；
+    // 2) jwtUtil.parse 验签 + 验过期，签名不对或过期都 401；
+    // 3) 按路径前缀定角色：/admin 开头必须是 admin，其它受保护路径必须是 tenant，不符 403；
+    // 4) 把 userId / role / name 塞进 request attribute，Controller 用 @RequestAttribute 取。
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         if ("OPTIONS".equalsIgnoreCase(request.getMethod()) || !(handler instanceof HandlerMethod)) {
             return true;

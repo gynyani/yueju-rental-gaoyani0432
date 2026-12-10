@@ -14,7 +14,11 @@ import java.util.List;
 @Mapper
 public interface HouseSearchMapper {
 
-    String FILTERS = " WHERE h.status = #{status} "
+    // 【答辩 Q2｜筛选条件是怎么拼出来的】
+    // 这段字符串会被下面 @Select 的 <script> 当动态 SQL 解析：每个 <if> 对应一个筛选项，参数为空就不拼进去。
+    // 所有值都用 #{} 占位（PreparedStatement 参数绑定），不是字符串拼接，所以前端传 ' OR 1=1 也没用，天然防注入。
+    // 为什么抽成常量：count 和 search 共用同一段条件，口径不一致会让页码和实际条数对不上。
+    String FILTERS = " WHERE h.status = #{status} "//查询语句拼接
             + "<if test='city != null and city != \"\"'> AND h.city_code = #{city} </if>"
             + "<if test='keyword != null and keyword != \"\"'> AND (h.title LIKE CONCAT(CONCAT('%', #{keyword}), '%') OR h.district LIKE CONCAT(CONCAT('%', #{keyword}), '%') OR h.street LIKE CONCAT(CONCAT('%', #{keyword}), '%') OR h.tags LIKE CONCAT(CONCAT('%', #{keyword}), '%') OR h.metro_station LIKE CONCAT(CONCAT('%', #{keyword}), '%')) </if>"
             + "<if test='district != null and district != \"\" and district != \"全部\"'> AND h.district = #{district} </if>"
@@ -52,6 +56,10 @@ public interface HouseSearchMapper {
             + " LEFT JOIN agent a ON h.agent_id = a.id"
             + " LEFT JOIN city ci ON h.city_code = ci.code"
             + FILTERS
+            // 【答辩 Q2｜排序为什么不用前端传的字段名】
+            // 下面是 <choose> 白名单：只有 price_asc / price_desc / area_desc / newest / popular 五种合法值，
+            // 其它任何字符串都落到 <otherwise> 用默认排序。如果写成 "ORDER BY " + sort，就是一个 ORDER BY 注入口子。
+            // 每个分支后面都补了 h.id ASC，是为了翻页稳定：租金相同的房源不会在两页里重复或被跳过。
             + "<choose>"
             + "<when test='sort == \"price_asc\" or sort == \"rentAsc\"'> ORDER BY h.monthly_rent ASC, h.id ASC </when>"
             + "<when test='sort == \"price_desc\" or sort == \"rentDesc\"'> ORDER BY h.monthly_rent DESC, h.id ASC </when>"
@@ -60,6 +68,8 @@ public interface HouseSearchMapper {
             + "<when test='sort == \"popular\"'> ORDER BY h.view_count DESC, h.id ASC </when>"
             + "<otherwise> ORDER BY h.featured DESC, h.publish_time DESC, h.id ASC </otherwise>"
             + "</choose>"
+            // 【答辩 Q2｜分页就这一句】MySQL 的 LIMIT 行数 OFFSET 偏移量，两个值由 HouseRepository 算好传进来；
+            // 前端一页 9 条，翻到第 3 页就是 OFFSET 18。
             + " LIMIT #{limit} OFFSET #{offset}"
             + "</script>")
     List<House> search(@Param("city") String city,

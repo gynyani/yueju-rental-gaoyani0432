@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  【页面说明】index.html
+  作用：首页：城市切换、搜索入口、推荐房源、侧栏统计、城市宫格、AI 引导
+  结构：header 导航 → main 主体 → footer 页脚 → 底部按顺序引入脚本（依赖在前、页面逻辑在后）
+  说明：HTML 只放结构，数据由页面脚本请求接口后填充；带 id 或 data-* 的节点就是留给 JS 的挂载点
+-->
 <!-- 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27 -->
 <html lang="zh-CN">
 <head>
@@ -132,7 +138,7 @@
       </div>
     </section>
 
-    <section class="pt-container pt-banner" id="homeBanner" aria-label="平台推荐" hidden>
+    <section class="pt-container pt-banner" id="homeBanner" aria-label="平台推荐" hidden>   //轮播图
       <div class="pt-banner__viewport">
         <div class="pt-banner__track" id="bannerTrack"></div>
       </div>

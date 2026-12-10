@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】houses.js
+ * 职责：找房列表逻辑：筛选条件、排序、分页，取 /portal/houses 渲染卡片
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：houses.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * houses.js：多维筛选、分页、骨架屏、URL 同步与收藏
  */
@@ -19,6 +27,7 @@
     metro: '', tag: '', orientation: '', decoration: '', elevator: '', sort: 'latest', pageNum: 1, pageSize: 9
   };
 
+  // 读取地址
   function readUrl() {
     const q = new URLSearchParams(location.search);
     state.city = q.get('city') || state.city;
@@ -39,6 +48,7 @@
     if (sortSelect) sortSelect.value = state.sort;
   }
 
+  // 同步标签块组（group, attr, value）
   function syncChips(group, attr, value) {
     if (!group) return;
     group.querySelectorAll('.yj-chip').forEach(chip => {
@@ -54,6 +64,7 @@
     });
   }
 
+  // 同步全部标签块组
   function syncAllChips() {
     syncChips(document.querySelector('[data-district-chips]'), 'district', state.district);
     syncChips(document.querySelector('[data-room-chips]'), 'room', state.roomCount);
@@ -66,6 +77,7 @@
     if (communitySelect) communitySelect.value = state.communityId || '';
   }
 
+  // 构建参数（page）
   function buildParams(page) {
     const params = new URLSearchParams();
     params.set('pageNum', page || 1);
@@ -86,6 +98,7 @@
     return params;
   }
 
+  // 写入地址
   function writeUrl() {
     const params = new URLSearchParams();
     if (state.keyword) params.set('keyword', state.keyword);
@@ -106,6 +119,7 @@
     history.replaceState(null, '', url);
   }
 
+  // 渲染激活态筛选面板
   function renderActiveFilters() {
     if (!activeFilters) return;
     const chips = [];
@@ -153,6 +167,7 @@
     });
   }
 
+  // 加载（page）
   async function load(page) {
     if (!grid) return;
     state.pageNum = page || 1;
@@ -185,6 +200,7 @@
     }
   }
 
+  // 绑定标签块分组（selector, attr）
   function bindChipGroup(selector, attr) {
     const group = document.querySelector(selector);
     if (!group) return;
@@ -265,6 +281,7 @@
   bindChipGroup('[data-decoration-chips]', 'decoration');
   bindChipGroup('[data-elevator-chips]', 'elevator');
 
+  // 加载城市元信息
   async function loadCityMeta() {
     const selected = YJ.city ? YJ.city.get() : city;
     state.city = selected.code;

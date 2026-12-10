@@ -74,6 +74,10 @@ public class HouseRepository {
     /**
      * 门户列表走 MyBatis 动态 SQL：全国城市 + 关键词 + 区域 + 租金 + 地铁 + 标签 + 排序。
      */
+    // 【答辩 Q2｜分页的两个关键数字】
+    // limit = 每页几条（前端 9 条，这里再卡 100 上限）；offset = (pageNum - 1) * pageSize，第 1 页 0、第 2 页 9。
+    // 先 count 拿总数（前端据此算总页数），再 search 拿当页数据。
+    // 两条 SQL 共用 HouseSearchMapper 里同一段 WHERE 常量，保证“总数”和“列表”口径一致，不会总数 20、列表 18。
     public PageResult<House> searchPage(String city, String keyword, String district, Integer roomCount,
                                         Integer minRent, Integer maxRent, String metro, String tag,
                                         Long typeId, Long communityId, String orientation,
@@ -382,6 +386,9 @@ public class HouseRepository {
                 h.getCityCode() == null || h.getCityCode().isBlank() ? "dalian" : h.getCityCode(), id);
     }
 
+    // 【答辩 Q3｜数据库层面的“成功”是什么】
+    // jdbc.update 执行 DELETE 会返回受影响行数：1 = 确实删掉一行，0 = 没有匹配记录。
+    // 这里方法签名是 void、没往外传，所以“到底删没删到”由上层 HouseService.delete 的 findById 预检查保证。
     public void delete(Long id) {
         jdbc.update("DELETE FROM house WHERE id = ?", id);
     }

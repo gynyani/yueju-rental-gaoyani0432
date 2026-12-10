@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】editorial.css
+ * 职责：编辑式改版层：降低模板感、统一数字字体、重排信息层级
+ * 依赖：base.css、components.css（先加载，本篇才能复用或覆盖）
+ * 被引用：多个内页（覆盖在页面样式之后）
+ * 阅读提示：本文件只有样式，没有逻辑；同名属性后加载的会覆盖先加载的
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27
  * editorial.css：在既有设计系统之上做“编辑式”改版，降低模板感，统一数字字体。
  */
@@ -9,6 +17,7 @@
   font-display: swap;
 }
 
+/* 全局设计令牌：颜色 / 字体 / 圆角 / 阴影 / 缓动，改这里全站生效 */
 :root {
   --radius: 4px;
   --radius-sm: 3px;
@@ -36,6 +45,7 @@ html { scroll-behavior: smooth; }
 /* 去掉通用“卡片上浮”动效，内容直接可见，避免整页空白等待 */
 .reveal { opacity: 1; transform: none; transition: none; }
 
+/* 页面根样式：底色、字体、行高、滚动行为 */
 body {
   font-family: "Yueju Digits", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
   color: var(--ink);
@@ -45,6 +55,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* 样式：h1；字间距 */
 h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   font-family: "Songti SC", "SimSun", "STSong", serif;
   font-weight: 600;
@@ -73,6 +84,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   letter-spacing: 0;
 }
 
+/* 样式：全局布局 导航；滚动吸顶、毛玻璃背景 */
 .gao_nav {
   position: sticky;
   top: 0;
@@ -83,6 +95,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   backdrop-filter: blur(10px);
 }
 
+/* 样式：全局布局 导航 内层容器；控制间距 */
 .gao_nav__inner {
   max-width: 1240px;
   height: 64px;
@@ -93,6 +106,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .gao_brand { gap: 10px; }
 .gao_brand svg { width: 30px; height: 30px; }
 .gao_brand__name { font-size: 20px; line-height: 1; }
+/* 样式：全局布局 品牌区；字间距 */
 .gao_brand__en {
   display: block;
   margin-top: 5px;
@@ -104,6 +118,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 
 .gao_menu { gap: 18px; }
+/* 样式：全局布局 菜单 */
 .gao_menu a {
   font-size: 13px;
   color: var(--ink-soft);
@@ -115,6 +130,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 
 .gao_nav__actions { gap: 10px; }
 
+/* 样式：全局布局 城市 触发；有过渡动效、控制间距 */
 .gao_city-trigger {
   display: inline-flex;
   align-items: center;
@@ -136,6 +152,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 /* 首页：不对称版式，左文右图，侧栏数据 */
 .yj-home-hero {
   border-bottom: 1px solid var(--line);
+/* 样式：background: linear-gradient(90deg；用网格分列、网格布局 */
   background:
     linear-gradient(90deg, rgba(248,245,238,.98) 0 58%, rgba(241,236,225,.5) 58% 100%);
   overflow: hidden;
@@ -150,6 +167,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   align-items: start;
 }
 .yj-home-hero__copy { padding: 12px 0 34px; }
+/* 样式：通用组件 眉标题；位移或缩放、控制间距 */
 .yj-kicker {
   display: inline-flex;
   align-items: center;
@@ -160,6 +178,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   text-transform: uppercase;
 }
 .yj-kicker::before { content: ""; width: 28px; height: 1px; background: var(--coral); }
+/* 样式：通用组件 首页 首屏 */
 .yj-home-hero h1 {
   margin: 22px 0 18px;
   font-size: clamp(38px, 4.4vw, 56px);
@@ -167,6 +186,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   color: var(--ink);
 }
 .yj-home-hero h1 em { font-style: normal; color: var(--coral); }
+/* 样式：通用组件 首页 首屏 导语 */
 .yj-home-hero__lead {
   max-width: 480px;
   color: var(--ink-soft);
@@ -174,6 +194,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   line-height: 1.9;
 }
 
+/* 样式：通用组件 首屏 搜索 */
 .yj-hero-search {
   margin-top: 24px;
   max-width: 560px;
@@ -182,6 +203,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   padding: 12px 0;
 }
 .yj-hero-search__row { display: flex; gap: 8px; align-items: stretch; }
+/* 样式：通用组件 首屏 搜索 */
 .yj-hero-search select,
 .yj-hero-search input {
   height: 42px;
@@ -195,6 +217,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 .yj-hero-search select { width: 112px; }
 .yj-hero-search input { flex: 1; }
+/* 样式：通用组件 首屏 搜索 */
 .yj-hero-search button {
   height: 42px;
   padding: 0 22px;
@@ -205,6 +228,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   cursor: pointer;
 }
 .yj-hero-search button:hover { background: var(--teal-deep); }
+/* 样式：通用组件 首屏 搜索 底部；弹性布局、控制间距 */
 .yj-hero-search__foot {
   display: flex;
   align-items: center;
@@ -214,6 +238,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   color: var(--moss);
   flex-wrap: wrap;
 }
+/* 样式：通用组件 首屏 搜索 底部 */
 .yj-hero-search__foot button {
   background: none;
   border: 0;
@@ -227,6 +252,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-hero-search__foot button:hover { color: var(--coral); }
 
 .yj-home-hero__collage { position: relative; padding-bottom: 34px; }
+/* 样式：通用组件 首页 首屏 照片；固定宽高比、防布局抖动、裁剪溢出内容 */
 .yj-home-hero__photo {
   margin: 0;
   aspect-ratio: 4 / 3;
@@ -235,6 +261,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   border: 1px solid var(--line);
 }
 .yj-home-hero__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 样式：yj-home-hero__caption；弹性布局、控制间距 */
 .yj-home-hero__caption {
   display: flex;
   justify-content: space-between;
@@ -243,6 +270,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   font-size: 11px;
   color: var(--moss);
 }
+/* 样式：通用组件 首页 首屏 说明；绝对定位、带投影 */
 .yj-home-hero__note {
   position: absolute;
   right: -12px;
@@ -253,6 +281,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   border: 1px solid var(--line-strong);
   box-shadow: 4px 4px 0 var(--sand);
 }
+/* 样式：通用组件 首页 首屏 说明 */
 .yj-home-hero__note b {
   display: block;
   font-family: var(--num);
@@ -263,6 +292,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-home-hero__note span { display: block; margin-top: 4px; font-size: 11px; color: var(--moss); }
 .yj-home-hero__note a { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--coral); }
 
+/* 样式：通用组件 首页 首屏 侧栏；弹性布局 */
 .yj-home-hero__side {
   align-self: stretch;
   border-left: 1px solid var(--line);
@@ -271,6 +301,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   flex-direction: column;
   gap: 0;
 }
+/* 样式：通用组件 首页 首屏 侧栏；字间距 */
 .yj-home-hero__side h2 {
   margin: 0 0 8px;
   font-size: 12px;
@@ -279,10 +310,12 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   font-family: "Microsoft YaHei", sans-serif;
   font-weight: 500;
 }
+/* 样式：通用组件 侧栏 统计 */
 .yj-side-stat {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
+/* 样式：通用组件 侧栏 统计 */
 .yj-side-stat strong {
   display: block;
   font-family: var(--num);
@@ -293,6 +326,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 .yj-side-stat span { display: block; margin-top: 4px; font-size: 11px; color: var(--moss); }
 .yj-side-stat--accent strong { color: var(--coral); }
+/* 样式：通用组件 首页 首屏 侧栏 */
 .yj-home-hero__side a {
   margin-top: 16px;
   font-size: 12px;
@@ -308,6 +342,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   padding: 46px 24px 0;
 }
 .yj-section--tight { padding-top: 34px; }
+/* 样式：通用组件 分区 头部；弹性布局、控制间距 */
 .yj-section__head {
   display: flex;
   align-items: baseline;
@@ -321,6 +356,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-section__head p { margin: 0; color: var(--moss); font-size: 12px; }
 .yj-section__more { font-size: 12px; color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
 
+/* 样式：通用组件 首页 网格；用网格分列、网格布局 */
 .yj-home-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -329,6 +365,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 
 .yj-story-list { border-top: 1px solid var(--line); }
+/* 样式：通用组件 故事 行；用网格分列、网格布局 */
 .yj-story-row {
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr) auto;
@@ -337,6 +374,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
+/* 样式：通用组件 故事 行 日期；字间距 */
 .yj-story-row__date {
   font-family: var(--num);
   font-size: 12px;
@@ -345,6 +383,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 .yj-story-row h3 { margin: 0 0 6px; font-size: 19px; }
 .yj-story-row p { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.7; }
+/* 样式：通用组件 故事 行 标签 */
 .yj-story-row__tag {
   display: inline-block;
   border: 1px solid var(--line);
@@ -353,6 +392,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   color: var(--moss);
 }
 
+/* 样式：yj-city-strip；用网格分列、网格布局 */
 .yj-city-strip {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -360,6 +400,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   background: var(--line);
   border: 1px solid var(--line);
 }
+/* 样式：通用组件 城市 宫格块；弹性布局、裁剪溢出内容 */
 .yj-city-tile {
   position: relative;
   min-height: 132px;
@@ -371,6 +412,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   text-decoration: none;
   overflow: hidden;
 }
+/* 样式：通用组件 城市 宫格块；绝对定位、图片按比例裁切 */
 .yj-city-tile img {
   position: absolute;
   inset: 0;
@@ -381,6 +423,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   filter: saturate(.92) contrast(.98);
   transition: opacity .2s ease, transform .35s ease;
 }
+/* 样式：通用组件 城市 宫格块（后置伪元素）；绝对定位 */
 .yj-city-tile::after {
   content: '';
   position: absolute;
@@ -389,6 +432,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 .yj-city-tile:hover img { opacity: .96; transform: scale(1.03); }
 .yj-city-tile span, .yj-city-tile small { position: relative; z-index: 1; }
+/* 样式：通用组件 城市 宫格块 */
 .yj-city-tile span {
   align-self: flex-start;
   font-family: "Songti SC", "SimSun", serif;
@@ -398,6 +442,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   padding: 2px 8px;
   margin: -4px 0 0 -4px;
 }
+/* 样式：通用组件 城市 宫格块 */
 .yj-city-tile small {
   font-size: 11px;
   color: var(--ink-soft);
@@ -407,6 +452,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-city-tile b { position: relative; z-index: 1; font-family: var(--num); font-size: 12px; font-weight: 500; color: var(--coral); }
 
 .yj-market-table { width: 100%; border-collapse: collapse; }
+/* 样式：通用组件 行情 表格 */
 .yj-market-table th, .yj-market-table td {
   padding: 12px 10px;
   text-align: left;
@@ -416,11 +462,13 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-market-table th { color: var(--moss); font-weight: 500; font-size: 11px; letter-spacing: .08em; }
 .yj-market-table td b { font-family: var(--num); font-size: 16px; font-weight: 500; }
 
+/* 样式：通用组件 AI 横条 */
 .yj-ai-band {
   max-width: 1240px;
   margin: 46px auto 0;
   padding: 0 24px;
 }
+/* 样式：通用组件 AI 横条 内层容器；用网格分列、网格布局 */
 .yj-ai-band__inner {
   background: var(--teal-deep);
   color: #f2eadb;
@@ -433,6 +481,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-ai-band h2 { margin: 0 0 8px; color: #f8f2e6; font-size: 28px; }
 .yj-ai-band p { margin: 0; max-width: 620px; color: rgba(242,234,219,.76); line-height: 1.85; font-size: 13px; }
 .yj-ai-band__actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+/* 样式：通用组件 AI 横条 操作区 */
 .yj-ai-band__actions a {
   border: 1px solid rgba(248,242,230,.4);
   color: #f8f2e6;
@@ -444,6 +493,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 
 /* 城市页 */
 .yj-city-page { max-width: 1240px; margin: 0 auto; padding: 38px 24px 0; }
+/* 样式：通用组件 城市 页面 头部；用网格分列、网格布局 */
 .yj-city-page__head {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -454,6 +504,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 .yj-city-page__head h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); }
 .yj-city-page__head p { margin: 8px 0 0; color: var(--moss); font-size: 13px; }
+/* 样式：通用组件 城市 搜索；弹性布局 */
 .yj-city-search {
   display: flex;
   border: 1px solid var(--line-strong);
@@ -462,6 +513,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-city-search input { width: 240px; height: 40px; border: 0; padding: 0 12px; background: transparent; font-family: inherit; }
 .yj-city-search button { height: 40px; border: 0; background: var(--teal); color: var(--paper); padding: 0 16px; cursor: pointer; }
 
+/* 样式：通用组件 城市 网格；用网格分列、网格布局 */
 .yj-city-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -470,6 +522,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   border: 1px solid var(--line);
   margin-top: 24px;
 }
+/* 样式：通用组件 城市 卡片；有过渡动效 */
 .yj-city-card {
   background: var(--paper);
   padding: 0;
@@ -490,11 +543,13 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-city-card__stats small { font-size: 10px; color: var(--moss); }
 .yj-city-card__stats em { font-style: normal; font-size: 11px; color: var(--coral); }
 
+/* 样式：通用组件 城市 详情 */
 .yj-city-detail {
   max-width: 1240px;
   margin: 0 auto;
   padding: 34px 24px 0;
 }
+/* 样式：通用组件 城市 详情 首屏；用网格分列、网格布局 */
 .yj-city-detail__hero {
   display: grid;
   grid-template-columns: 1.05fr .95fr;
@@ -506,6 +561,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-city-detail__copy p { color: var(--ink-soft); line-height: 1.85; font-size: 13px; max-width: 520px; }
 .yj-city-detail__media { min-height: 300px; overflow: hidden; }
 .yj-city-detail__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 样式：通用组件 城市 详情 统计格；用网格分列、网格布局 */
 .yj-city-detail__stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -520,6 +576,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 
 .yj-city-ranking { margin-top: 26px; }
 .yj-city-ranking h2 { font-size: 24px; margin: 0 0 12px; }
+/* 样式：通用组件 区县 行；用网格分列、网格布局 */
 .yj-district-row {
   display: grid;
   grid-template-columns: 80px 1fr 90px;
@@ -536,6 +593,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 /* 城市弹层 */
 .yj-city-open { overflow: hidden; }
 .yj-city-modal[hidden] { display: none; }
+/* 样式：通用组件 城市 弹层；弹性布局、固定在视口 */
 .yj-city-modal {
   position: fixed;
   inset: 0;
@@ -546,6 +604,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   justify-content: center;
   padding: 8vh 16px 4vh;
 }
+/* 样式：通用组件 城市 弹层 面板；带投影 */
 .yj-city-modal__panel {
   width: min(760px, 100%);
   max-height: 84vh;
@@ -554,6 +613,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   border: 1px solid var(--line-strong);
   box-shadow: 8px 8px 0 rgba(22, 74, 66, .16);
 }
+/* 样式：通用组件 城市 弹层 头部；弹性布局、控制间距 */
 .yj-city-modal__head {
   display: flex;
   justify-content: space-between;
@@ -572,6 +632,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-city-modal__section h3 { margin: 0 0 8px; font-size: 15px; font-family: "Microsoft YaHei", sans-serif; font-weight: 600; color: var(--ink); }
 .yj-city-modal__section h3 i { float: right; font-style: normal; font-family: var(--num); font-size: 11px; color: var(--moss); font-weight: 400; }
 .yj-city-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+/* 样式：通用组件 城市 选项 */
 .yj-city-option {
   border: 0;
   border-right: 1px solid var(--line);
@@ -588,6 +649,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-city-option small { display: block; margin-top: 3px; font-size: 10px; color: var(--moss); }
 .yj-city-modal__empty { color: var(--moss); padding: 24px 0; }
 
+/* 响应式断点：视口宽度 ≤ 1080px 时生效 */
 @media (max-width: 1080px) {
   .yj-home-hero__inner { grid-template-columns: 1fr 1fr; }
   .yj-home-hero__side { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding: 18px 0 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 20px; }
@@ -598,6 +660,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   .yj-city-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+/* 响应式断点：视口宽度 ≤ 760px 时生效 */
 @media (max-width: 760px) {
   .gao_nav__inner { height: 58px; padding: 0 14px; }
   .gao_brand__name { font-size: 17px; }
@@ -638,6 +701,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   padding-bottom: 44px;
 }
 .yj-vision-input { border: 1px solid var(--line); background: #fffdf8; }
+/* 样式：通用组件 照片看房 下拉；弹性布局、裁剪溢出内容 */
 .yj-vision-drop {
   min-height: 300px;
   border-bottom: 1px solid var(--line);
@@ -657,6 +721,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-vision-drop__empty p { margin: 0 0 16px; color: var(--moss); font-size: 12px; }
 .yj-vision-preview { width: 100%; height: 100%; min-height: 300px; position: relative; }
 .yj-vision-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 样式：yj-vision-change；绝对定位 */
 .yj-vision-change {
   position: absolute;
   right: 12px;
@@ -670,6 +735,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 .yj-vision-form { padding: 18px 20px 20px; display: grid; gap: 8px; }
 .yj-vision-form label { font-size: 11px; color: var(--moss); margin-top: 6px; }
+/* 样式：通用组件 照片看房 表单 */
 .yj-vision-form textarea {
   width: 100%;
   border: 1px solid var(--line);
@@ -681,6 +747,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 .yj-vision-form textarea:focus, .yj-vision-form select:focus { outline: 1px solid var(--teal); }
 .yj-vision-samples { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 11px; color: var(--moss); margin: 4px 0 10px; }
+/* 样式：yj-vision-samples */
 .yj-vision-samples button {
   border: 1px solid var(--line);
   background: transparent;
@@ -693,6 +760,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-vision-note { margin: 6px 0 0; font-size: 10px; color: var(--moss); line-height: 1.6; }
 
 .yj-vision-result { border: 1px solid var(--line); background: #fffdf8; min-height: 520px; }
+/* 样式：通用组件 照片看房 结果 头部；弹性布局、控制间距 */
 .yj-vision-result__head {
   display: flex;
   justify-content: space-between;
@@ -701,6 +769,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   padding: 14px 18px;
   border-bottom: 1px solid var(--line);
 }
+/* 样式：通用组件 照片看房 模型 */
 .yj-vision-model {
   font-family: var(--num);
   font-size: 10px;
@@ -721,11 +790,13 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-vision-confidence__bar i { display: block; height: 100%; background: var(--teal); }
 .yj-vision-error { border-left: 2px solid var(--coral); padding: 10px 12px; color: var(--coral); background: #fbf1ed; font-size: 12px; }
 
+/* 响应式断点：视口宽度 ≤ 900px 时生效 */
 @media (max-width: 900px) {
   .yj-vision-layout { grid-template-columns: 1fr; }
   .yj-vision-result { min-height: 0; }
 }
 
+/* 样式：全局布局 页脚 内层容器；用网格分列、网格布局 */
 .gao_footer__inner {
   display: grid;
   grid-template-columns: 1.35fr repeat(3, .62fr);
@@ -735,6 +806,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 .gao_footer__brand .gao_brand { margin-bottom: 4px; }
 .gao_footer__brand p { max-width: 330px; }
+/* 样式：全局布局 页脚 底部；弹性布局、控制层级 */
 .gao_footer__bottom {
   position: relative;
   z-index: 2;
@@ -747,10 +819,12 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 }
 .gao_footer { padding-top: 46px; }
 
+/* 响应式断点：视口宽度 ≤ 900px 时生效 */
 @media (max-width: 900px) {
   .gao_footer__inner { grid-template-columns: 1fr 1fr; gap: 26px; }
   .gao_footer__brand { grid-column: 1 / -1; }
 }
+/* 响应式断点：视口宽度 ≤ 560px 时生效 */
 @media (max-width: 560px) {
   .gao_footer__inner { grid-template-columns: 1fr; }
 }
@@ -789,6 +863,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   padding: 18px 0 2px;
   border-top: 1px solid var(--line);
 }
+/* 样式：全局布局 详情 说明组 头部；弹性布局、控制间距 */
 .gao_detail-notes__head {
   display: flex;
   align-items: center;
@@ -800,11 +875,13 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   color: var(--moss);
 }
 .gao_detail-notes__head a { color: var(--coral); letter-spacing: .02em; }
+/* 样式：全局布局 详情 说明组 网格；用网格分列、网格布局 */
 .gao_detail-notes__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
+/* 样式：全局布局 详情 说明组 网格 */
 .gao_detail-notes__grid strong {
   display: block;
   margin-bottom: 6px;
@@ -812,12 +889,14 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   font-size: 15px;
   color: var(--ink);
 }
+/* 样式：全局布局 详情 说明组 网格 */
 .gao_detail-notes__grid p {
   margin: 0;
   font-size: 12px;
   line-height: 1.8;
   color: var(--ink-soft);
 }
+/* 响应式断点：视口宽度 ≤ 760px 时生效 */
 @media (max-width: 760px) {
   .gao_detail-notes__grid { grid-template-columns: 1fr; gap: 12px; }
 }
@@ -847,17 +926,20 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   --num-size: 20px;
 }
 
+/* 页面根样式：底色、字体、行高、滚动行为 */
 body {
   font-family: "Yueju Digits", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
   background: var(--paper);
   color: var(--ink);
   font-size: 14px;
 }
+/* 样式：h1 */
 h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   font-family: "Yueju Digits", "Microsoft YaHei", "PingFang SC", sans-serif;
   font-weight: 600;
   letter-spacing: 0;
 }
+/* 样式：全局布局 导航 */
 .gao_nav {
   background: #fff;
   border-bottom: 1px solid var(--line);
@@ -894,6 +976,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-price small, .yj-city-card__stats small, .yj-city-detail__stats small,
 .yj-side-stat span, .yj-home-hero__note span { font-size: 12px; color: var(--moss); }
 
+/* 样式：通用组件 卡片；圆角 */
 .yj-card, .yj-house-card, .gao_community-card, .gao_agent-card, .gao_article-row,
 .gao_chart-card, .gao_rank {
   border-radius: 8px;
@@ -941,13 +1024,16 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-city-card__districts { grid-column: 1 / -1; margin: 2px 0 0; font-size: 11px; color: #7a8494; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .yj-city-detail__stats b { font-size: var(--num-size); }
 
+/* 响应式断点：视口宽度 ≤ 980px 时生效 */
 @media (max-width: 980px) {
   .yj-city-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* 响应式断点：视口宽度 ≤ 760px 时生效 */
 @media (max-width: 760px) {
   .gao_menu { display: none; }
   .yj-city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* 响应式断点：视口宽度 ≤ 480px 时生效 */
 @media (max-width: 480px) {
   .yj-city-grid { grid-template-columns: 1fr; }
 }

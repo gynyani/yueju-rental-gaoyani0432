@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】admin.js
+ * 职责：后台全部模块：总览、房源、用户、订单、预约、评论、小区、经纪人、资讯、求租、轮播、AI 记录
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：admin.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * admin.js：后台仪表盘、Canvas 图表、房源/租客/分类 CRUD、订单/预约/评价/需求管理与 服务记录
  */
@@ -46,6 +54,7 @@
   const DEMAND_STATUS = { 1: ['待匹配', 'warning'], 2: ['已匹配', 'success'], 3: ['已关闭', 'sand'] };
   const FEATURE_NAME = { advisor: '选房顾问', contract: '合同检查', insight: '口碑洞察', copy: '房源文案' };
 
+  // 取值（object, key, fallback）
   function pick(object, key, fallback) {
     if (!object) return fallback;
     if (object[key] !== undefined && object[key] !== null) return object[key];
@@ -56,10 +65,12 @@
     return fallback;
   }
 
+  // 数字（value）
   function num(value) {
     return Number(value || 0);
   }
 
+  // 参数（object）
   function params(object) {
     const search = new URLSearchParams();
     Object.keys(object).forEach(key => {
@@ -71,6 +82,7 @@
     return search.toString();
   }
 
+  // 表格（headers, rows, emptyText）
   function table(headers, rows, emptyText) {
     return '<table class="yj-table"><thead><tr>' + headers.map(header => '<th>' + header + '</th>').join('') +
       '</tr></thead><tbody>' +
@@ -78,10 +90,12 @@
       '</tbody></table>';
   }
 
+  // 徽标（text, type）
   function badge(text, type) {
     return '<span class="yj-badge yj-badge--' + type + '">' + esc(text) + '</span>';
   }
 
+  // 分页控件（container, total, page, loader, size）
   function pager(container, total, page, loader, size) {
     const el = typeof container === 'string' ? $(container) : container;
     if (!el) return;
@@ -94,11 +108,13 @@
     };
   }
 
+  // 设置导航数量（total）
   function setNavCount(total) {
     const badgeEl = document.querySelector('[data-nav-count="houses"]');
     if (badgeEl) badgeEl.textContent = String(total || 0);
   }
 
+  // 显示面板（name）
   function showPanel(name) {
     state.panel = name;
     const meta = PANEL_META[name] || PANEL_META.dashboard;
@@ -162,6 +178,7 @@
     const x = index => pad.left + (points.length <= 1 ? plotW / 2 : plotW * index / (points.length - 1));
     const y = value => pad.top + plotH - plotH * value / max;
 
+    // 序列（values, color, fill）
     function series(values, color, fill) {
       if (!values.length) return;
       ctx.beginPath();
@@ -211,6 +228,7 @@
     });
   }
 
+  // 绘制环形图（items）
   function drawDonut(items) {
     const canvas = $('#statusCanvas');
     if (!canvas) return;
@@ -256,6 +274,7 @@
     ctx.textAlign = 'left';
   }
 
+  // 渲染仪表盘（data）
   function renderDashboard(data) {
     const kpi = data.kpi || {};
     const stats = [
@@ -342,6 +361,7 @@
     });
   }
 
+  // 加载仪表盘
   async function loadDashboard() {
     $('#dashboardBody').innerHTML = '<div class="yj-skeleton" style="height:120px;margin-bottom:14px"></div><div class="yj-skeleton" style="height:220px"></div>';
     try {
@@ -363,6 +383,7 @@
     }
   }
 
+  // 已筛选类型
   function filteredTypes() {
     const keyword = state.typeKeyword.trim().toLowerCase();
     return (state.types || []).filter(type => {
@@ -371,6 +392,7 @@
     });
   }
 
+  // 渲染类型管理器
   function renderTypeManager() {
     const list = filteredTypes();
     const size = 5;
@@ -393,6 +415,7 @@
     }
   }
 
+  // 类型编辑器（type）
   function typeEditor(type) {
     const item = type || {};
     const value = key => esc(String(item[key] === undefined || item[key] === null ? '' : item[key]));
@@ -403,6 +426,7 @@
       '<button class="yj-btn yj-btn--ghost" type="button" data-modal-close>取消</button></div></form>';
   }
 
+  // 打开类型编辑器（type）
   function openTypeEditor(type) {
     YJ.ui.openModal({
       title: type ? '编辑分类' : '新增分类',
@@ -433,6 +457,7 @@
     });
   }
 
+  // 打开类型管理器
   async function openTypeManager() {
     await loadTypes();
     state.typePage = 1;
@@ -489,6 +514,7 @@
     });
   }
 
+  // 房源表单（house）
   function houseForm(house) {
     const h = house || {};
     const value = key => esc(String(h[key] === undefined || h[key] === null ? '' : h[key]));
@@ -530,6 +556,7 @@
       '</form>';
   }
 
+  // 打开房源表单（house）
   function openHouseForm(house) {
     YJ.ui.openModal({
       title: house ? '编辑房源' : '新增房源',
@@ -566,6 +593,7 @@
     });
   }
 
+  // 加载房源列表（page）
   async function loadHouses(page) {
     state.pages.houses = page || 1;
     $('#housesTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
@@ -692,6 +720,7 @@
       '</div><div style="display:flex;gap:10px;margin-top:18px"><button class="yj-btn yj-btn--coral" type="submit" id="userSubmit">' + (user ? '保存修改' : '创建账号') + '</button><button class="yj-btn yj-btn--ghost" type="button" data-modal-close>取消</button></div></form>';
   }
 
+  // 打开用户表单（user）
   function openUserForm(user) {
     YJ.ui.openModal({
       title: user ? '编辑租客' : '新增租客',
@@ -724,6 +753,7 @@
     });
   }
 
+  // 加载用户列表（page）
   async function loadUsers(page) {
     state.pages.users = page || 1;
     $('#usersTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
@@ -883,6 +913,7 @@
   $('#houseTypeManage').addEventListener('click', openTypeManager);
   $('#userAdd').addEventListener('click', () => openUserForm(null));
 
+  // 绑定搜索（inputId, selectId, buttonId, loader）
   function bindSearch(inputId, selectId, buttonId, loader) {
     $(buttonId).addEventListener('click', () => loader(1));
     $(inputId).addEventListener('keydown', event => {
@@ -1088,6 +1119,7 @@
     }
   }
 
+  // 加载经纪人列表（page）
   async function loadAgents(page) {
     state.pages.agents = page || 1;
     $('#agentsTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
@@ -1116,6 +1148,7 @@
     }
   }
 
+  // 加载资讯列表（page）
   async function loadArticles(page) {
     state.pages.articles = page || 1;
     $('#articlesTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
@@ -1145,6 +1178,7 @@
     }
   }
 
+  // 加载轮播列表
   async function loadBanners() {
     $('#bannersTable').innerHTML = '<div class="yj-skeleton" style="height:80px;margin:12px"></div>';
     try {

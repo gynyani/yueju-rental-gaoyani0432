@@ -1,3 +1,11 @@
+/*
+ * 【文件说明】friendly.css
+ * 职责：网页端皮肤收尾：浅色插画页脚、桌面布局微调
+ * 依赖：friendly-base.css（先加载，本篇才能复用或覆盖）
+ * 被引用：全站最后引入（层叠优先级最高）
+ * 阅读提示：本文件只有样式，没有逻辑；同名属性后加载的会覆盖先加载的
+ */
+
 /* 悦居网页端专属收尾：全站浅色插画页脚与桌面布局优化。 */
 
 /* 通用社区插画不含城市地标，适用于全部 36 城。 */
@@ -7,11 +15,13 @@
   border-top: 2px solid var(--line);
   position: relative;
 }
+/* 样式：全局布局 页脚（前置伪元素） */
 .gao_footer::before {
   background: url("../assets/images/footer-community.png") center / cover no-repeat;
   opacity: 1;
   filter: none;
 }
+/* 样式：全局布局 页脚（后置伪元素）；绝对定位、控制层级 */
 .gao_footer::after {
   content: "";
   position: absolute;
@@ -37,10 +47,9 @@
 .gao_footer__bottom strong { color: #746a5d; }
 .gao_footer__top { border-bottom-color: rgba(126, 108, 83, .2); }
 
-/* 页脚品牌图标由深色描边改为薄荷绿与杏橙。 */
-.gao_footer .gao_brand svg path:first-child,
-.gao_footer .gao_brand svg path:nth-child(2) { stroke: #4c917a; }
-.gao_footer .gao_brand svg path:last-child { stroke: #df8462; }
+/* 页脚品牌图标（iconfont 房子图标为实心路径）改为薄荷绿填充。 */
+.gao_footer .gao_brand svg { color: #4c917a; }
+.gao_footer .gao_brand svg path { fill: currentColor; stroke: none; }
 
 /* 桌面端保留宽阔布局，仅统一亲切配色与圆润组件。 */
 @media (min-width: 721px) {
@@ -60,7 +69,9 @@
   .gao_auth-card { padding: 38px; }
 }
 
+/* 响应式断点：视口宽度 ≤ 720px 时生效 */
 @media (max-width: 720px) {
+/* 样式：全局布局 页脚（后置伪元素） */
   .gao_footer::after {
     background: rgba(255, 248, 233, .88);
   }
@@ -70,11 +81,13 @@
 /* 登录与注册也使用同一款社区插画，避免城市限定与深暗色调。 */
 .gao_auth__visual { background: #eef1df; }
 .gao_auth__visual img { object-position: 68% center; opacity: 1; }
+/* 样式：全局布局 登录态 视觉区（后置伪元素） */
 .gao_auth__visual::after {
   background: linear-gradient(180deg, rgba(255, 248, 233, .12), rgba(255, 248, 233, .3) 52%, rgba(255, 248, 233, .88));
 }
 .gao_auth__visual .gao_brand__name { color: var(--teal-deep) !important; }
 .gao_auth__visual .gao_brand__en { color: #8f806b !important; }
+/* 样式：全局布局 登录态 引文；毛玻璃背景、圆角 */
 .gao_auth__quote {
   color: var(--ink);
   background: rgba(255, 254, 249, .84);
@@ -86,6 +99,7 @@
 }
 .gao_auth__quote h2 { color: var(--teal-deep); line-height: 1.35; }
 .gao_auth__quote p { color: #756a5d; line-height: 1.8; }
+/* 样式：全局布局 登录态 面板 */
 .gao_auth__panel {
   background-color: var(--paper);
   background-image: radial-gradient(rgba(119, 158, 126, .12) 1px, transparent 1px);
@@ -100,6 +114,7 @@
    ============================================================ */
 body {
   background-color: #fff8e9;
+/* 样式：background-image: radial-gradient(rgba(126；裁剪溢出内容 */
   background-image:
     radial-gradient(rgba(126, 155, 128, .08) .8px, transparent .8px),
     linear-gradient(180deg, #fff8e9 0%, #fdf3e2 100%);
@@ -115,6 +130,7 @@ body {
   position: relative;
   overflow: hidden;
 }
+/* 样式：门户页 首屏（前置伪元素）；绝对定位、圆角 */
 .pt-hero::before {
   content: "";
   position: absolute;
@@ -125,6 +141,7 @@ body {
   opacity: .5;
   pointer-events: none;
 }
+/* 样式：门户页 首屏（后置伪元素）；绝对定位、圆角 */
 .pt-hero::after {
   content: "";
   position: absolute;
@@ -153,6 +170,7 @@ body {
   border: 1px dashed #d9c3a0;
   border-radius: 18px;
 }
+/* 样式：门户页 首屏 提示条；网格布局、圆角 */
 .pt-hero__tip i {
   width: 38px; height: 38px;
   flex: 0 0 38px;
@@ -177,12 +195,14 @@ body {
   box-shadow: 0 10px 30px rgba(120, 92, 58, .10);
 }
 .pt-field span { color: #9b8a73; }
+/* 样式：门户页 字段；圆角 */
 .pt-field select, .pt-field input {
   background: #fff;
   border: 1.5px solid #e6d7bf;
   border-radius: 13px;
   color: #51483f;
 }
+/* 样式：门户页 搜索 热门；圆角 */
 .pt-search__hot button {
   background: #fffaf0;
   border: 1px solid #ecdcc2;
@@ -210,6 +230,7 @@ body {
 /* 快捷入口 */
 .pt-quick { margin-top: 16px; gap: 14px; }
 .pt-content__side { gap: 14px; }
+/* 样式：门户页 快捷入口；有过渡动效、位移或缩放 */
 .pt-quick a {
   background: #fffdf7;
   border: 2px solid #ecdcc2;
@@ -226,6 +247,7 @@ body {
 .pt-content { gap: 22px; margin-top: 20px; }
 .pt-block-head { border-bottom-color: #e6d7bf; padding-bottom: 10px; }
 .pt-block-head h2 { color: #4a4036; display: flex; align-items: center; gap: 10px; }
+/* 样式：门户页 区块 头部；圆角 */
 .pt-block-head h2::before {
   content: "";
   width: 9px; height: 9px;
@@ -238,6 +260,7 @@ body {
 .pt-block-head a { color: #4e8c76; }
 .pt-city-section { margin-top: 22px; }
 .pt-ai-band { margin-top: 22px; }
+/* 样式：门户页 侧栏 盒子；圆角 */
 .pt-side-box {
   background: #fffdf7;
   border: 2px solid #ecdcc2;
@@ -245,6 +268,7 @@ body {
   padding: 20px;
   box-shadow: 0 6px 18px rgba(120, 92, 58, .07);
 }
+/* 样式：门户页 侧栏 盒子；弹性布局、控制间距 */
 .pt-side-box h3 {
   color: #4a4036;
   border-bottom-color: #f0e6d3;
@@ -252,6 +276,7 @@ body {
   align-items: center;
   gap: 8px;
 }
+/* 样式：门户页 侧栏 盒子；圆角 */
 .pt-side-box h3::before {
   content: "";
   width: 7px; height: 7px;
@@ -269,6 +294,7 @@ body {
 
 /* 房源卡片：更圆润、暖边框、暖阴影，内边距略放松 */
 .pt-listing-grid { gap: 18px; margin-top: 12px; }
+/* 样式：通用组件 房源 卡片；圆角 */
 .yj-house-card {
   border: 2px solid #ecdcc2;
   border-radius: 20px;
@@ -277,6 +303,7 @@ body {
 .yj-house-card__body { padding: 17px 18px 18px; }
 .yj-house-card h3 { color: #4a4036; }
 .yj-house-card__meta { color: #8b7e70; }
+/* 样式：通用组件 房源 卡片（悬停态） */
 .yj-house-card:hover {
   box-shadow: 0 14px 32px rgba(120, 92, 58, .14);
   border-color: #d9c3a0;
@@ -294,10 +321,12 @@ body {
 }
 .pt-ai-band h2 { color: #ffffff; }
 .pt-ai-band p { color: rgba(255, 255, 255, .94); }
+/* 样式：门户页 AI 横条 操作区 */
 .pt-ai-band__actions a {
   border-color: rgba(255, 255, 255, .55);
   color: #ffffff;
 }
+/* 样式：门户页 AI 横条 操作区 */
 .pt-ai-band__actions a:first-child {
   background: var(--coral);
   border-color: var(--coral);
@@ -321,9 +350,11 @@ body {
   overflow: hidden;
 }
 .gao_article-row__meta { flex-shrink: 0; }
+/* 响应式断点：视口宽度 ≤ 900px 时生效 */
 @media (max-width: 900px) {
   .gao_article-row { padding: 14px 16px; }
 }
+/* 响应式断点：视口宽度 ≤ 720px 时生效 */
 @media (max-width: 720px) {
   .gao_article-row { padding: 12px 14px; }
 }
@@ -336,6 +367,7 @@ body {
 .gao_pagehead h1 { color: #4a4036; }
 .gao_pagehead__lead { color: #7b6f60; }
 .gao_list-grid, .gao_collection-grid, .gao_home-featured { gap: 18px; }
+/* 样式：通用组件 城市 卡片；圆角 */
 .yj-city-card {
   background: #fffdf7;
   border: 2px solid #ecdcc2;
@@ -384,6 +416,7 @@ body {
 .gao_article-feature { margin-bottom: 24px; }
 .gao_article-feature__copy { padding: 26px 28px; }
 
+/* 响应式断点：视口宽度 ≤ 720px 时生效 */
 @media (max-width: 720px) {
   .pt-hero { padding: 24px 0 26px; }
   .pt-side-card, .pt-side-box { padding: 16px; }
@@ -394,6 +427,7 @@ body {
 
 /* 首页轮播 Banner */
 .pt-banner { margin: 18px auto 4px; }
+/* 样式：门户页 轮播 视口；圆角、裁剪溢出内容 */
 .pt-banner__viewport {
   position: relative;
   height: 184px;
@@ -402,6 +436,7 @@ body {
   box-shadow: 0 10px 26px rgba(60, 48, 32, .16);
 }
 .pt-banner__track { position: absolute; inset: 0; }
+/* 样式：门户页 轮播 滑块；弹性布局、绝对定位 */
 .pt-banner__slide {
   position: absolute;
   inset: 0;
@@ -416,11 +451,13 @@ body {
   z-index: 0;
 }
 .pt-banner__slide.is-active { opacity: 1; z-index: 1; }
+/* 样式：门户页 轮播 遮罩；绝对定位 */
 .pt-banner__mask {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(30, 26, 18, .05) 30%, rgba(30, 26, 18, .55) 100%);
 }
+/* 样式：门户页 轮播 文字；弹性布局、控制层级 */
 .pt-banner__text {
   position: relative;
   z-index: 1;
@@ -431,6 +468,7 @@ body {
 }
 .pt-banner__text strong { font-size: 19px; font-weight: 700; letter-spacing: .5px; }
 .pt-banner__text span { font-size: 13px; opacity: .92; }
+/* 样式：门户页 轮播 指示点；弹性布局、绝对定位 */
 .pt-banner__dots {
   position: absolute;
   right: 22px;
@@ -439,6 +477,7 @@ body {
   display: flex;
   gap: 8px;
 }
+/* 样式：门户页 轮播 圆点；有过渡动效、圆角 */
 .pt-banner__dot {
   width: 8px;
   height: 8px;
@@ -451,6 +490,7 @@ body {
 }
 .pt-banner__dot.is-active { width: 20px; border-radius: 6px; background: #fff; }
 
+/* 响应式断点：视口宽度 ≤ 720px 时生效 */
 @media (max-width: 720px) {
   .pt-banner__viewport { height: 150px; border-radius: 16px; }
   .pt-banner__text { padding: 16px 18px; }

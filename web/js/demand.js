@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】demand.js
+ * 职责：求租需求登记：表单校验与本地提示
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：demand.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * demand.js：发布租房需求、读取我的需求列表与状态展示
  */
@@ -8,12 +16,14 @@
   const form = document.getElementById('demandForm');
   const submit = document.getElementById('demandSubmit');
 
+  // 状态徽标（status）
   function statusBadge(status) {
     const map = { 1: ['待匹配', 'warning'], 2: ['已匹配', 'success'], 3: ['已关闭', 'sand'] };
     const item = map[Number(status)] || map[1];
     return '<span class="yj-badge yj-badge--' + item[1] + '">' + item[0] + '</span>';
   }
 
+  // 预填
   function prefill() {
     const user = YJ.api.user();
     if (user) {
@@ -25,6 +35,7 @@
     document.getElementById('demandMoveIn').value = date.toISOString().slice(0, 10);
   }
 
+  // 渲染（items）
   function render(items) {
     if (!items.length) {
       list.innerHTML = YJ.ui.emptyState('还没有发布需求', '把区域、预算和入住时间写清楚，后台会把它放进匹配池。', '');
@@ -46,6 +57,7 @@
     }).join('');
   }
 
+  // 加载
   async function load() {
     if (!YJ.api.token() || YJ.api.role() !== 'tenant') {
       summary.textContent = '请先登录租客账号查看自己发布的需求';

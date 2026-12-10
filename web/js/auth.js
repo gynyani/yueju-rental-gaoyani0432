@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】auth.js
+ * 职责：登录 / 注册 / 角色切换（租客、管理员）、演示账号一键填充
+ * 依赖：config.js、api.js、ui.js（必须在本文件之前加载）
+ * 被引用：login.html、register.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * auth.js：登录角色切换、表单校验、图形验证码与注册
  */
@@ -8,6 +16,7 @@
   let loginRole = 'tenant';
   let captchaId = '';
 
+  // 安全来源
   function safeFrom() {
     const from = new URLSearchParams(location.search).get('from');
     if (from && !from.includes('://') && !from.startsWith('//')) {
@@ -23,6 +32,7 @@
     const password = document.getElementById('loginPassword');
     const submit = document.getElementById('loginSubmit');
 
+    // 应用角色（role）
     function applyRole(role) {
       loginRole = role;
       document.querySelectorAll('[data-login-role]').forEach(btn => {
@@ -88,6 +98,7 @@
     const hint = document.getElementById('captchaHint');
     const submit = document.getElementById('registerSubmit');
 
+    // 刷新验证码
     async function refreshCaptcha() {
       try {
         const data = await YJ.api.get('/auth/captcha', false);

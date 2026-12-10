@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】cities.js
+ * 职责：城市列表页：渲染城市卡片与筛选，取 /portal/cities
+ * 依赖：config/api/ui/city（必须在本文件之前加载）
+ * 被引用：cities.html / city.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27
  * cities.js：城市总览与城市详情
  */
@@ -8,11 +16,13 @@
   const money = value => Number(value || 0).toLocaleString('zh-CN');
   const query = new URLSearchParams(location.search);
 
+  // 城市封面（city, fallback）
   function cityCover(city, fallback) {
     return (city && (city.cover || city.coverImg || ('assets/images/cities-final/' + city.code + '.jpg'))) ||
       fallback || 'assets/images/hero-dalian.jpg';
   }
 
+  // 城市卡片（city）
   function cityCard(city) {
     const districts = (city.districts || city.districtList || []).slice(0, 4).join(' · ');
     return '<a class="yj-city-card" href="city.html?code=' + encodeURIComponent(city.code) + '">' +
@@ -27,6 +37,7 @@
       '</div></div></a>';
   }
 
+  // 初始化城市列表
   function initCityList() {
     const grid = $('#cityGrid');
     const count = $('#cityCount');
@@ -34,6 +45,7 @@
     let keyword = '';
     let region = '';
 
+    // 渲染
     function render() {
       const list = all.filter(city => {
         const matchRegion = !region || city.region === region;
@@ -84,6 +96,7 @@
     }
   }
 
+  // 区县行数据（districts）
   function districtRows(districts) {
     const max = Math.max(...(districts || []).map(item => Number(item.rentAvg || 0)), 1);
     return (districts || []).map(item =>
@@ -92,6 +105,7 @@
       '<b>' + money(item.rentAvg || 0) + ' 元/月</b></div>').join('');
   }
 
+  // 小区行（item）
   function communityRow(item) {
     return '<a class="yj-story-row" href="community.html?id=' + item.id + '">' +
       '<span class="yj-story-row__date">' + esc(item.district || '') + '</span>' +
@@ -100,6 +114,7 @@
       '<span class="yj-section__more">' + money(item.rentAvg || 0) + ' 元/月 →</span></a>';
   }
 
+  // 经纪人行（item）
   function agentRow(item) {
     return '<a class="yj-story-row" href="agent.html?id=' + item.id + '">' +
       '<span class="yj-story-row__date">' + esc(item.district || '') + '</span>' +
@@ -108,6 +123,7 @@
       '<span class="yj-section__more">' + (item.houseCount || 0) + ' 套在租 →</span></a>';
   }
 
+  // 初始化城市详情
   function initCityDetail() {
     const root = $('#cityDetail');
     if (!root) return;

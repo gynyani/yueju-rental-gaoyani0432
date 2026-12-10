@@ -14,6 +14,8 @@ import com.yueju.model.Poi;
 import com.yueju.repository.BusinessRepository;
 import com.yueju.repository.CatalogRepository;
 import com.yueju.repository.HouseRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
@@ -28,6 +30,8 @@ import java.util.Map;
 @Service
 public class HouseService {
 
+    private static final Logger log = LoggerFactory.getLogger(HouseService.class);
+
     private final HouseRepository houseRepository;
     private final BusinessRepository businessRepository;
     private final CatalogRepository catalogRepository;
@@ -41,6 +45,9 @@ public class HouseService {
         this.logService = logService;
     }
 
+    // 【答辩 Q2｜Service 在这里只做一件事：把 pageSize 卡在 24 以内】
+    // 前端就算传 pageSize=99999，也不会一次把整张表捞出来拖垮数据库。
+    // 真正的筛选、排序、分页 SQL 在 HouseRepository.searchPage 和 HouseSearchMapper 里。
     public PageResult<House> portalPage(String city, String keyword, String district, Integer roomCount,
                                         Integer minRent, Integer maxRent, String metro, String tag,
                                         Long typeId, Long communityId, String orientation,
@@ -198,12 +205,16 @@ public class HouseService {
         return houseRepository.findById(id);
     }
 
+    // 【答辩 Q3｜删除的业务判断：先查存在、再删、再记日志】
+    // findById 查不到就抛 404，等于把“数据库 0 行受影响”这种失败提前拦在接口层，不用等 DELETE 执行完再判。
+    // 查到了才删，删完写 operation_log——出问题能回溯“谁在什么时候删了哪套房”。
     public void delete(Long id, Long adminId, HttpServletRequest request) {
         House house = houseRepository.findById(id);
         if (house == null) {
             throw new BusinessException(404, "房源不存在");
         }
         houseRepository.delete(id);
+        log.info("删除房源成功 id={} title={}", id, house.getTitle());
         logService.record(adminId, "房源管理", "删除房源", id,
                 "删除房源：" + house.getTitle(), request);
     }

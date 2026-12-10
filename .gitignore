@@ -29,3 +29,7 @@ server/data-backup-*/
 server/src/main/resources/data/
 scripts/_audit/
 scripts/audit-sheets/
+
+# 本地临时截图与报告对比中间文件
+emul/
+report_work/

@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】house-map.js
+ * 职责：详情页地图：高德 JS API 定位与周边，无 Key 时降级为内置底图
+ * 依赖：config.js（必须在本文件之前加载）
+ * 被引用：house.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-12-07
  * house-map.js：房源位置地图。优先走高德 JS API 2.0（AMap.Map），
  * 在未配置 Key、脚本加载失败或超时的情况下自动降级为内置瓦片实现
@@ -15,11 +23,13 @@
 
   let amapLoading = null;
 
+  // 宫格块地址（x, y, z）
   function tileUrl(x, y, z) {
     const n = 1 + ((x + y) % 4);
     return 'https://webrd0' + n + '.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=' + x + '&y=' + y + '&z=' + z;
   }
 
+  // 项目（lng, lat, z）
   function project(lng, lat, z) {
     const scale = TILE * Math.pow(2, z);
     const sin = Math.sin(lat * Math.PI / 180);
@@ -29,6 +39,7 @@
     };
   }
 
+  // 投影坐标还原（x, y, z）
   function unproject(x, y, z) {
     const scale = TILE * Math.pow(2, z);
     const lng = x / scale * 360 - 180;
@@ -36,11 +47,13 @@
     return { lng, lat: 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))) };
   }
 
+  // 转义HTML（value）
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, ch =>
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   }
 
+  // 配置数值（name）
   function configValue(name) {
     const conf = window.YJ_CONFIG || {};
     return String(conf[name] == null ? '' : conf[name]).trim();
@@ -84,6 +97,7 @@
     return amapLoading;
   }
 
+  // 通知（el, text）
   function notice(el, text) {
     const tip = document.createElement('div');
     tip.className = 'yj-map__fallback';
@@ -91,6 +105,7 @@
     el.appendChild(tip);
   }
 
+  // 标记点HTML（marker）
   function markerHtml(marker) {
     if (!marker.main) {
       // 周边 POI 只画圆点：点位密集，挂文字标签会互相压字，名称走 title 悬浮提示
@@ -161,6 +176,7 @@
     const tilesEl = el.querySelector('.yj-map__tiles');
     const markersEl = el.querySelector('.yj-map__markers');
 
+    // 渲染
     function render() {
       const w = el.clientWidth;
       const h = el.clientHeight;
@@ -186,6 +202,7 @@
       }).join('');
     }
 
+    // 缩放在（delta, px, py）
     function zoomAt(delta, px, py) {
       const nz = Math.max(MIN_Z, Math.min(MAX_Z, state.z + delta));
       if (nz === state.z) return;

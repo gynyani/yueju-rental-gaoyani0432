@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】house.js
+ * 职责：房源详情逻辑：取 /portal/houses/{id}，渲染图集、配套、预约、收藏、对比
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：house.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * house.js：详情按 id 加载、图集（封面 + 厨卫卧与家电配套图）、配套实景、地图、租金测算、预约与租房申请
  */
@@ -13,12 +21,14 @@
 
   const $ = selector => document.querySelector(selector);
 
+  // 明天
   function tomorrow() {
     const d = new Date();
     d.setDate(d.getDate() + 1);
     return d.toISOString().slice(0, 10);
   }
 
+  // 渲染元信息（house）
   function renderMeta(house) {
     const items = [
       ['bed', '户型', house.layout],
@@ -39,6 +49,7 @@
 
   const SHOT_LABELS = { kitchen: '厨房', bath: '卫生间', bedroom: '卧室', laundry: '洗衣机', fridge: '冰箱' };
 
+  // 截图角标标签文字（src, index, house）
   function shotLabel(src, index, house) {
     const m = /details\/([a-z]+)\//.exec(src);
     if (m && SHOT_LABELS[m[1]]) return SHOT_LABELS[m[1]];
@@ -46,6 +57,7 @@
     return '图片 ' + (index + 1);
   }
 
+  // 渲染截图（house）
   function renderShots(house) {
     const shots = page.gallery.map((src, index) => ({ src, index, label: shotLabel(src, index, house) }))
       .filter(item => /details\//.test(item.src));
@@ -63,6 +75,7 @@
     };
   }
 
+  // 渲染图集（house）
   function renderGallery(house) {
     const gallery = (house.gallery || house.coverImg || '').split(',').map(s => s.trim()).filter(Boolean);
     page.gallery = gallery;
@@ -97,6 +110,7 @@
     };
   }
 
+  // 切换图集（index）
   function switchGallery(index) {
     if (!page.gallery.length) return;
     const main = $('#galleryMain');
@@ -113,6 +127,7 @@
     });
   }
 
+  // 渲染配套（house）
   function renderFacilities(house) {
     const tags = YJ.ui.splitTags(house.tags);
     const highlights = String(house.highlights || '');
@@ -133,6 +148,7 @@
     $('#facilityCount').textContent = list.filter(item => item.on).length + ' 项可用';
   }
 
+  // 押金月份（rule）
   function depositMonths(rule) {
     if (!rule) return 1;
     if (rule.includes('押二')) return 2;
@@ -141,6 +157,7 @@
     return 1;
   }
 
+  // 渲染计算
   function renderCalc() {
     if (!page.house) return;
     const rent = Number(page.house.monthlyRent || 0);
@@ -152,6 +169,7 @@
     $('#calcDetail').textContent = '押金 ' + YJ.ui.money(rent * deposit) + ' + 首月租金 ' + YJ.ui.money(rent) + '，租期 ' + months + ' 个月';
   }
 
+  // 渲染评论列表（comments, avgScore）
   function renderComments(comments, avgScore) {
     $('#reviewAvg').textContent = comments.length ? '平均 ' + (avgScore || 0) + ' 分 · ' + comments.length + ' 条' : '暂无公开评价';
     $('#reviewList').innerHTML = comments.length ? comments.map(comment =>
@@ -162,6 +180,7 @@
     ).join('') : '<div class="yj-empty" style="padding:28px">' + YJ.ui.icon('comment') + '<h3>还没有公开评价</h3><p>住过的人还没有留下文字，先去看看房。</p></div>';
   }
 
+  // 渲染地点（house, nearby）
   function renderPoi(house, nearby) {
     const street = house.communityName || house.street || house.district || '房源所在地';
     $('#mapLabel').textContent = street + ' · 悦居房源';
@@ -178,6 +197,7 @@
     ).join('');
   }
 
+  // 渲染映射（house, groups, street）
   function renderMap(house, groups, street) {
     const host = $('#houseMap');
     const lat = Number(house.lat);
@@ -192,6 +212,7 @@
     YJ.map.create(host, { lng, lat, zoom: 15, markers });
   }
 
+  // 渲染小区（community）
   function renderCommunity(community) {
     if (!community) return;
     $('#communityBlock').hidden = false;
@@ -211,6 +232,7 @@
       '<span><b>' + YJ.ui.money(community.houseCount || 0) + '</b> 套在租</span></div></div>';
   }
 
+  // 渲染经纪人（agent）
   function renderAgent(agent) {
     if (!agent) return;
     $('#agentPanel').hidden = false;
@@ -228,6 +250,7 @@
       YJ.ui.escapeHtml(agent.phone || '') + '">拨打电话</a></div>';
   }
 
+  // 填充预约用户
   function fillBookingUser() {
     const user = YJ.api.user();
     if (user) {
@@ -237,6 +260,7 @@
     if (!$('#visitDate').value) $('#visitDate').value = tomorrow();
   }
 
+  // 加载
   async function load() {
     if (!Number.isFinite(id) || id <= 0) {
       $('#detailTitle').textContent = '房源编号不正确';

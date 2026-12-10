@@ -1,7 +1,17 @@
 /*
+ * 【文件说明】base.css
+ * 职责：设计令牌（颜色/字体/圆角/阴影/缓动）、重置、排版、入场动画、无障碍
+ * 依赖：无
+ * 被引用：所有页面最先引入
+ * 阅读提示：本文件只有样式，没有逻辑；同名属性后加载的会覆盖先加载的
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * base.css：设计变量、重置、排版与全局基础样式
  */
+/* 设计令牌（Design Tokens）：把颜色、字体、阴影、圆角、缓动集中成变量，
+   改一个值全站生效，避免同样的色值散落在十几个文件里各写一遍 */
 :root {
   --ink: #16211e;
   --ink-soft: #2c3a35;
@@ -39,10 +49,12 @@
   box-sizing: border-box;
 }
 
+/* 页面根样式：底色、字体、行高、滚动行为 */
 html {
   scroll-behavior: smooth;
 }
 
+/* 页面根样式：底色、字体、行高、滚动行为 */
 body {
   margin: 0;
   color: var(--ink);
@@ -54,10 +66,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* 样式：body.no-scroll；裁剪溢出内容 */
 body.no-scroll {
   overflow: hidden;
 }
 
+/* 样式：h1；字间距 */
 h1,
 h2,
 h3,
@@ -70,36 +84,43 @@ h5 {
   letter-spacing: 0.01em;
 }
 
+/* 样式：h1 */
 h1 {
   font-size: clamp(34px, 4.2vw, 58px);
   line-height: 1.12;
 }
 
+/* 样式：h2 */
 h2 {
   font-size: clamp(26px, 3vw, 38px);
   line-height: 1.2;
 }
 
+/* 样式：h3 */
 h3 {
   font-size: 20px;
   line-height: 1.35;
 }
 
+/* 样式：h4 */
 h4 {
   font-size: 17px;
   line-height: 1.4;
 }
 
+/* 样式：p */
 p {
   margin: 0;
   color: var(--ink-soft);
 }
 
+/* 样式：a */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* 样式：button */
 button,
 input,
 select,
@@ -108,45 +129,54 @@ textarea {
   color: inherit;
 }
 
+/* 样式：button */
 button {
   cursor: pointer;
 }
 
+/* 样式：img */
 img {
   max-width: 100%;
   display: block;
 }
 
+/* 样式：ul */
 ul,
 ol {
   margin: 0;
   padding: 0;
 }
 
+/* 样式：::selection */
 ::selection {
   color: var(--paper);
   background: var(--teal-light);
 }
 
+/* 样式：:focus-visible */
 :focus-visible {
   outline: 2px solid var(--coral);
   outline-offset: 3px;
 }
 
+/* 样式：::-webkit-scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
 }
 
+/* 样式：::-webkit-scrollbar-track */
 ::-webkit-scrollbar-track {
   background: var(--paper-deep);
 }
 
+/* 样式：::-webkit-scrollbar-thumb；圆角 */
 ::-webkit-scrollbar-thumb {
   background: var(--moss);
   border-radius: 10px;
 }
 
+/* 样式：sr-only；绝对定位、裁剪溢出内容 */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -159,35 +189,43 @@ ol {
   border: 0;
 }
 
+/* 样式：容器 */
 .container {
   width: min(1200px, calc(100% - 48px));
   margin: 0 auto;
 }
 
+/* 样式：text-serif */
 .text-serif {
   font-family: var(--serif);
 }
 
+/* 样式：text-muted */
 .text-muted {
   color: var(--muted, #6b7772);
 }
 
+/* 样式：文字 珊瑚色 */
 .text-coral {
   color: var(--coral);
 }
 
+/* 样式：text-teal */
 .text-teal {
   color: var(--teal);
 }
 
+/* 样式：文字 居中 */
 .text-center {
   text-align: center;
 }
 
+/* 样式：flex；弹性布局 */
 .flex {
   display: flex;
 }
 
+/* 样式：between；弹性布局 */
 .between {
   display: flex;
   align-items: center;
@@ -206,51 +244,62 @@ ol {
 .mb-16 { margin-bottom: 16px; }
 .mb-24 { margin-bottom: 24px; }
 
+/* 样式：入场动画；有过渡动效、位移或缩放 */
 .reveal {
+  /* 初始状态：透明 + 下移 26px。只动 opacity 和 transform 两个合成属性，不触发重排 */
   opacity: 0;
   transform: translateY(26px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
 
+/* 样式：reveal.is-visible；位移或缩放 */
 .reveal.is-visible {
   opacity: 1;
-  transform: none;
+  transform: none;      /* 由 JS 加这个类触发过渡，元素“浮上来” */
 }
 
 .stagger > * {
   transition-delay: calc(var(--i, 0) * 70ms);
 }
 
+/* 关键帧动画：fadeUp */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }
 
+/* 关键帧动画：fadeIn */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
+/* 关键帧动画：pulseRing */
 @keyframes pulseRing {
   0% { box-shadow: 0 0 0 0 rgba(199, 91, 57, 0.35); }
   70% { box-shadow: 0 0 0 12px rgba(199, 91, 57, 0); }
   100% { box-shadow: 0 0 0 0 rgba(199, 91, 57, 0); }
 }
 
+/* 关键帧动画：shimmer */
 @keyframes shimmer {
   0% { background-position: -400px 0; }
   100% { background-position: 400px 0; }
 }
 
+/* 关键帧动画：floatSoft */
 @keyframes floatSoft {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
 
+/* 关键帧动画：spin */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
+/* 无障碍：系统开了“减少动态效果”的用户（前庭敏感、晕动症），
+   动画和过渡压到几乎为 0，滚动也关掉平滑，避免被位移晃到 */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

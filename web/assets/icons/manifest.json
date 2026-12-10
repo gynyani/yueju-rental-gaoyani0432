@@ -1,0 +1,570 @@
+{
+  "project": "悦居租房",
+  "source_platform": "阿里巴巴 iconfont（https://www.iconfont.cn/）",
+  "count": 47,
+  "usage": "web/js/ui.js 内联渲染；本目录保留可独立使用、可离线查看的 SVG 原文件。",
+  "license_note": "图标权利归对应作者/图标库所有。本课程项目保留来源信息；再分发或商用时请遵守 iconfont 平台及源图标库的授权说明。",
+  "icons": [
+    {
+      "name": "logo",
+      "file": "logo.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "931874e9ba13ca6f7b666a624a28d1de6bea04b19135158153cf1954762243e1"
+    },
+    {
+      "name": "search",
+      "file": "search.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "413976c004edbf4a5615f387775c0ac55f2e02db0d15afd289f4091d8e770d6c"
+    },
+    {
+      "name": "heart",
+      "file": "heart.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "d4d2bfeca11010fe77b975b8ec33242a53c2891580e021fd55d2f366dd72b567"
+    },
+    {
+      "name": "heartFill",
+      "file": "heartFill.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "2e8e3e29a33c9760fda6ebd7991e757a8b573336eb40ddf0dc3f044e87bc76a3"
+    },
+    {
+      "name": "spark",
+      "file": "spark.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "ced2f11bc63aec341a67f3522a0f88073e22098e1d0452da53f74fe16e0b3a8d"
+    },
+    {
+      "name": "arrow",
+      "file": "arrow.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "c17e15d386350c45a708b46f89ce8c944065f783d43a233246d71f54f2ae6ba5"
+    },
+    {
+      "name": "arrowUpRight",
+      "file": "arrowUpRight.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "405a6180a85bf117acce78e71ef3246d1649e6daeada9c2a42585b344fcaff2b"
+    },
+    {
+      "name": "star",
+      "file": "star.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "bb9ba29bc5c0c35bf3d22ecf3892af0b057dc4b26a4ecabc6f56fdfa84c8ab90"
+    },
+    {
+      "name": "bed",
+      "file": "bed.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "c6039a96a70669a670b4f0328146982f83c3662c2201a5ae88d37489dbce60f6"
+    },
+    {
+      "name": "area",
+      "file": "area.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "33f983e64111263b7b3bfeb05a9a7133e90d72db650b8bd9eb17e93f914ce641"
+    },
+    {
+      "name": "bath",
+      "file": "bath.svg",
+      "source": {
+        "type": "collection",
+        "name": "公寓配套设施小图标",
+        "cid": 21410
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "423fde97e2847f408f1fcfd2f0bcaf57819bd7f773cf8e19e85071097cc6bae1"
+    },
+    {
+      "name": "train",
+      "file": "train.svg",
+      "source": {
+        "type": "collection",
+        "name": "SDICS 通用图标库-单色",
+        "cid": 54209
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "560ac515403558cd36d5dd8c103186f83c54db9025f6d41525ed1bcadd3baea0"
+    },
+    {
+      "name": "mapPin",
+      "file": "mapPin.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "671a7d013d72185e5cf8169205025cc867ec1331078e1fb1c3f869c4f1f867f4"
+    },
+    {
+      "name": "calendar",
+      "file": "calendar.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "372f42a05303d733c4d83bf45e70a38c6c268a3d445e799e9c6cfb83fba3e9cd"
+    },
+    {
+      "name": "clock",
+      "file": "clock.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "4915f513412c54db4ad7f4223f0fd99a60eed71f0b934110789b9664d9c6767e"
+    },
+    {
+      "name": "phone",
+      "file": "phone.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "ee00bffa58be51d9ed74d481d0f5a889ddc2be9eaec5fd77a58ff10d06343335"
+    },
+    {
+      "name": "shield",
+      "file": "shield.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "7111024e2ce373e61b464de975480165cafd4929231514083626f6adeabfc99b"
+    },
+    {
+      "name": "check",
+      "file": "check.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "fcac9ec34b16e96d21b54bf43d4c97e69dab196108d70c4503c3dcc3b3e99c13"
+    },
+    {
+      "name": "alert",
+      "file": "alert.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "36362db93a36d646a62c259ca88a58efcc9e72b7ab6c9f9561ec882942d2aa99"
+    },
+    {
+      "name": "close",
+      "file": "close.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "59240b4fbe7938120a23c86f74b1113847654acc0446c7db689d0fbe5356844f"
+    },
+    {
+      "name": "chevron",
+      "file": "chevron.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "0ade28c596c33bfb19330db865693ebd8a93c039593bb30041372a6d00dbb45e"
+    },
+    {
+      "name": "menu",
+      "file": "menu.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "25f8cfab3e12c0477b9178d1c994f9b0b6bd160f7d68e42cdc612dc7cfb82a48"
+    },
+    {
+      "name": "user",
+      "file": "user.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "57d543019c7b75b95053e70246690d1d821a7623caefa58c98c7e8107552f13a"
+    },
+    {
+      "name": "home",
+      "file": "home.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "2c46bff452535b1a08afc81e4472136e380964a380e605c60d36f9676123ac46"
+    },
+    {
+      "name": "chart",
+      "file": "chart.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "68b54f5ee4fbe18e74f81cae4aff0885450ff71f295a70a71cd074969d66d906"
+    },
+    {
+      "name": "comment",
+      "file": "comment.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "6cf0ecb85208991c59c5bb5a4aa5a912b63d66a1f26c688ae9f7dbd782495d24"
+    },
+    {
+      "name": "settings",
+      "file": "settings.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "fd45a0b1963df4784e26f14fd4d9068f3d8c0f1dced867a7cf87a6f6cfd00fc1"
+    },
+    {
+      "name": "trash",
+      "file": "trash.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "07a97fbddefd4a973c284578ea8999d44a5ca2aa575500a46f878050fb5fd83a"
+    },
+    {
+      "name": "edit",
+      "file": "edit.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "0029382ce978cadc185b2734865fb5f208f6d9afc6b49564bdaa83689f2592c8"
+    },
+    {
+      "name": "plus",
+      "file": "plus.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "906c010546d53e7bc45744aba1a5820d733cc4530ce3b4c0a309f79fb3251f43"
+    },
+    {
+      "name": "building",
+      "file": "building.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "d1383cd0a110dd34caba712d3badd400f88523ecc28dfc82a0ae79c6cd333af6"
+    },
+    {
+      "name": "doc",
+      "file": "doc.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "432220f06f689fd1154f81d71af6a18b73bb52cbf28c2cdd54313aa8de242611"
+    },
+    {
+      "name": "upload",
+      "file": "upload.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "7987e57ec82f90c6d20c70bea07c6dabc2d5b91d8855594a2c55fe1b8ae1b980"
+    },
+    {
+      "name": "copy",
+      "file": "copy.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "cacdcb27ee8cc3880ac251893106de185ad103567e62fe91b68661dac1ca5850"
+    },
+    {
+      "name": "refresh",
+      "file": "refresh.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "91e00199a58bcfaf364f3741415b15f82f4e4b37c9229a6c283c4ce56cbe9c39"
+    },
+    {
+      "name": "compass",
+      "file": "compass.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "33bcb912c6e0667bf4c8de0bdbfa3f55ab96d63bd94415f5b57c22595973737e"
+    },
+    {
+      "name": "leaf",
+      "file": "leaf.svg",
+      "source": {
+        "type": "single_icon_search",
+        "keyword": "树叶"
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "67833942fb181cb72f64e0c470a2ca619c82d17c064607c64667146224dba80e"
+    },
+    {
+      "name": "key",
+      "file": "key.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "f3e0d893e61eb38340f671c80f891cf99377f32cd9a233dea3e8b8e547667988"
+    },
+    {
+      "name": "wifi",
+      "file": "wifi.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "8a8d44ac4f0817d05c2197b23723cf96e0231231edbe579cd76a701d704a52aa"
+    },
+    {
+      "name": "car",
+      "file": "car.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "4caf8979a168d19a2f96871ebae0255f8dcac5ced7e51ed31e56508efbc5f2a3"
+    },
+    {
+      "name": "ac",
+      "file": "ac.svg",
+      "source": {
+        "type": "collection",
+        "name": "公寓配套设施小图标",
+        "cid": 21410
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "457d7ba9eaba4ac2989d5a656e11f3a11b4db69a162830b963ba460366c2a4f3"
+    },
+    {
+      "name": "washer",
+      "file": "washer.svg",
+      "source": {
+        "type": "collection",
+        "name": "公寓配套设施小图标",
+        "cid": 21410
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "e6561777c957ac3300c4b4a4fac72278ec1620cd473fa5aecd646b50a0af543d"
+    },
+    {
+      "name": "kitchen",
+      "file": "kitchen.svg",
+      "source": {
+        "type": "collection",
+        "name": "公寓配套设施小图标",
+        "cid": 21410
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "d47d528dc5cbaea98ae2bd60d3449b633fbc4e4e55f5b601d92388d159238d92"
+    },
+    {
+      "name": "balcony",
+      "file": "balcony.svg",
+      "source": {
+        "type": "single_icon_search",
+        "keyword": "阳台"
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "4253979faa266908420303950c05c99ec412668600c4be98cc6212d0a9488dd3"
+    },
+    {
+      "name": "elevator",
+      "file": "elevator.svg",
+      "source": {
+        "type": "collection",
+        "name": "公寓配套设施小图标",
+        "cid": 21410
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "7de8ec025891378c118aafb0a8e99d7d8e3d2fc57d5126f8818a8befeb84bf20"
+    },
+    {
+      "name": "logout",
+      "file": "logout.svg",
+      "source": {
+        "type": "collection",
+        "name": "Ant Design 官方图标库",
+        "cid": 9402
+      },
+      "viewBox": "0 0 1024 1024",
+      "fill": "currentColor",
+      "sha256": "b9bd89f626e103f3ba2449e39254927b3a4f4bcc6abbd78e77fad40306a30b97"
+    },
+    {
+      "name": "quote",
+      "file": "quote.svg",
+      "source": {
+        "type": "single_icon_search",
+        "keyword": "引号"
+      },
+      "viewBox": "0 0 1706 1024",
+      "fill": "currentColor",
+      "sha256": "1ea681a64a6d24ba46e11831ff19f911fb70aa2e9470106c7679104aa6f34645"
+    }
+  ]
+}

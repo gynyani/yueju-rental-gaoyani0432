@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】vision.js
+ * 职责：AI 照片看房：上传照片 POST /ai/vision/analyze，分析采光户型瑕疵
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：ai-vision.html
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27
  * vision.js：上传室内照片，调用同一个 照片分析 照片分析服务
  */
@@ -8,6 +16,7 @@
   let imageData = '';
   let imageName = '';
 
+  // 设置图片（dataUrl, name）
   function setImage(dataUrl, name) {
     imageData = dataUrl;
     imageName = name || '房图';
@@ -19,6 +28,7 @@
     if (preview) preview.hidden = false;
   }
 
+  // 读取文件（file）
   function readFile(file) {
     if (!file) return;
     if (!/^image\//.test(file.type)) {
@@ -48,6 +58,7 @@
     reader.readAsDataURL(file);
   }
 
+  // 渲染分析（payload）
   function renderAnalysis(payload) {
     const body = $('#visionResultBody');
     if (!body) return;
@@ -71,10 +82,12 @@
       '';
   }
 
+  // 单元格（label, value）
   function cell(label, value) {
     return '<div><small>' + esc(label) + '</small><b>' + esc(value || '—') + '</b></div>';
   }
 
+  // 显示错误（message）
   function showError(message) {
     const body = $('#visionResultBody');
     if (body) body.innerHTML = '<p class="yj-vision-error">' + esc(message) + '</p>';
@@ -82,6 +95,7 @@
     if (model) model.textContent = '调用失败';
   }
 
+  // 分析
   async function analyze() {
     if (!imageData) {
       alert('先选择一张室内照片');
@@ -111,6 +125,7 @@
     }
   }
 
+  // 启动
   async function boot() {
     const current = YJ.city ? YJ.city.get() : { code: 'dalian', name: '大连' };
     const select = $('#visionCity');

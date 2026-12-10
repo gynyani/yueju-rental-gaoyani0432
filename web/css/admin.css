@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】admin.css
+ * 职责：后台：侧栏、仪表盘图表、数据表格、管理弹层
+ * 依赖：base.css、components.css（先加载，本篇才能复用或覆盖）
+ * 被引用：admin.html
+ * 阅读提示：本文件只有样式，没有逻辑；同名属性后加载的会覆盖先加载的
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * admin.css：后台侧栏、仪表盘图表、数据表格与管理弹层
  */
@@ -10,18 +18,21 @@
   padding: 0 8px;
 }
 
+/* 样式：全局布局 后台 品牌区 */
 .gao_admin__brand svg {
   width: 28px;
   height: 28px;
   color: var(--coral-soft);
 }
 
+/* 样式：全局布局 后台 品牌区；字间距 */
 .gao_admin__brand span {
   font-family: var(--serif);
   font-size: 18px;
   letter-spacing: 0.14em;
 }
 
+/* 样式：全局布局 后台 品牌区；字间距 */
 .gao_admin__brand small {
   display: block;
   color: rgba(247, 243, 234, 0.4);
@@ -29,11 +40,13 @@
   letter-spacing: 0.16em;
 }
 
+/* 样式：全局布局 后台 导航；网格布局、控制间距 */
 .gao_admin__nav {
   display: grid;
   gap: 3px;
 }
 
+/* 样式：全局布局 后台 导航；弹性布局、有过渡动效 */
 .gao_admin__nav button {
   display: flex;
   align-items: center;
@@ -50,29 +63,34 @@
   transition: 0.25s var(--ease);
 }
 
+/* 样式：全局布局 后台 导航 */
 .gao_admin__nav button:hover {
   background: rgba(247, 243, 234, 0.06);
   color: var(--paper);
 }
 
+/* 样式：全局布局 后台 导航；带投影 */
 .gao_admin__nav button.is-active {
   background: rgba(247, 243, 234, 0.1);
   color: var(--paper);
   box-shadow: inset 2px 0 0 var(--coral);
 }
 
+/* 样式：全局布局 后台 导航 */
 .gao_admin__nav svg {
   width: 15px;
   height: 15px;
   flex: none;
 }
 
+/* 样式：全局布局 后台 导航 · 通用组件 徽标 */
 .gao_admin__nav .yj-badge {
   margin-left: auto;
   background: rgba(247, 243, 234, 0.12);
   color: var(--sand);
 }
 
+/* 样式：全局布局 后台 侧栏 底部 */
 .gao_admin__sidebar-foot {
   margin-top: auto;
   padding: 12px;
@@ -82,6 +100,7 @@
   line-height: 1.6;
 }
 
+/* 样式：全局布局 后台 眉标题；位移或缩放、字间距 */
 .gao_admin__eyebrow {
   color: var(--moss);
   font-size: 10px;
@@ -89,17 +108,20 @@
   text-transform: uppercase;
 }
 
+/* 样式：全局布局 后台 标题 */
 .gao_admin__title {
   margin-top: 2px;
   font-size: 28px;
 }
 
+/* 样式：全局布局 后台 操作区；弹性布局、控制间距 */
 .gao_admin__actions {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
+/* 样式：全局布局 后台 用户；弹性布局、圆角 */
 .gao_admin__user {
   display: flex;
   align-items: center;
@@ -111,18 +133,21 @@
   font-size: 11px;
 }
 
+/* 样式：全局布局 后台 用户 · 全局布局 头像 */
 .gao_admin__user .gao_avatar {
   width: 26px;
   height: 26px;
   font-size: 11px;
 }
 
+/* 样式：全局布局 后台 核心指标；用网格分列、网格布局 */
 .gao_admin-kpi {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 
+/* 样式：全局布局 后台 核心指标 · 通用组件 统计；裁剪溢出内容 */
 .gao_admin-kpi .yj-stat {
   position: relative;
   overflow: hidden;
@@ -130,6 +155,7 @@
   padding: 16px;
 }
 
+/* 样式：全局布局 后台 核心指标 · 通用组件 统计（后置伪元素）；绝对定位、圆角 */
 .gao_admin-kpi .yj-stat::after {
   content: "";
   position: absolute;
@@ -141,20 +167,24 @@
   background: rgba(124, 143, 134, 0.1);
 }
 
+/* 样式：全局布局 后台 核心指标 · 通用组件 统计 数值 */
 .gao_admin-kpi .yj-stat__value {
   font-size: 25px;
 }
 
+/* 样式：全局布局 后台 图表组；用网格分列、网格布局 */
 .gao_admin-charts {
   display: grid;
   grid-template-columns: 1.45fr 0.9fr;
   gap: 14px;
 }
 
+/* 样式：gao_admin-charts--balance；用网格分列 */
 .gao_admin-charts--balance {
   grid-template-columns: 0.95fr 1.05fr;
 }
 
+/* 样式：全局布局 图表 卡片；带投影、圆角 */
 .gao_chart-card {
   padding: 18px;
   border: 1px solid var(--line-soft);
@@ -163,6 +193,7 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* 样式：全局布局 图表 卡片 头部；弹性布局、控制间距 */
 .gao_chart-card__head {
   display: flex;
   align-items: flex-start;
@@ -171,16 +202,19 @@
   margin-bottom: 12px;
 }
 
+/* 样式：全局布局 图表 卡片 */
 .gao_chart-card h3 {
   font-size: 16px;
 }
 
+/* 样式：全局布局 图表 卡片 */
 .gao_chart-card p {
   margin-top: 2px;
   color: var(--moss);
   font-size: 10px;
 }
 
+/* 样式：全局布局 图表 卡片 图例；弹性布局、控制间距 */
 .gao_chart-card__legend {
   display: flex;
   gap: 10px;
@@ -188,34 +222,40 @@
   font-size: 9px;
 }
 
+/* 样式：全局布局 图表 卡片 图例；控制间距 */
 .gao_chart-card__legend span {
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
+/* 样式：全局布局 图表 卡片 图例；圆角 */
 .gao_chart-card__legend i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
 }
 
+/* 样式：gao_chart-canvas */
 .gao_chart-canvas {
   width: 100%;
   height: 220px;
   display: block;
 }
 
+/* 样式：全局布局 图表 卡片 侧栏 · gao_chart-canvas */
 .gao_chart-card--side .gao_chart-canvas {
   height: 172px;
 }
 
+/* 样式：全局布局 图表 区县列表；网格布局、控制间距 */
 .gao_chart-districts {
   display: grid;
   gap: 8px;
   margin-top: 6px;
 }
 
+/* 样式：全局布局 图表 区县列表 行；用网格分列、网格布局 */
 .gao_chart-districts__row {
   display: grid;
   grid-template-columns: 62px minmax(0, 1fr) 42px;
@@ -225,6 +265,7 @@
   color: var(--moss);
 }
 
+/* 样式：全局布局 图表 区县列表 栏；圆角、裁剪溢出内容 */
 .gao_chart-districts__bar {
   height: 7px;
   border-radius: 99px;
@@ -232,6 +273,7 @@
   overflow: hidden;
 }
 
+/* 样式：全局布局 图表 区县列表 栏 */
 .gao_chart-districts__bar i {
   display: block;
   height: 100%;
@@ -239,16 +281,19 @@
   background: linear-gradient(90deg, var(--teal), var(--moss));
 }
 
+/* 样式：全局布局 后台 面板 */
 .gao_admin-panel {
   display: none;
   min-width: 0;
 }
 
+/* 样式：gao_admin-panel.is-active */
 .gao_admin-panel.is-active {
   display: block;
   animation: fadeIn 0.35s var(--ease);
 }
 
+/* 样式：全局布局 后台 面板 头部；弹性布局、控制间距 */
 .gao_admin-panel__head {
   display: flex;
   align-items: center;
@@ -257,6 +302,7 @@
   margin: 24px 0 12px;
 }
 
+/* 样式：全局布局 后台 面板 操作区；弹性布局、控制间距 */
 .gao_admin-panel__actions {
   display: flex;
   align-items: center;
@@ -264,15 +310,18 @@
   flex-wrap: wrap;
 }
 
+/* 样式：全局布局 后台 面板 头部 */
 .gao_admin-panel__head h2 {
   font-size: 22px;
 }
 
+/* 样式：全局布局 后台 面板 头部 */
 .gao_admin-panel__head p {
   color: var(--moss);
   font-size: 11px;
 }
 
+/* 样式：全局布局 后台 表格 面板；带投影、圆角 */
 .gao_admin-table-panel {
   background: var(--card);
   border: 1px solid var(--line-soft);
@@ -281,16 +330,19 @@
   overflow: hidden;
 }
 
+/* 样式：全局布局 后台 表格 面板 · 通用组件 表格 */
 .gao_admin-table-panel .yj-table th,
 .gao_admin-table-panel .yj-table td {
   padding: 10px 12px;
   font-size: 12px;
 }
 
+/* 样式：全局布局 后台 表格 面板 · 通用组件 分页 */
 .gao_admin-table-panel .yj-pagination {
   margin: 12px 0;
 }
 
+/* 样式：全局布局 后台 AI；用网格分列、网格布局 */
 .gao_admin-ai {
   display: grid;
   grid-template-columns: 1.3fr 0.7fr;
@@ -298,11 +350,13 @@
   align-items: start;
 }
 
+/* 样式：gao_admin-ai__runs */
 .gao_admin-ai__runs {
   max-height: 480px;
   overflow-y: auto;
 }
 
+/* 样式：全局布局 AI 运行；用网格分列、网格布局 */
 .gao_ai-run {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr) auto;
@@ -313,6 +367,7 @@
   font-size: 11px;
 }
 
+/* 样式：全局布局 AI 运行 特性；圆角、字间距 */
 .gao_ai-run__feature {
   display: inline-flex;
   justify-content: center;
@@ -324,11 +379,13 @@
   letter-spacing: 0.06em;
 }
 
+/* 样式：全局布局 AI 运行 元信息 */
 .gao_ai-run__meta {
   color: var(--moss);
   font-size: 9px;
 }
 
+/* 样式：全局布局 AI 运行 状态；圆角 */
 .gao_ai-run__status {
   width: 7px;
   height: 7px;
@@ -336,6 +393,7 @@
   background: var(--success);
 }
 
+/* 样式：全局布局 AI 知识库；圆角 */
 .gao_ai-knowledge {
   padding: 16px;
   border-radius: var(--radius);
@@ -343,17 +401,20 @@
   color: var(--paper);
 }
 
+/* 样式：全局布局 AI 知识库 */
 .gao_ai-knowledge h3 {
   color: var(--paper);
   font-size: 16px;
 }
 
+/* 样式：全局布局 AI 知识库 */
 .gao_ai-knowledge p {
   margin-top: 6px;
   color: rgba(247, 243, 234, 0.62);
   font-size: 10px;
 }
 
+/* 样式：全局布局 AI 知识库 列表；网格布局、控制间距 */
 .gao_ai-knowledge__list {
   display: grid;
   gap: 6px;
@@ -362,6 +423,7 @@
   overflow-y: auto;
 }
 
+/* 样式：全局布局 AI 知识库 条目；圆角 */
 .gao_ai-knowledge__item {
   padding: 8px 10px;
   border-radius: 7px;
@@ -371,30 +433,36 @@
   line-height: 1.5;
 }
 
+/* 样式：全局布局 后台 弹层 网格；用网格分列、网格布局 */
 .gao_admin-modal-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
+/* 样式：全局布局 后台 弹层 网格 · 通用组件 字段（首个子元素） */
 .gao_admin-modal-grid .yj-field:first-child,
 .gao_admin-modal-grid .yj-field:nth-child(2) {
   grid-column: span 2;
 }
 
+/* 样式：全局布局 仪表图 小号 */
 .gao_gauge--sm {
   width: 100px;
   height: 100px;
 }
 
+/* 样式：全局布局 仪表图 小号（前置伪元素） */
 .gao_gauge--sm::before {
   inset: 8px;
 }
 
+/* 样式：全局布局 仪表图 小号 · 通用组件 仪表图 数值 */
 .gao_gauge--sm .yj-gauge__value strong {
   font-size: 26px;
 }
 
+/* 样式：全局布局 后台 登录；网格布局 */
 .gao_admin-login {
   min-height: 100vh;
   display: grid;
@@ -402,10 +470,13 @@
   background: var(--paper);
 }
 
+/* 响应式断点：视口宽度 ≤ 1200px 时生效 */
 @media (max-width: 1200px) {
+/* 样式：全局布局 后台 核心指标；用网格分列 */
   .gao_admin-kpi {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+/* 样式：全局布局 后台 图表组；用网格分列 */
   .gao_admin-charts,
   .gao_admin-charts--balance,
   .gao_admin-ai {
@@ -413,26 +484,34 @@
   }
 }
 
+/* 响应式断点：视口宽度 ≤ 720px 时生效 */
 @media (max-width: 720px) {
+/* 样式：全局布局 后台 核心指标；用网格分列 */
   .gao_admin-kpi {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+/* 样式：gao_admin__topbar */
   .gao_admin__topbar {
     flex-direction: column;
     align-items: flex-start;
   }
+/* 样式：全局布局 后台 操作区 */
   .gao_admin__actions {
     flex-wrap: wrap;
   }
+/* 样式：全局布局 后台 导航；用网格分列 */
   .gao_admin__nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+/* 样式：全局布局 后台 侧栏 底部 */
   .gao_admin__sidebar-foot {
     display: none;
   }
+/* 样式：全局布局 后台 弹层 网格；用网格分列 */
   .gao_admin-modal-grid {
     grid-template-columns: 1fr;
   }
+/* 样式：全局布局 后台 弹层 网格 · 通用组件 字段（首个子元素） */
   .gao_admin-modal-grid .yj-field:first-child,
   .gao_admin-modal-grid .yj-field:nth-child(2) {
     grid-column: auto;

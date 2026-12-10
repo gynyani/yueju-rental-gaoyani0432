@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】catalog.js
+ * 职责：目录类页面：小区、经纪人、资讯、行情、房源对比的取数与渲染
+ * 依赖：config/api/ui（必须在本文件之前加载）
+ * 被引用：communities/agents/articles/market/compare
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27
  * catalog.js：小区库、小区详情、经纪人、资讯、行情与房源对比
  */
@@ -9,23 +17,28 @@
   const page = document.body.dataset.catalogPage || '';
   const city = YJ.city ? YJ.city.get() : { code: 'dalian', name: '大连' };
   const districts = ['中山区', '西岗区', '沙河口区', '甘井子区', '高新园区', '金州区', '旅顺口区', '开发区'];
+  // 城市参数（params）
   function cityParams(params) { params.set('city', city.code); return params; }
   const AVATAR_COLORS = ['#0e3b36', '#c75b39', '#7c8f86', '#8a6a3f', '#175a50', '#9c4a33'];
   // 无封面时按 id 轮换兜底图，避免一列卡片全部落到同一张占位图上。
   const FALLBACK_COVERS = ['house-01.jpg', 'house-02.jpg', 'house-03.jpg', 'house-04.jpg',
     'house-05.jpg', 'house-06.jpg', 'house-07.jpg', 'house-08.jpg'].map(n => 'assets/images/' + n);
+  // 兜底封面（id）
   function fallbackCover(id) {
     return FALLBACK_COVERS[(Number(id) || 0) % FALLBACK_COVERS.length];
   }
 
+  // 标签组的（value, limit）
   function tagsOf(value, limit) {
     return String(value || '').split(',').map(tag => tag.trim()).filter(Boolean).slice(0, limit || 4);
   }
 
+  // 徽标（text, type）
   function badge(text, type) {
     return '<span class="yj-badge' + (type ? ' yj-badge--' + type : '') + '">' + esc(text) + '</span>';
   }
 
+  // 骨架屏（target, count）
   function skeleton(target, count) {
     const el = typeof target === 'string' ? $(target) : target;
     if (!el) return;
@@ -33,6 +46,7 @@
       '<div class="yj-skeleton yj-skeleton--card"></div>').join('');
   }
 
+  // 分页（total, pageNum, pageSize, onChange）
   function pagination(total, pageNum, pageSize, onChange) {
     const pages = Math.max(1, Math.ceil(total / pageSize));
     const current = Math.min(Math.max(1, pageNum), pages);
@@ -50,6 +64,7 @@
     return '<div class="yj-pagination" data-pagination>' + buttons.join('') + '</div>';
   }
 
+  // 绑定分页控件（container, loader）
   function bindPager(container, loader) {
     const el = typeof container === 'string' ? $(container) : container;
     if (!el) return;
@@ -61,10 +76,12 @@
     });
   }
 
+  // 日期文字（value）
   function dateText(value) {
     return value ? String(value).slice(0, 10) : '';
   }
 
+  // 填充区县标签块组（selector, dataKey, onPick）
   async function fillDistrictChips(selector, dataKey, onPick) {
     const first = document.querySelector(selector);
     if (!first) return;
@@ -82,6 +99,7 @@
     }
   }
 
+  // 小区卡片（item）
   function communityCard(item) {
     const tags = tagsOf(item.tags, 3);
     return '<article class="gao_community-card reveal">' +
@@ -100,6 +118,7 @@
       tags.map(tag => badge(tag)).join('') + '</div></div></article>';
   }
 
+  // 经纪人卡片（item）
   function agentCard(item) {
     const avatar = esc(String(item.name || '悦').slice(0, 1));
     const color = AVATAR_COLORS[(item.id || 0) % AVATAR_COLORS.length];
@@ -118,6 +137,7 @@
       '</article>';
   }
 
+  // 资讯行（item, feature）
   function articleRow(item, feature) {
     if (feature) {
       return '<div class="gao_article-feature reveal">' +
@@ -155,12 +175,14 @@
     if ($('#communityKeyword')) $('#communityKeyword').value = state.keyword;
     if ($('#communitySort')) $('#communitySort').value = state.sort;
 
+    // 同步标签块组
     function syncChips() {
       document.querySelectorAll('[data-community-district]').forEach(btn => {
         btn.classList.toggle('is-active', (btn.dataset.communityDistrict || '') === state.district);
       });
     }
 
+    // 写入地址
     function writeUrl() {
       const params = new URLSearchParams();
       if (state.keyword) params.set('keyword', state.keyword);
@@ -170,6 +192,7 @@
       history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : ''));
     }
 
+    // 加载（target）
     async function load(target) {
       state.page = target || 1;
       syncChips();
@@ -275,10 +298,12 @@
     });
   }
 
+  // 事实项（label, value）
   function fact(label, value) {
     return '<div class="gao_fact"><small>' + esc(label) + '</small><b>' + esc(String(value)) + '</b></div>';
   }
 
+  // 绘制走势（canvas, points）
   function drawTrend(canvas, points) {
     if (!canvas || !points.length) return;
     const rect = canvas.getBoundingClientRect();
@@ -353,12 +378,14 @@
     state.district = q.get('district') || '';
     state.page = Number(q.get('page') || 1);
 
+    // 同步标签块组
     function syncChips() {
       document.querySelectorAll('[data-agent-district]').forEach(btn => {
         btn.classList.toggle('is-active', (btn.dataset.agentDistrict || '') === state.district);
       });
     }
 
+    // 加载（target）
     async function load(target) {
       state.page = target || 1;
       syncChips();
@@ -411,6 +438,7 @@
     load(state.page);
   }
 
+  // 初始化经纪人详情
   function initAgentDetail() {
     const id = new URLSearchParams(location.search).get('id') || '1';
     const main = $('#agentDetail');
@@ -457,12 +485,14 @@
     state.page = Number(q.get('page') || 1);
     if ($('#articleKeyword')) $('#articleKeyword').value = state.keyword;
 
+    // 同步标签块组
     function syncChips() {
       document.querySelectorAll('[data-article-category]').forEach(btn => {
         btn.classList.toggle('is-active', (btn.dataset.articleCategory || '') === state.category);
       });
     }
 
+    // 加载（target, withFeature）
     async function load(target, withFeature) {
       state.page = target || 1;
       syncChips();
@@ -517,6 +547,7 @@
     load(state.page, true);
   }
 
+  // 初始化资讯详情
   function initArticleDetail() {
     const id = new URLSearchParams(location.search).get('id') || '1';
     const main = $('#articleDetail');
@@ -583,11 +614,13 @@
     });
   }
 
+  // 指标（label, value, note）
   function metric(label, value, note) {
     return '<div class="gao_metric"><small>' + esc(label) + '</small><b>' + esc(value) + '</b><span>' +
       esc(note || '') + '</span></div>';
   }
 
+  // 排行行数据（districtsData）
   function rankRows(districtsData) {
     const max = Math.max(...districtsData.map(item => Number(item.avgPrice || 0)), 1);
     return districtsData.map((item, index) => '<div class="gao_rank__row"><b>' + (index + 1) + '</b>' +
@@ -597,6 +630,7 @@
       '<small>套均 ' + money(item.rentAvg) + ' 元/月 · 挂牌 ' + (item.listing || 0) + '</small></div></div>').join('');
   }
 
+  // 绘制行情走势（canvas, points）
   function drawMarketTrend(canvas, points) {
     if (!canvas || !points.length) return;
     const rect = canvas.getBoundingClientRect();
@@ -661,6 +695,7 @@
     }
   }
 
+  // 初始化对比
   function initCompare() {
     const root = $('#compareRoot');
     const idsParam = new URLSearchParams(location.search).get('ids');

@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】city.js
+ * 职责：城市切换与持久化：URL 参数 → localStorage → 兜底数据三级取值，切换后广播事件
+ * 依赖：city-data.js（必须在本文件之前加载）
+ * 被引用：所有门户页面（head 中引入）
+ * 写法约定：整体用 IIFE 包起来，只把需要对外的方法挂到 window.YJ，避免污染全局
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-27
  * city.js：全国城市上下文、顶部切换器与城市选择弹层
  */
@@ -8,6 +16,7 @@
   let listCache = [];
   let loading = null;
 
+  // 归一化（item）
   function normalize(item) {
     if (!item) return null;
     return {
@@ -30,6 +39,7 @@
     };
   }
 
+  // 读取
   function read() {
     try {
       return normalize(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'));
@@ -38,19 +48,23 @@
     }
   }
 
+  // 兜底列表
   function fallbackList() {
     return fallback.map(normalize).filter(item => item && item.code);
   }
 
+  // 查找内（list, code）
   function findIn(list, code) {
     return list.find(item => item.code === code) || fallbackList().find(item => item.code === code) || null;
   }
 
+  // 封面的（city）
   function coverOf(city) {
     if (!city) return 'assets/images/hero-dalian.jpg';
     return city.cover || ('assets/images/cities-final/' + city.code + '.jpg');
     }
 
+  // 获取
   function get() {
     const qs = new URLSearchParams(location.search);
     const fromUrl = qs.get('city') || qs.get('code');
@@ -67,12 +81,14 @@
     };
   }
 
+  // 保存（city）
   function save(city) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(city));
     } catch (e) { /* 本地存储不可用时仅影响下次默认城市 */ }
   }
 
+  // 加载列表（force）
   async function loadList(force) {
     if (listCache.length && !force) return listCache;
     if (loading && !force) return loading;
@@ -94,6 +110,7 @@
     return loading;
   }
 
+  // 应用城市转成DOM（city）
   function applyCityToDom(city) {
     if (!city) return;
     document.querySelectorAll('[data-city-label]').forEach(el => { el.textContent = city.name; });
@@ -104,6 +121,7 @@
     }
   }
 
+  // 设置（code, options）
   function set(code, options) {
     const opt = options || {};
     const city = findIn(listCache.length ? listCache : fallbackList(), code) || normalize({ code: code, name: code });
@@ -119,6 +137,7 @@
     return city;
   }
 
+  // 确保弹层
   function ensureModal() {
     let modal = document.getElementById('yjCityModal');
     if (modal) return modal;
@@ -148,6 +167,7 @@
     return modal;
   }
 
+  // 渲染弹层（keyword）
   function renderModal(keyword) {
     const modal = ensureModal();
     const body = modal.querySelector('[data-city-body]');
@@ -179,6 +199,7 @@
     if (!cities.length) body.innerHTML = '<p class="yj-city-modal__empty">没有找到这个城市，换个关键词试试。</p>';
   }
 
+  // 打开弹层
   function openModal() {
     const modal = ensureModal();
     modal.hidden = false;
@@ -188,12 +209,14 @@
     setTimeout(() => input.focus(), 30);
   }
 
+  // 关闭弹层
   function closeModal() {
     const modal = document.getElementById('yjCityModal');
     if (modal) modal.hidden = true;
     document.body.classList.remove('yj-city-open');
   }
 
+  // 注入触发
   function injectTrigger() {
     if (document.querySelector('[data-city-trigger]')) return;
     const actions = document.querySelector('.gao_nav__actions');
@@ -210,6 +233,7 @@
     button.addEventListener('click', openModal);
   }
 
+  // 启动
   function boot() {
     injectTrigger();
     applyCityToDom(get());

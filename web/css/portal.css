@@ -1,3 +1,11 @@
+/*
+ * 【文件说明】portal.css
+ * 职责：门户信息层级再调整：首屏与列表回归常见租房门户结构
+ * 依赖：home.css（先加载，本篇才能复用或覆盖）
+ * 被引用：index.html 等门户页
+ * 阅读提示：本文件只有样式，没有逻辑；同名属性后加载的会覆盖先加载的
+ */
+
 /* ===== 2026-11-27 去编辑化重排：回归常见租房门户的信息层级 ===== */
 :root {
   --radius: 8px;
@@ -23,17 +31,20 @@
   --num-size: 20px;
 }
 
+/* 页面根样式：底色、字体、行高、滚动行为 */
 body {
   font-family: "Yueju Digits", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
   background: var(--paper);
   color: var(--ink);
   font-size: 14px;
 }
+/* 样式：h1 */
 h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
   font-family: "Yueju Digits", "Microsoft YaHei", "PingFang SC", sans-serif;
   font-weight: 600;
   letter-spacing: 0;
 }
+/* 样式：全局布局 导航 */
 .gao_nav {
   background: #fff;
   border-bottom: 1px solid var(--line);
@@ -70,6 +81,7 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-price small, .yj-city-card__stats small, .yj-city-detail__stats small,
 .yj-side-stat span, .yj-home-hero__note span { font-size: 12px; color: var(--moss); }
 
+/* 样式：通用组件 卡片；圆角 */
 .yj-card, .yj-house-card, .gao_community-card, .gao_agent-card, .gao_article-row,
 .gao_chart-card, .gao_rank {
   border-radius: 8px;
@@ -117,13 +129,16 @@ h1, h2, h3, h4, .gao_brand__name, .gao_footer__brand {
 .yj-city-card__districts { grid-column: 1 / -1; margin: 2px 0 0; font-size: 11px; color: #7a8494; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .yj-city-detail__stats b { font-size: var(--num-size); }
 
+/* 响应式断点：视口宽度 ≤ 980px 时生效 */
 @media (max-width: 980px) {
   .yj-city-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* 响应式断点：视口宽度 ≤ 760px 时生效 */
 @media (max-width: 760px) {
   .gao_menu { display: none; }
   .yj-city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* 响应式断点：视口宽度 ≤ 480px 时生效 */
 @media (max-width: 480px) {
   .yj-city-grid { grid-template-columns: 1fr; }
 }

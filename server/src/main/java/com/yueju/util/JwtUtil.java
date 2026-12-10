@@ -30,6 +30,9 @@ public class JwtUtil {
         this.expireMinutes = expireMinutes;
     }
 
+    // 【答辩 Q4｜Token 里到底装了什么】
+    // sub = 用户 ID，claim role = tenant/admin，claim name = 昵称，iat 签发时间，exp = 现在 + 720 分钟，HS256 + 服务端密钥签名。
+    // Token 里没有密码、服务端也不存 Session：所以服务重启、Redis 挂掉都不影响登录态，这就是“无状态”的好处。
     public String createToken(Long id, String role, String name) {
         Date now = new Date();
         Date expire = new Date(now.getTime() + expireMinutes * 60_000L);

@@ -17,6 +17,11 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Service
+// 【答辩 Q1｜Redis 在这项目里到底干什么、挂了为什么还能跑】
+// 一句话：它只是“可选加速层”，专缓存城市列表、城市详情、首页聚合、轮播图这些读多写少的数据。
+// 关键设计：这里每个方法自己 try-catch，Redis 连不上就返回 null 或干脆不做事，上层拿到 null 自动去查数据库。
+//           所以 Redis 挂了业务照跑，代价只是每次都回源查库：最坏多等 2.5 秒（spring.redis.timeout=2500ms），连接被拒时通常立刻失败。
+// 另外两点撑住“挂了不影响”：登录态用 JWT 不查 Redis；Redis 里没有唯一数据源，也没拿它做分布式锁。
 public class RedisCacheService {
 
     private static final Logger log = LoggerFactory.getLogger(RedisCacheService.class);
@@ -31,6 +36,8 @@ public class RedisCacheService {
         this.objectMapper = objectMapper;
     }
 
+    // 【答辩 Q1】读缓存：命中就反序列化返回；未命中、或者 Redis 报错，都统一 return null。
+    // 这个 null 不是 bug，是给上层的“降级信号”——调用方看到 null 就去查库，再 put 回填。
     public <T> T get(String key, Class<T> type) {
         try {
             String json = redis.opsForValue().get(PREFIX + key);
@@ -63,6 +70,8 @@ public class RedisCacheService {
         }
     }
 
+    // 【答辩 Q1】写缓存失败只打 debug 日志、不往外抛：缓存没写进去顶多下次再查一遍库，
+    // 不能因为“缓存写失败”让用户的正常请求失败，这就是把 Redis 当“加速层”而不是“依赖”。
     public void put(String key, Object value, long minutes) {
         try {
             redis.opsForValue().set(PREFIX + key, objectMapper.writeValueAsString(value),

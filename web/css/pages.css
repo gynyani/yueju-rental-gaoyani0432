@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】pages.css
+ * 职责：页面级样式：列表页、详情页、AI 页、个人中心、登录页
+ * 依赖：base.css、components.css（先加载，本篇才能复用或覆盖）
+ * 被引用：houses / house / ai-* / me / login
+ * 阅读提示：本文件只有样式，没有逻辑；同名属性后加载的会覆盖先加载的
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * pages.css：首页、列表、详情、AI、个人中心与登录页的页面级样式
  */
@@ -10,6 +18,7 @@
   gap: 18px;
 }
 
+/* 样式：全局布局 区县；弹性布局、圆角 */
 .gao_district {
   position: relative;
   display: flex;
@@ -23,10 +32,12 @@
   isolation: isolate;
 }
 
+/* 样式：全局布局 区县（首个子元素） */
 .gao_district:first-child {
   grid-row: span 2;
 }
 
+/* 样式：全局布局 区县；绝对定位、图片按比例裁切 */
 .gao_district img {
   position: absolute;
   inset: 0;
@@ -37,6 +48,7 @@
   transition: transform 0.7s var(--ease);
 }
 
+/* 样式：全局布局 区县（后置伪元素）；绝对定位、有过渡动效 */
 .gao_district::after {
   content: "";
   position: absolute;
@@ -46,19 +58,23 @@
   transition: background 0.4s var(--ease);
 }
 
+/* 样式：全局布局 区县（悬停态）；位移或缩放 */
 .gao_district:hover img {
   transform: scale(1.05);
 }
 
+/* 样式：全局布局 区县（悬停态） */
 .gao_district:hover::after {
   background: linear-gradient(180deg, rgba(9, 42, 39, 0.18) 10%, rgba(9, 42, 39, 0.9) 100%);
 }
 
+/* 样式：全局布局 区县 */
 .gao_district h3 {
   color: var(--paper);
   font-size: 22px;
 }
 
+/* 样式：全局布局 区县 元信息；弹性布局、控制间距 */
 .gao_district__meta {
   display: flex;
   align-items: center;
@@ -68,6 +84,7 @@
   font-size: 12px;
 }
 
+/* 样式：全局布局 区县 箭头；网格布局、绝对定位 */
 .gao_district__arrow {
   position: absolute;
   right: 20px;
@@ -81,18 +98,21 @@
   transition: 0.3s var(--ease);
 }
 
+/* 样式：全局布局 区县（悬停态） · 全局布局 区县 箭头；位移或缩放 */
 .gao_district:hover .gao_district__arrow {
   background: var(--coral);
   border-color: var(--coral);
   transform: rotate(-45deg);
 }
 
+/* 样式：全局布局 首页 推荐位；用网格分列、网格布局 */
 .gao_home-featured {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
+/* 样式：gao_home-values；用网格分列、网格布局 */
 .gao_home-values {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -103,11 +123,13 @@
   background: var(--line);
 }
 
+/* 样式：全局布局 数值 */
 .gao_value {
   padding: 34px 28px;
   background: var(--card);
 }
 
+/* 样式：gao_value__index；字间距 */
 .gao_value__index {
   color: var(--coral);
   font-family: var(--serif);
@@ -115,11 +137,13 @@
   letter-spacing: 0.12em;
 }
 
+/* 样式：全局布局 数值 */
 .gao_value h3 {
   margin-top: 16px;
   font-size: 21px;
 }
 
+/* 样式：全局布局 数值 */
 .gao_value p {
   margin-top: 10px;
   color: var(--moss);
@@ -127,6 +151,7 @@
   line-height: 1.8;
 }
 
+/* 样式：全局布局 首页 AI；用网格分列、网格布局 */
 .gao_home-ai {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
@@ -134,27 +159,32 @@
   gap: 60px;
 }
 
+/* 样式：全局布局 首页 AI 复制 */
 .gao_home-ai__copy h2 {
   color: var(--paper);
   font-size: clamp(30px, 3.6vw, 44px);
 }
 
+/* 样式：全局布局 首页 AI 复制 */
 .gao_home-ai__copy h2 em {
   font-style: normal;
   color: var(--coral-soft);
 }
 
+/* 样式：全局布局 首页 AI 复制 */
 .gao_home-ai__copy p {
   max-width: 460px;
   margin-top: 18px;
 }
 
+/* 样式：全局布局 首页 AI 列表；网格布局、控制间距 */
 .gao_home-ai__list {
   display: grid;
   gap: 12px;
   margin-top: 26px;
 }
 
+/* 样式：全局布局 首页 AI 列表；弹性布局、控制间距 */
 .gao_home-ai__list li {
   display: flex;
   align-items: flex-start;
@@ -163,6 +193,7 @@
   font-size: 13px;
 }
 
+/* 样式：全局布局 首页 AI 列表 */
 .gao_home-ai__list svg {
   width: 16px;
   height: 16px;
@@ -171,6 +202,7 @@
   color: var(--coral-soft);
 }
 
+/* 样式：全局布局 AI 演示；毛玻璃背景、圆角 */
 .gao_ai-demo {
   padding: 24px;
   border: 1px solid rgba(231, 220, 200, 0.22);
@@ -179,6 +211,7 @@
   backdrop-filter: blur(8px);
 }
 
+/* 样式：全局布局 AI 演示 置顶；弹性布局、字间距 */
 .gao_ai-demo__top {
   display: flex;
   align-items: center;
@@ -190,12 +223,14 @@
   letter-spacing: 0.1em;
 }
 
+/* 样式：全局布局 AI 演示 置顶；控制间距 */
 .gao_ai-demo__top span {
   display: inline-flex;
   align-items: center;
   gap: 7px;
 }
 
+/* 样式：全局布局 AI 演示 置顶；圆角 */
 .gao_ai-demo__top i {
   width: 7px;
   height: 7px;
@@ -204,12 +239,14 @@
   animation: pulseRing 1.6s infinite;
 }
 
+/* 样式：gao_ai-demo__messages；网格布局、控制间距 */
 .gao_ai-demo__messages {
   display: grid;
   gap: 12px;
   margin-top: 16px;
 }
 
+/* 样式：全局布局 演示 消息；弹性布局、控制间距 */
 .gao_demo-msg {
   display: flex;
   gap: 10px;
@@ -218,10 +255,12 @@
   line-height: 1.7;
 }
 
+/* 样式：全局布局 演示 消息 用户 */
 .gao_demo-msg--user {
   justify-content: flex-end;
 }
 
+/* 样式：全局布局 演示 消息 用户；圆角 */
 .gao_demo-msg--user p {
   padding: 9px 13px;
   border-radius: 14px 14px 3px 14px;
@@ -230,6 +269,7 @@
   max-width: 78%;
 }
 
+/* 样式：全局布局 演示 消息 AI；圆角 */
 .gao_demo-msg--ai p {
   padding: 9px 13px;
   border-radius: 14px 14px 14px 3px;
@@ -237,6 +277,7 @@
   color: rgba(247, 243, 234, 0.8);
 }
 
+/* 样式：全局布局 演示 消息 头像；网格布局、圆角 */
 .gao_demo-msg__avatar {
   width: 26px;
   height: 26px;
@@ -250,6 +291,7 @@
   font-size: 10px;
 }
 
+/* 样式：全局布局 首屏 面板 底部 */
 .gao_hero__panel-foot {
   margin-top: 16px;
   padding-top: 14px;
@@ -257,6 +299,7 @@
   font-size: 11px;
 }
 
+/* 样式：全局布局 首屏 面板 底部；弹性布局、有过渡动效 */
 .gao_hero__panel-foot a {
   display: flex;
   align-items: center;
@@ -266,15 +309,18 @@
   transition: color 0.25s var(--ease);
 }
 
+/* 样式：全局布局 首屏 面板 底部 */
 .gao_hero__panel-foot a:hover {
   color: var(--coral);
 }
 
+/* 样式：全局布局 首屏 面板 行；网格布局、控制间距 */
 .gao_hero__panel-row {
   display: grid;
   gap: 8px;
 }
 
+/* 样式：全局布局 首屏 面板 行 · 通用组件 下拉框 */
 .gao_hero__panel-row .yj-select {
   min-height: 42px;
   background: var(--white);
@@ -288,6 +334,7 @@
   align-items: start;
 }
 
+/* 样式：全局布局 列表 侧栏；网格布局、滚动吸顶 */
 .gao_list-aside {
   position: sticky;
   top: calc(var(--nav-h) + 20px);
@@ -295,10 +342,12 @@
   gap: 16px;
 }
 
+/* 样式：全局布局 列表 主内容区 */
 .gao_list-main {
   min-width: 0;
 }
 
+/* 样式：全局布局 列表 工具栏；弹性布局、控制间距 */
 .gao_list-toolbar {
   display: flex;
   align-items: center;
@@ -307,23 +356,27 @@
   margin-bottom: 18px;
 }
 
+/* 样式：全局布局 列表 工具栏 数量 */
 .gao_list-toolbar__count {
   color: var(--moss);
   font-size: 13px;
 }
 
+/* 样式：全局布局 列表 工具栏 数量 */
 .gao_list-toolbar__count strong {
   color: var(--coral);
   font-family: var(--serif);
   font-size: 21px;
 }
 
+/* 样式：全局布局 列表 网格；用网格分列、网格布局 */
 .gao_list-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
+/* 样式：全局布局 列表 侧栏 说明；圆角 */
 .gao_list-aside__note {
   padding: 18px;
   border: 1px solid var(--line);
@@ -331,11 +384,13 @@
   background: var(--paper-deep);
 }
 
+/* 样式：全局布局 列表 侧栏 说明 */
 .gao_list-aside__note h4 {
   font-size: 14px;
   font-family: var(--sans);
 }
 
+/* 样式：全局布局 列表 侧栏 说明 */
 .gao_list-aside__note p {
   margin-top: 8px;
   color: var(--moss);
@@ -349,6 +404,7 @@
   align-items: start;
 }
 
+/* 样式：全局布局 图集 主内容区；固定宽高比、防布局抖动、带投影 */
 .gao_gallery__main {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -358,6 +414,7 @@
   box-shadow: var(--shadow-md);
 }
 
+/* 样式：全局布局 图集 主内容区；图片按比例裁切、有过渡动效 */
 .gao_gallery__main img {
   width: 100%;
   height: 100%;
@@ -365,11 +422,13 @@
   transition: opacity 0.4s var(--ease), transform 0.7s var(--ease);
 }
 
+/* 样式：全局布局 图集 主内容区；位移或缩放 */
 .gao_gallery__main img.is-switching {
   opacity: 0;
   transform: scale(1.03);
 }
 
+/* 样式：全局布局 图集 徽标；绝对定位、圆角 */
 .gao_gallery__badge {
   position: absolute;
   left: 18px;
@@ -382,6 +441,7 @@
   letter-spacing: 0.08em;
 }
 
+/* 样式：全局布局 图集 数量；绝对定位、圆角 */
 .gao_gallery__count {
   position: absolute;
   right: 18px;
@@ -393,6 +453,7 @@
   font-size: 11px;
 }
 
+/* 样式：全局布局 图集 缩略图组；用网格分列、网格布局 */
 .gao_gallery__thumbs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -400,6 +461,7 @@
   margin-top: 12px;
 }
 
+/* 样式：全局布局 图集 缩略图；固定宽高比、防布局抖动、有过渡动效 */
 .gao_gallery__thumb {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -411,25 +473,30 @@
   transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
+/* 样式：全局布局 图集 缩略图；图片按比例裁切 */
 .gao_gallery__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+/* 样式：全局布局 图集 缩略图（悬停态）；位移或缩放 */
 .gao_gallery__thumb:hover {
   transform: translateY(-2px);
 }
 
+/* 样式：gao_gallery__thumb.is-active */
 .gao_gallery__thumb.is-active {
   border-color: var(--coral);
 }
 
+/* 样式：全局布局 详情 信息；网格布局、控制间距 */
 .gao_detail-info {
   display: grid;
   gap: 18px;
 }
 
+/* 样式：全局布局 详情 信息 眉标题；弹性布局、控制间距 */
 .gao_detail-info__eyebrow {
   display: flex;
   align-items: center;
@@ -437,15 +504,18 @@
   flex-wrap: wrap;
 }
 
+/* 样式：全局布局 详情 信息 */
 .gao_detail-info h1 {
   font-size: clamp(30px, 3.4vw, 46px);
 }
 
+/* 样式：全局布局 详情 信息 */
 .gao_detail-info__sub {
   color: var(--moss);
   font-size: 14px;
 }
 
+/* 样式：全局布局 详情 价格；弹性布局、控制间距 */
 .gao_detail-price {
   display: flex;
   align-items: baseline;
@@ -455,6 +525,7 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* 样式：全局布局 详情 价格 */
 .gao_detail-price strong {
   color: var(--coral);
   font-family: var(--serif);
@@ -462,17 +533,20 @@
   line-height: 1;
 }
 
+/* 样式：全局布局 详情 价格 */
 .gao_detail-price span {
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：全局布局 详情 元信息；用网格分列、网格布局 */
 .gao_detail-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
+/* 样式：全局布局 详情 元信息 条目；弹性布局、圆角 */
 .gao_detail-meta__item {
   display: flex;
   align-items: flex-start;
@@ -483,6 +557,7 @@
   background: rgba(255, 253, 248, 0.55);
 }
 
+/* 样式：全局布局 详情 元信息 条目 */
 .gao_detail-meta__item svg {
   width: 16px;
   height: 16px;
@@ -491,6 +566,7 @@
   color: var(--teal);
 }
 
+/* 样式：全局布局 详情 元信息 条目；字间距 */
 .gao_detail-meta__item span {
   display: block;
   color: var(--moss);
@@ -498,6 +574,7 @@
   letter-spacing: 0.05em;
 }
 
+/* 样式：全局布局 详情 元信息 条目 */
 .gao_detail-meta__item strong {
   display: block;
   color: var(--ink);
@@ -506,6 +583,7 @@
   line-height: 1.5;
 }
 
+/* 样式：全局布局 预约；网格布局、滚动吸顶 */
 .gao_booking {
   position: sticky;
   top: calc(var(--nav-h) + 22px);
@@ -518,6 +596,7 @@
   box-shadow: var(--shadow-md);
 }
 
+/* 样式：全局布局 预约 头部；弹性布局、控制间距 */
 .gao_booking__head {
   display: flex;
   align-items: center;
@@ -525,10 +604,12 @@
   gap: 10px;
 }
 
+/* 样式：全局布局 预约 头部 */
 .gao_booking__head h3 {
   font-size: 18px;
 }
 
+/* 样式：全局布局 预约 价格 */
 .gao_booking__price {
   text-align: right;
   color: var(--coral);
@@ -537,23 +618,27 @@
   line-height: 1;
 }
 
+/* 样式：全局布局 预约 价格 */
 .gao_booking__price small {
   color: var(--moss);
   font-family: var(--sans);
   font-size: 10px;
 }
 
+/* 样式：全局布局 预约 表单；网格布局、控制间距 */
 .gao_booking__form {
   display: grid;
   gap: 10px;
 }
 
+/* 样式：全局布局 预约 行；用网格分列、网格布局 */
 .gao_booking__row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
+/* 样式：全局布局 预约 说明；弹性布局、圆角 */
 .gao_booking__note {
   display: flex;
   gap: 8px;
@@ -565,6 +650,7 @@
   line-height: 1.6;
 }
 
+/* 样式：全局布局 预约 说明 */
 .gao_booking__note svg {
   width: 14px;
   height: 14px;
@@ -573,6 +659,7 @@
   color: var(--coral);
 }
 
+/* 样式：全局布局 详情 分区；用网格分列、网格布局 */
 .gao_detail-sections {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.6fr);
@@ -581,6 +668,7 @@
   align-items: start;
 }
 
+/* 样式：全局布局 详情 区块；圆角 */
 .gao_detail-block {
   padding: 28px;
   border: 1px solid var(--line-soft);
@@ -588,14 +676,17 @@
   background: var(--card);
 }
 
+/* 样式：全局布局 详情 区块 */
 .gao_detail-block + .gao_detail-block {
   margin-top: 18px;
 }
 
+/* 样式：全局布局 详情 区块 */
 .gao_detail-block h2 {
   font-size: 24px;
 }
 
+/* 样式：全局布局 详情 区块 */
 .gao_detail-block p {
   margin-top: 12px;
   color: var(--ink-soft);
@@ -603,6 +694,7 @@
   font-size: 13px;
 }
 
+/* 样式：全局布局 配套；用网格分列、网格布局 */
 .gao_facilities {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -610,6 +702,7 @@
   margin-top: 16px;
 }
 
+/* 样式：gao_facility；网格布局、圆角 */
 .gao_facility {
   display: grid;
   justify-items: center;
@@ -622,22 +715,26 @@
   font-size: 11px;
 }
 
+/* 样式：gao_facility */
 .gao_facility svg {
   width: 18px;
   height: 18px;
   color: var(--teal);
 }
 
+/* 样式：gao_facility.is-off */
 .gao_facility.is-off {
   opacity: 0.42;
 }
 
+/* 样式：全局布局 计算；网格布局、控制间距 */
 .gao_calc {
   display: grid;
   gap: 12px;
   margin-top: 16px;
 }
 
+/* 样式：全局布局 计算 字段；弹性布局、控制间距 */
 .gao_calc__field {
   display: flex;
   align-items: center;
@@ -645,11 +742,13 @@
   gap: 10px;
 }
 
+/* 样式：全局布局 计算 字段 */
 .gao_calc__field label {
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：全局布局 计算 字段 · 通用组件 下拉框 */
 .gao_calc__field .yj-select {
   width: 120px;
   min-height: 36px;
@@ -657,6 +756,7 @@
   font-size: 12px;
 }
 
+/* 样式：全局布局 计算 结果；网格布局、圆角 */
 .gao_calc__result {
   display: grid;
   gap: 6px;
@@ -666,28 +766,33 @@
   color: var(--paper);
 }
 
+/* 样式：全局布局 计算 结果 */
 .gao_calc__result span {
   color: rgba(247, 243, 234, 0.6);
   font-size: 10px;
 }
 
+/* 样式：全局布局 计算 结果 */
 .gao_calc__result strong {
   font-family: var(--serif);
   font-size: 26px;
   line-height: 1.1;
 }
 
+/* 样式：全局布局 计算 结果 */
 .gao_calc__result small {
   color: rgba(247, 243, 234, 0.55);
   font-size: 10px;
 }
 
+/* 样式：gao_reviews；网格布局、控制间距 */
 .gao_reviews {
   display: grid;
   gap: 12px;
   margin-top: 16px;
 }
 
+/* 样式：全局布局 评价；圆角 */
 .gao_review {
   padding: 16px;
   border: 1px solid var(--line-soft);
@@ -695,6 +800,7 @@
   background: var(--paper);
 }
 
+/* 样式：全局布局 评价 头部；弹性布局、控制间距 */
 .gao_review__head {
   display: flex;
   align-items: center;
@@ -702,6 +808,7 @@
   gap: 10px;
 }
 
+/* 样式：全局布局 评价 用户；弹性布局、控制间距 */
 .gao_review__user {
   display: flex;
   align-items: center;
@@ -710,6 +817,7 @@
   font-size: 12px;
 }
 
+/* 样式：全局布局 评价 头像；网格布局、圆角 */
 .gao_review__avatar {
   width: 28px;
   height: 28px;
@@ -722,24 +830,28 @@
   font-size: 11px;
 }
 
+/* 样式：全局布局 评价 星级；字间距 */
 .gao_review__stars {
   color: var(--warning);
   font-size: 11px;
   letter-spacing: 0.1em;
 }
 
+/* 样式：全局布局 评价 */
 .gao_review p {
   margin-top: 8px;
   font-size: 12px;
   line-height: 1.7;
 }
 
+/* 样式：全局布局 评价 元信息 */
 .gao_review__meta {
   margin-top: 6px;
   color: var(--moss);
   font-size: 10px;
 }
 
+/* 样式：全局布局 房源 地图；圆角、裁剪溢出内容 */
 .gao_house-map {
   position: relative;
   height: 210px;
@@ -749,6 +861,7 @@
   background: var(--teal);
 }
 
+/* 样式：全局布局 房源 地图；图片按比例裁切 */
 .gao_house-map img {
   width: 100%;
   height: 100%;
@@ -757,6 +870,7 @@
   filter: saturate(0.8);
 }
 
+/* 样式：全局布局 房源 地图（后置伪元素）；绝对定位 */
 .gao_house-map::after {
   content: "";
   position: absolute;
@@ -764,6 +878,7 @@
   background: linear-gradient(180deg, rgba(9, 42, 39, 0.1), rgba(9, 42, 39, 0.65));
 }
 
+/* 样式：全局布局 房源 地图 标记；弹性布局、绝对定位 */
 .gao_house-map__pin {
   position: absolute;
   z-index: 2;
@@ -779,6 +894,7 @@
   font-size: 11px;
 }
 
+/* 样式：全局布局 房源 地图 标记；圆角 */
 .gao_house-map__pin span {
   width: 8px;
   height: 8px;
@@ -787,12 +903,14 @@
   box-shadow: 0 0 0 5px rgba(199, 91, 57, 0.2);
 }
 
+/* 样式：全局布局 地点；网格布局、控制间距 */
 .gao_poi {
   display: grid;
   gap: 7px;
   margin-top: 14px;
 }
 
+/* 样式：全局布局 地点 行；弹性布局、控制间距 */
 .gao_poi__row {
   display: flex;
   align-items: center;
@@ -804,11 +922,13 @@
   color: var(--moss);
 }
 
+/* 样式：全局布局 地点 行 */
 .gao_poi__row strong {
   color: var(--ink);
   font-weight: 500;
 }
 
+/* 样式：全局布局 地点 行 */
 .gao_poi__row span {
   color: var(--coral);
   font-size: 10px;
@@ -822,6 +942,7 @@
   align-items: start;
 }
 
+/* 样式：全局布局 选房顾问 面板；带投影、圆角 */
 .gao_advisor-panel {
   padding: 26px;
   border: 1px solid var(--line);
@@ -830,11 +951,13 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* 样式：全局布局 选房顾问 面板 吸顶；滚动吸顶 */
 .gao_advisor-panel--sticky {
   position: sticky;
   top: calc(var(--nav-h) + 20px);
 }
 
+/* 样式：全局布局 选房顾问 面板 头部；弹性布局、控制间距 */
 .gao_advisor-panel__head {
   display: flex;
   align-items: center;
@@ -843,11 +966,13 @@
   margin-bottom: 18px;
 }
 
+/* 样式：全局布局 选房顾问 面板 头部 */
 .gao_advisor-panel__head h2,
 .gao_advisor-panel__head h3 {
   font-size: 21px;
 }
 
+/* 样式：全局布局 AI 状态；圆角、控制间距 */
 .gao_ai-status {
   display: inline-flex;
   align-items: center;
@@ -859,6 +984,7 @@
   font-size: 10px;
 }
 
+/* 样式：全局布局 AI 状态；圆角 */
 .gao_ai-status i {
   width: 6px;
   height: 6px;
@@ -866,27 +992,32 @@
   background: currentColor;
 }
 
+/* 样式：全局布局 选房顾问 表单；网格布局、控制间距 */
 .gao_advisor-form {
   display: grid;
   gap: 14px;
 }
 
+/* 样式：全局布局 选房顾问 表单 标签块组；弹性布局、控制间距 */
 .gao_advisor-form__chips {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
 }
 
+/* 样式：全局布局 选房顾问 表单 网格；用网格分列、网格布局 */
 .gao_advisor-form__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
 
+/* 样式：全局布局 选房顾问 表单 网格 · 通用组件 字段；控制间距 */
 .gao_advisor-form__grid .yj-field {
   gap: 5px;
 }
 
+/* 样式：全局布局 选房顾问 表单 网格 · 通用组件 输入框 */
 .gao_advisor-form__grid .yj-input,
 .gao_advisor-form__grid .yj-select {
   min-height: 38px;
@@ -894,12 +1025,14 @@
   font-size: 12px;
 }
 
+/* 样式：全局布局 选房顾问 流式输出 */
 .gao_advisor-stream {
   margin-top: 18px;
   padding-top: 18px;
   border-top: 1px solid var(--line-soft);
 }
 
+/* 样式：全局布局 选房顾问 流式输出 头部；弹性布局 */
 .gao_advisor-stream__head {
   display: flex;
   align-items: center;
@@ -909,15 +1042,18 @@
   font-size: 11px;
 }
 
+/* 样式：全局布局 追踪；网格布局、控制间距 */
 .gao_trace {
   display: grid;
   gap: 12px;
 }
 
+/* 样式：全局布局 选房顾问 报告 */
 .gao_advisor-report {
   min-height: 380px;
 }
 
+/* 样式：全局布局 报告 工具栏；弹性布局、控制间距 */
 .gao_report-toolbar {
   display: flex;
   align-items: center;
@@ -928,6 +1064,7 @@
   border-bottom: 1px solid var(--line-soft);
 }
 
+/* 样式：全局布局 报告 工具栏 元信息；弹性布局、控制间距 */
 .gao_report-toolbar__meta {
   display: flex;
   align-items: center;
@@ -937,6 +1074,7 @@
   font-size: 10px;
 }
 
+/* 样式：全局布局 报告 内容区 */
 .gao_report-body {
   color: var(--ink-soft);
   font-size: 13px;
@@ -945,16 +1083,19 @@
   word-break: break-word;
 }
 
+/* 样式：全局布局 报告 内容区 */
 .gao_report-body h2,
 .gao_report-body h3 {
   margin: 20px 0 8px;
   font-size: 19px;
 }
 
+/* 样式：全局布局 报告 内容区 */
 .gao_report-body strong {
   color: var(--ink);
 }
 
+/* 样式：全局布局 报告 内容区 · cursor */
 .gao_report-body .cursor {
   display: inline-block;
   width: 6px;
@@ -965,6 +1106,7 @@
   animation: blink 0.8s infinite;
 }
 
+/* 样式：全局布局 AI 占位提示；网格布局、控制间距 */
 .gao_ai-placeholder {
   display: grid;
   justify-items: center;
@@ -973,6 +1115,7 @@
   text-align: center;
 }
 
+/* 样式：全局布局 AI 占位提示 */
 .gao_ai-placeholder svg {
   width: 46px;
   height: 46px;
@@ -980,22 +1123,26 @@
   opacity: 0.7;
 }
 
+/* 样式：全局布局 AI 占位提示 */
 .gao_ai-placeholder h3 {
   font-size: 18px;
 }
 
+/* 样式：全局布局 AI 占位提示 */
 .gao_ai-placeholder p {
   max-width: 380px;
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：全局布局 选房顾问 候选；网格布局、控制间距 */
 .gao_advisor-candidates {
   display: grid;
   gap: 10px;
   margin-top: 16px;
 }
 
+/* 样式：全局布局 候选；用网格分列、网格布局 */
 .gao_candidate {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr) auto;
@@ -1008,11 +1155,13 @@
   transition: 0.25s var(--ease);
 }
 
+/* 样式：全局布局 候选（悬停态）；位移或缩放 */
 .gao_candidate:hover {
   border-color: var(--teal);
   transform: translateX(3px);
 }
 
+/* 样式：全局布局 候选；图片按比例裁切、圆角 */
 .gao_candidate img {
   width: 64px;
   height: 52px;
@@ -1020,28 +1169,33 @@
   object-fit: cover;
 }
 
+/* 样式：全局布局 候选 */
 .gao_candidate h4 {
   font-size: 13px;
   line-height: 1.4;
 }
 
+/* 样式：全局布局 候选 */
 .gao_candidate p {
   color: var(--moss);
   font-size: 10px;
 }
 
+/* 样式：全局布局 候选 评分 */
 .gao_candidate__score {
   color: var(--coral);
   font-family: var(--serif);
   font-size: 18px;
 }
 
+/* 样式：全局布局 候选 评分 */
 .gao_candidate__score small {
   color: var(--moss);
   font-family: var(--sans);
   font-size: 9px;
 }
 
+/* 样式：全局布局 选房顾问 知识库；弹性布局、控制间距 */
 .gao_advisor-knowledge {
   display: flex;
   flex-wrap: wrap;
@@ -1057,6 +1211,7 @@
   align-items: start;
 }
 
+/* 样式：全局布局 合同 输入框；圆角 */
 .gao_contract-input {
   padding: 26px;
   border: 1px solid var(--line);
@@ -1064,6 +1219,7 @@
   background: var(--card);
 }
 
+/* 样式：全局布局 合同 输入框 头部；弹性布局、控制间距 */
 .gao_contract-input__head {
   display: flex;
   align-items: center;
@@ -1072,6 +1228,7 @@
   margin-bottom: 16px;
 }
 
+/* 样式：全局布局 合同 输入框 */
 .gao_contract-input textarea {
   min-height: 320px;
   font-family: var(--serif);
@@ -1080,6 +1237,7 @@
   background: var(--paper);
 }
 
+/* 样式：全局布局 合同 操作区；弹性布局、控制间距 */
 .gao_contract-actions {
   display: flex;
   align-items: center;
@@ -1088,11 +1246,13 @@
   margin-top: 12px;
 }
 
+/* 样式：全局布局 合同 结果；网格布局、控制间距 */
 .gao_contract-result {
   display: grid;
   gap: 18px;
 }
 
+/* 样式：全局布局 风险 卡片；用网格分列、网格布局 */
 .gao_risk-card {
   display: grid;
   grid-template-columns: 170px minmax(0, 1fr);
@@ -1105,10 +1265,12 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* 样式：全局布局 风险 卡片 元信息 */
 .gao_risk-card__meta h3 {
   font-size: 20px;
 }
 
+/* 样式：全局布局 风险 卡片 元信息 */
 .gao_risk-card__meta p {
   margin-top: 8px;
   color: var(--moss);
@@ -1116,6 +1278,7 @@
   line-height: 1.7;
 }
 
+/* 样式：全局布局 风险 图例；弹性布局、控制间距 */
 .gao_risk-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1123,6 +1286,7 @@
   margin-top: 12px;
 }
 
+/* 样式：全局布局 检查结论；圆角 */
 .gao_findings {
   padding: 22px;
   border: 1px solid var(--line);
@@ -1130,6 +1294,7 @@
   background: var(--card);
 }
 
+/* 样式：全局布局 检查结论 头部；弹性布局、控制间距 */
 .gao_findings__head {
   display: flex;
   align-items: center;
@@ -1138,10 +1303,12 @@
   margin-bottom: 14px;
 }
 
+/* 样式：全局布局 检查结论 头部 */
 .gao_findings__head h3 {
   font-size: 18px;
 }
 
+/* 样式：全局布局 合同 提示组；圆角 */
 .gao_contract-tips {
   padding: 20px;
   border-radius: var(--radius);
@@ -1149,11 +1316,13 @@
   color: var(--paper);
 }
 
+/* 样式：全局布局 合同 提示组 */
 .gao_contract-tips h3 {
   color: var(--paper);
   font-size: 16px;
 }
 
+/* 样式：全局布局 合同 提示组；弹性布局、控制间距 */
 .gao_contract-tips li {
   display: flex;
   gap: 9px;
@@ -1163,6 +1332,7 @@
   line-height: 1.7;
 }
 
+/* 样式：全局布局 合同 提示组 */
 .gao_contract-tips li::before {
   content: "—";
   color: var(--coral-soft);
@@ -1177,21 +1347,25 @@
   margin-bottom: 24px;
 }
 
+/* 样式：全局布局 合集 头部 */
 .gao_collection-head h2 {
   font-size: 24px;
 }
 
+/* 样式：全局布局 合集 头部 */
 .gao_collection-head p {
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：全局布局 合集 网格；用网格分列、网格布局 */
 .gao_collection-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
+/* 样式：全局布局 求租 户型；用网格分列、网格布局 */
 .gao_demand-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -1199,6 +1373,7 @@
   align-items: start;
 }
 
+/* 样式：全局布局 求租 表单；圆角 */
 .gao_demand-form {
   padding: 26px;
   border: 1px solid var(--line);
@@ -1206,16 +1381,19 @@
   background: var(--card);
 }
 
+/* 样式：全局布局 求租 表单 */
 .gao_demand-form h2 {
   font-size: 23px;
 }
 
+/* 样式：全局布局 求租 表单 */
 .gao_demand-form p {
   margin-top: 6px;
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：全局布局 求租 表单 网格；用网格分列、网格布局 */
 .gao_demand-form__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1223,11 +1401,13 @@
   margin-top: 18px;
 }
 
+/* 样式：全局布局 求租 列表；网格布局、控制间距 */
 .gao_demand-list {
   display: grid;
   gap: 12px;
 }
 
+/* 样式：全局布局 求租 条目；有过渡动效、圆角 */
 .gao_demand-item {
   position: relative;
   padding: 20px;
@@ -1237,11 +1417,13 @@
   transition: 0.3s var(--ease);
 }
 
+/* 样式：全局布局 求租 条目（悬停态）；带投影 */
 .gao_demand-item:hover {
   border-color: var(--line);
   box-shadow: var(--shadow-sm);
 }
 
+/* 样式：全局布局 求租 条目 头部；弹性布局、控制间距 */
 .gao_demand-item__head {
   display: flex;
   align-items: flex-start;
@@ -1249,10 +1431,12 @@
   gap: 14px;
 }
 
+/* 样式：全局布局 求租 条目 */
 .gao_demand-item h3 {
   font-size: 18px;
 }
 
+/* 样式：全局布局 求租 条目 元信息；弹性布局、控制间距 */
 .gao_demand-item__meta {
   display: flex;
   flex-wrap: wrap;
@@ -1260,6 +1444,7 @@
   margin-top: 10px;
 }
 
+/* 样式：gao_demand-item__remark */
 .gao_demand-item__remark {
   margin-top: 12px;
   padding-top: 10px;
@@ -1269,6 +1454,7 @@
   line-height: 1.7;
 }
 
+/* 样式：全局布局 首屏；网格布局、圆角 */
 .gao_me-hero {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1282,6 +1468,7 @@
   position: relative;
 }
 
+/* 样式：全局布局 首屏（后置伪元素）；绝对定位、圆角 */
 .gao_me-hero::after {
   content: "";
   position: absolute;
@@ -1293,17 +1480,20 @@
   border-radius: 50%;
 }
 
+/* 样式：全局布局 首屏 名称 */
 .gao_me-hero__name h2 {
   color: var(--paper);
   font-size: 30px;
 }
 
+/* 样式：全局布局 首屏 名称 */
 .gao_me-hero__name p {
   margin-top: 4px;
   color: rgba(247, 243, 234, 0.6);
   font-size: 12px;
 }
 
+/* 样式：全局布局 统计格；用网格分列、网格布局 */
 .gao_me-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1311,10 +1501,12 @@
   margin-top: 18px;
 }
 
+/* 样式：gao_me-panels */
 .gao_me-panels {
   margin-top: 28px;
 }
 
+/* 样式：全局布局 选项卡组；弹性布局、控制间距 */
 .gao_me-tabs {
   display: flex;
   gap: 3px;
@@ -1323,6 +1515,7 @@
   overflow-x: auto;
 }
 
+/* 样式：全局布局 选项卡组；有过渡动效 */
 .gao_me-tabs button {
   flex: none;
   min-height: 36px;
@@ -1335,21 +1528,25 @@
   transition: 0.25s var(--ease);
 }
 
+/* 样式：全局布局 选项卡组 */
 .gao_me-tabs button.is-active {
   color: var(--teal);
   border-bottom-color: var(--coral);
   font-weight: 600;
 }
 
+/* 样式：全局布局 面板 */
 .gao_me-panel {
   padding-top: 20px;
 }
 
+/* 样式：全局布局 列表；网格布局、控制间距 */
 .gao_me-list {
   display: grid;
   gap: 12px;
 }
 
+/* 样式：全局布局 订单；用网格分列、网格布局 */
 .gao_me-order {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr) auto;
@@ -1361,6 +1558,7 @@
   background: var(--card);
 }
 
+/* 样式：全局布局 订单；图片按比例裁切、圆角 */
 .gao_me-order img {
   width: 96px;
   height: 72px;
@@ -1368,20 +1566,24 @@
   border-radius: 8px;
 }
 
+/* 样式：全局布局 订单 */
 .gao_me-order h4 {
   font-size: 15px;
 }
 
+/* 样式：全局布局 订单 */
 .gao_me-order p {
   margin-top: 4px;
   color: var(--moss);
   font-size: 11px;
 }
 
+/* 样式：全局布局 订单 右侧 */
 .gao_me-order__right {
   text-align: right;
 }
 
+/* 样式：全局布局 订单 右侧 */
 .gao_me-order__right strong {
   display: block;
   color: var(--coral);
@@ -1389,16 +1591,19 @@
   font-size: 18px;
 }
 
+/* 样式：全局布局 订单 右侧 · 通用组件 徽标 */
 .gao_me-order__right .yj-badge {
   margin-top: 5px;
 }
 
+/* 样式：全局布局 设置；网格布局、控制间距 */
 .gao_settings {
   display: grid;
   gap: 24px;
   max-width: 620px;
 }
 
+/* 样式：全局布局 设置 区块；圆角 */
 .gao_settings__block {
   padding: 22px;
   border: 1px solid var(--line);
@@ -1406,10 +1611,12 @@
   background: var(--card);
 }
 
+/* 样式：全局布局 设置 区块 */
 .gao_settings__block h3 {
   font-size: 18px;
 }
 
+/* 样式：全局布局 设置 网格；用网格分列、网格布局 */
 .gao_settings__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1428,6 +1635,7 @@
   animation: fadeUp 0.6s var(--ease) both;
 }
 
+/* 样式：全局布局 登录态 卡片 品牌区；弹性布局、控制间距 */
 .gao_auth-card__brand {
   display: flex;
   align-items: center;
@@ -1435,16 +1643,19 @@
   margin-bottom: 30px;
 }
 
+/* 样式：全局布局 登录态 卡片 */
 .gao_auth-card h1 {
   font-size: 32px;
 }
 
+/* 样式：全局布局 登录态 卡片 导语 */
 .gao_auth-card__lead {
   margin-top: 8px;
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：全局布局 登录态 选项卡组；用网格分列、网格布局 */
 .gao_auth-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1456,6 +1667,7 @@
   background: var(--paper);
 }
 
+/* 样式：全局布局 登录态 选项卡组；有过渡动效、圆角 */
 .gao_auth-tabs button {
   min-height: 36px;
   border: 0;
@@ -1466,22 +1678,26 @@
   transition: 0.25s var(--ease);
 }
 
+/* 样式：全局布局 登录态 选项卡组 */
 .gao_auth-tabs button.is-active {
   background: var(--teal);
   color: var(--paper);
 }
 
+/* 样式：全局布局 登录态 表单；网格布局、控制间距 */
 .gao_auth-form {
   display: grid;
   gap: 14px;
 }
 
+/* 样式：全局布局 验证码；用网格分列、网格布局 */
 .gao_captcha {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 120px;
   gap: 10px;
 }
 
+/* 样式：全局布局 验证码；圆角、裁剪溢出内容 */
 .gao_captcha__img {
   height: 46px;
   padding: 0;
@@ -1492,6 +1708,7 @@
   background: var(--paper);
 }
 
+/* 样式：全局布局 验证码；图片按比例裁切 */
 .gao_captcha__img img {
   width: 100%;
   height: 100%;
@@ -1499,12 +1716,14 @@
   object-fit: fill;
 }
 
+/* 样式：全局布局 验证码 */
 .gao_captcha__img svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
+/* 样式：全局布局 登录态 底部 */
 .gao_auth-foot {
   margin-top: 18px;
   color: var(--moss);
@@ -1512,15 +1731,18 @@
   text-align: center;
 }
 
+/* 样式：全局布局 登录态 底部 */
 .gao_auth-foot a {
   color: var(--coral);
 }
 
+/* 样式：全局布局 角色 切换；弹性布局、控制间距 */
 .gao_role-switch {
   display: flex;
   gap: 6px;
 }
 
+/* 样式：全局布局 角色 切换；弹性布局、有过渡动效 */
 .gao_role-switch label {
   flex: 1;
   display: flex;
@@ -1536,11 +1758,13 @@
   transition: 0.25s var(--ease);
 }
 
+/* 样式：全局布局 角色 切换；绝对定位 */
 .gao_role-switch input {
   position: absolute;
   opacity: 0;
 }
 
+/* 样式：全局布局 角色 切换 */
 .gao_role-switch label:has(input:checked) {
   border-color: var(--teal);
   background: rgba(14, 59, 54, 0.05);
@@ -1550,15 +1774,19 @@
 
 /* ============ 响应式 ============ */
 @media (max-width: 1100px) {
+/* 样式：全局布局 列表 户型；用网格分列 */
   .gao_list-layout {
     grid-template-columns: 1fr;
   }
+/* 样式：全局布局 列表 侧栏 */
   .gao_list-aside {
     position: static;
   }
+/* 样式：全局布局 列表 网格；用网格分列 */
   .gao_list-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+/* 样式：全局布局 详情 置顶；用网格分列 */
   .gao_detail-top,
   .gao_detail-sections,
   .gao_advisor-layout,
@@ -1567,82 +1795,105 @@
   .gao_home-ai {
     grid-template-columns: 1fr;
   }
+/* 样式：全局布局 预约 */
   .gao_booking {
     position: static;
   }
+/* 样式：全局布局 首页 推荐位；用网格分列 */
   .gao_home-featured {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+/* 样式：全局布局 首页 区县列表；用网格分列 */
   .gao_home-districts {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 260px 260px;
   }
+/* 样式：全局布局 区县（首个子元素） */
   .gao_district:first-child {
     grid-row: auto;
     grid-column: span 2;
   }
+/* 样式：全局布局 合集 网格；用网格分列 */
   .gao_collection-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* 响应式断点：视口宽度 ≤ 720px 时生效 */
 @media (max-width: 720px) {
+/* 样式：全局布局 列表 网格；用网格分列 */
   .gao_list-grid,
   .gao_home-featured,
   .gao_collection-grid {
     grid-template-columns: 1fr;
   }
+/* 样式：全局布局 首页 区县列表；用网格分列 */
   .gao_home-districts {
     grid-template-columns: 1fr;
     grid-template-rows: repeat(3, 220px);
   }
+/* 样式：全局布局 区县（首个子元素） */
   .gao_district:first-child {
     grid-column: auto;
   }
+/* 样式：gao_home-values；用网格分列 */
   .gao_home-values {
     grid-template-columns: 1fr;
   }
+/* 样式：全局布局 详情 元信息；用网格分列 */
   .gao_detail-meta {
     grid-template-columns: 1fr;
   }
+/* 样式：全局布局 配套；用网格分列 */
   .gao_facilities {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+/* 样式：全局布局 图集 缩略图组；用网格分列 */
   .gao_gallery__thumbs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+/* 样式：全局布局 选房顾问 表单 网格；用网格分列 */
   .gao_advisor-form__grid,
   .gao_demand-form__grid,
   .gao_settings__grid {
     grid-template-columns: 1fr;
   }
+/* 样式：全局布局 候选；用网格分列 */
   .gao_candidate {
     grid-template-columns: 52px minmax(0, 1fr);
   }
+/* 样式：全局布局 候选 评分 */
   .gao_candidate__score {
     grid-column: 2;
     justify-self: start;
   }
+/* 样式：全局布局 风险 卡片；用网格分列 */
   .gao_risk-card {
     grid-template-columns: 1fr;
     justify-items: center;
   }
+/* 样式：全局布局 首屏；用网格分列 */
   .gao_me-hero {
     grid-template-columns: 1fr;
   }
+/* 样式：全局布局 统计格；用网格分列 */
   .gao_me-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+/* 样式：全局布局 订单；用网格分列 */
   .gao_me-order {
     grid-template-columns: 70px minmax(0, 1fr);
   }
+/* 样式：全局布局 订单 右侧 */
   .gao_me-order__right {
     grid-column: 2;
     text-align: left;
   }
+/* 样式：全局布局 登录态 卡片 */
   .gao_auth-card {
     padding: 24px;
   }
+/* 样式：全局布局 合同 输入框 */
   .gao_contract-input textarea {
     min-height: 240px;
   }
@@ -1650,10 +1901,12 @@
 
 /* 2026-12-03 详情图集：分类标签、左右切换、配套实景、瓦片地图 */
 .gao_gallery__thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* 样式：全局布局 图集 标签；绝对定位、圆角 */
 .gao_gallery__tag {
   position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 999px;
   background: rgba(9, 42, 39, 0.72); color: var(--paper); font-size: 10px; line-height: 1.5;
 }
+/* 样式：全局布局 图集 导航；绝对定位、有过渡动效 */
 .gao_gallery__nav {
   position: absolute; top: 50%; z-index: 2; width: 40px; height: 40px; margin-top: -20px;
   border: 0; border-radius: 50%; background: rgba(247, 243, 234, 0.88); color: var(--teal);
@@ -1664,12 +1917,14 @@
 .gao_gallery__main:hover .gao_gallery__nav, .gao_gallery__nav:focus-visible { opacity: 1; }
 @media (hover: none) { .gao_gallery__nav { opacity: 1; } }
 .yj-room-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+/* 样式：通用组件 房间 截图角标；固定宽高比、防布局抖动、圆角 */
 .yj-room-shot {
   position: relative; padding: 0; border: 0; border-radius: 12px; overflow: hidden;
   aspect-ratio: 4 / 3; background: var(--sand); cursor: pointer;
 }
 .yj-room-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
 .yj-room-shot:hover img { transform: scale(1.05); }
+/* 样式：通用组件 房间 截图角标；绝对定位、圆角 */
 .yj-room-shot span {
   position: absolute; left: 8px; bottom: 8px; padding: 3px 10px; border-radius: 999px;
   background: rgba(247, 243, 234, 0.92); color: var(--teal); font-size: 12px;
@@ -1681,11 +1936,13 @@
 .yj-map { overflow: hidden; touch-action: none; cursor: grab; user-select: none; }
 .yj-map.is-dragging { cursor: grabbing; }
 .yj-map__tiles, .yj-map__markers { position: absolute; inset: 0; }
+/* 样式：全局布局 房源 地图 · 通用组件 地图 宫格块组；绝对定位、图片按比例裁切 */
 .gao_house-map .yj-map__tiles img {
   position: absolute; width: 256px; height: 256px; max-width: none; opacity: 1; filter: none; object-fit: fill;
 }
 .yj-map__marker { position: absolute; z-index: 2; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 4px; }
 .yj-map__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+/* 样式：通用组件 地图 标签文字；带投影、圆角 */
 .yj-map__label {
   padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.92); color: var(--teal);
   font-size: 11px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.15);
@@ -1694,6 +1951,7 @@
 .yj-map__marker.is-main .yj-map__dot { order: 2; width: 16px; height: 16px; background: var(--coral); box-shadow: 0 0 0 6px rgba(199,91,57,.25); }
 .yj-map__marker.is-main .yj-map__label { background: var(--coral); color: #fff; font-size: 12px; }
 .yj-map__zoom { position: absolute; right: 12px; top: 12px; z-index: 5; display: grid; gap: 4px; }
+/* 样式：通用组件 地图 缩放；带投影、圆角 */
 .yj-map__zoom button {
   width: 30px; height: 30px; border: 0; border-radius: 8px; background: #fff; color: var(--teal);
   font-size: 18px; line-height: 30px; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.2);
@@ -1710,6 +1968,7 @@
 .yj-amap-marker.is-poi[data-type="商圈"] .yj-map__dot { background: var(--gold, #d8a45b); }
 .yj-amap-marker.is-poi[data-type="景区"] .yj-map__dot { background: #6aa88f; }
 .yj-amap-marker.is-poi[data-type="地标"] .yj-map__dot { background: #7f8fa6; }
+/* 样式：yj-amap-marker.is-main；位移或缩放、控制间距 */
 .yj-amap-marker.is-main {
   flex-direction: column; gap: 2px; transform: translate(-50%, -100%);
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .18));
@@ -1732,10 +1991,12 @@
 .yj-no-photo svg { width: 30px; height: 30px; opacity: .55; }
 .gao_gallery__main.is-empty { background: repeating-linear-gradient(135deg, #efe9dc 0 16px, #f5f0e5 16px 32px); }
 .gao_gallery__main.is-empty img { visibility: hidden; }
+/* 样式：gao_gallery__main.is-empty::after；网格布局、绝对定位 */
 .gao_gallery__main.is-empty::after {
   content: "房东暂未上传封面图"; position: absolute; inset: 0; display: grid; place-items: center;
   color: var(--moss); font-size: 15px;
 }
+/* 样式：通用组件 房源 卡片 截图角标；绝对定位、圆角 */
 .yj-house-card__shot {
   position: absolute; right: 12px; bottom: 12px; padding: 2px 8px; border-radius: 999px;
   background: rgba(9, 42, 39, 0.72); color: var(--paper); font-size: 11px;

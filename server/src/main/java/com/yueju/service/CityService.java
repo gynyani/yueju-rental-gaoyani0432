@@ -47,6 +47,9 @@ public class CityService {
     }
 
     public Map<String, Object> listPayload() {
+        // 【答辩 Q1｜缓存的标准用法，就这三行】先查缓存 → 命中直接返回；未命中（或 Redis 挂了）cached 为 null，
+        // 往下走 cityMapper 查库、组装、最后 cache.put 回填，key 是 cities:all、有效期 30 分钟。
+        // 整段没有“Redis 必须可用”的前提，所以缓存故障只是变慢，不会变成 500。
         Map<String, Object> cached = cache.get("cities:all", new TypeReference<Map<String, Object>>() { });
         if (cached != null) {
             return cached;

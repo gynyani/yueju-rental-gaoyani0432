@@ -1,4 +1,12 @@
 /*
+ * 【文件说明】components.css
+ * 职责：通用组件：按钮、表单、房源卡片、表格、弹层、骨架屏、分页、徽标
+ * 依赖：base.css、layout.css（先加载，本篇才能复用或覆盖）
+ * 被引用：首页、列表、详情、AI、个人中心
+ * 阅读提示：本文件只有样式，没有逻辑；同名属性后加载的会覆盖先加载的
+ */
+
+/*
  * 姓名：高亚妮 | 学号：24001010432 | 时间：2026-11-25
  * components.css：按钮、表单、卡片、表格、弹层、骨架屏等通用组件
  */
@@ -13,6 +21,7 @@
   text-transform: uppercase;
 }
 
+/* 样式：通用组件 眉标题（前置伪元素） */
 .yj-eyebrow::before {
   content: "";
   width: 28px;
@@ -20,6 +29,7 @@
   background: currentColor;
 }
 
+/* 样式：通用组件 按钮；有过渡动效、位移或缩放 */
 .yj-btn {
   display: inline-flex;
   align-items: center;
@@ -34,6 +44,7 @@
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.02em;
+/* 样式：transition: transform 0.3s var(--ease)；位移或缩放 */
   transition: transform 0.3s var(--ease), background 0.3s var(--ease),
     box-shadow 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
 }
@@ -44,63 +55,75 @@
   box-shadow: 0 10px 24px rgba(14, 59, 54, 0.2);
 }
 
+/* 样式：通用组件 按钮（按下态）；位移或缩放 */
 .yj-btn:active {
   transform: translateY(0) scale(0.99);
 }
 
+/* 样式：通用组件 按钮 珊瑚色 */
 .yj-btn--coral {
   background: var(--coral);
 }
 
+/* 样式：通用组件 按钮 珊瑚色（悬停态） */
 .yj-btn--coral:hover {
   background: #b34d2f;
   box-shadow: 0 10px 24px rgba(199, 91, 57, 0.26);
 }
 
+/* 样式：通用组件 按钮 空心款 */
 .yj-btn--ghost {
   background: transparent;
   color: var(--teal);
   border-color: var(--line);
 }
 
+/* 样式：通用组件 按钮 空心款（悬停态） */
 .yj-btn--ghost:hover {
   background: var(--teal);
   border-color: var(--teal);
   color: var(--paper);
 }
 
+/* 样式：通用组件 按钮 浅色 */
 .yj-btn--light {
   background: var(--paper);
   color: var(--teal);
 }
 
+/* 样式：通用组件 按钮 浅色（悬停态） */
 .yj-btn--light:hover {
   background: var(--white);
   color: var(--teal-deep);
 }
 
+/* 样式：通用组件 按钮 小号 */
 .yj-btn--sm {
   min-height: 34px;
   padding: 0 14px;
   font-size: 12px;
 }
 
+/* 样式：通用组件 按钮 大号 */
 .yj-btn--lg {
   min-height: 52px;
   padding: 0 30px;
   font-size: 15px;
 }
 
+/* 样式：通用组件 按钮 区块 */
 .yj-btn--block {
   width: 100%;
 }
 
+/* 样式：yj-btn[disabled] */
 .yj-btn[disabled],
 .yj-btn.is-loading {
   pointer-events: none;
   opacity: 0.62;
 }
 
+/* 样式：yj-spinner；圆角 */
 .yj-spinner {
   width: 15px;
   height: 15px;
@@ -110,6 +133,7 @@
   animation: spin 0.8s linear infinite;
 }
 
+/* 样式：通用组件 图标 按钮；有过渡动效、圆角 */
 .yj-icon-btn {
   width: 40px;
   height: 40px;
@@ -123,17 +147,20 @@
   transition: 0.3s var(--ease);
 }
 
+/* 样式：通用组件 图标 按钮（悬停态）；位移或缩放 */
 .yj-icon-btn:hover {
   color: var(--coral);
   border-color: var(--coral-soft);
   transform: rotate(-8deg);
 }
 
+/* 样式：通用组件 图标 按钮 */
 .yj-icon-btn svg {
   width: 17px;
   height: 17px;
 }
 
+/* 样式：通用组件 徽标；圆角、控制间距 */
 .yj-badge {
   display: inline-flex;
   align-items: center;
@@ -147,31 +174,37 @@
   white-space: nowrap;
 }
 
+/* 样式：通用组件 徽标 珊瑚色 */
 .yj-badge--coral {
   background: rgba(199, 91, 57, 0.1);
   color: var(--coral);
 }
 
+/* 样式：yj-badge--sand */
 .yj-badge--sand {
   background: var(--sand);
   color: #6e5c3d;
 }
 
+/* 样式：yj-badge--success */
 .yj-badge--success {
   background: rgba(63, 125, 92, 0.12);
   color: var(--success);
 }
 
+/* 样式：yj-badge--warning */
 .yj-badge--warning {
   background: rgba(192, 138, 53, 0.14);
   color: #926419;
 }
 
+/* 样式：yj-badge--danger */
 .yj-badge--danger {
   background: rgba(180, 69, 58, 0.12);
   color: var(--danger);
 }
 
+/* 样式：通用组件 标签块；有过渡动效、圆角 */
 .yj-chip {
   display: inline-flex;
   align-items: center;
@@ -187,26 +220,31 @@
   cursor: pointer;
 }
 
+/* 样式：通用组件 标签块（悬停态） */
 .yj-chip:hover {
   border-color: var(--teal);
   color: var(--teal);
 }
 
+/* 样式：yj-chip.is-active */
 .yj-chip.is-active {
   background: var(--teal);
   border-color: var(--teal);
   color: var(--paper);
 }
 
+/* 样式：yj-chip--static */
 .yj-chip--static {
   cursor: default;
 }
 
+/* 样式：通用组件 字段；网格布局、控制间距 */
 .yj-field {
   display: grid;
   gap: 7px;
 }
 
+/* 样式：通用组件 字段；字间距 */
 .yj-field > label,
 .yj-label {
   font-size: 12px;
@@ -215,11 +253,13 @@
   color: var(--ink-soft);
 }
 
+/* 样式：通用组件 字段 · yj-hint */
 .yj-field .yj-hint {
   font-size: 11px;
   color: var(--moss);
 }
 
+/* 样式：通用组件 输入框；有过渡动效、带投影 */
 .yj-input,
 .yj-select,
 .yj-textarea {
@@ -234,11 +274,13 @@
   transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
+/* 样式：通用组件 输入框 */
 .yj-input::placeholder,
 .yj-textarea::placeholder {
   color: #a4ada8;
 }
 
+/* 样式：通用组件 输入框（聚焦态） */
 .yj-input:focus,
 .yj-select:focus,
 .yj-textarea:focus {
@@ -247,18 +289,21 @@
   box-shadow: 0 0 0 4px rgba(14, 59, 54, 0.08);
 }
 
+/* 样式：yj-input.is-error */
 .yj-input.is-error,
 .yj-textarea.is-error {
   border-color: var(--danger);
   box-shadow: 0 0 0 3px rgba(180, 69, 58, 0.08);
 }
 
+/* 样式：通用组件 多行输入框 */
 .yj-textarea {
   min-height: 112px;
   resize: vertical;
   line-height: 1.7;
 }
 
+/* 样式：通用组件 输入框 分组；弹性布局、有过渡动效 */
 .yj-input-group {
   display: flex;
   align-items: center;
@@ -270,11 +315,13 @@
   transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
+/* 样式：通用组件 输入框 分组（聚焦态） */
 .yj-input-group:focus-within {
   border-color: var(--teal-light);
   box-shadow: 0 0 0 4px rgba(14, 59, 54, 0.08);
 }
 
+/* 样式：通用组件 输入框 分组 */
 .yj-input-group > svg {
   width: 17px;
   height: 17px;
@@ -282,6 +329,7 @@
   color: var(--moss);
 }
 
+/* 样式：通用组件 输入框 分组 */
 .yj-input-group > input {
   flex: 1;
   min-width: 0;
@@ -293,6 +341,7 @@
   font-size: 14px;
 }
 
+/* 样式：通用组件 输入框 分组；有过渡动效、圆角 */
 .yj-input-group > button {
   flex: none;
   min-height: 36px;
@@ -305,15 +354,18 @@
   transition: background 0.25s var(--ease);
 }
 
+/* 样式：通用组件 输入框 分组 */
 .yj-input-group > button:hover {
   background: var(--teal-light);
 }
 
+/* 样式：通用组件 搜索 盒子；网格布局、控制间距 */
 .yj-search-box {
   display: grid;
   gap: 12px;
 }
 
+/* 样式：通用组件 搜索 盒子 · 通用组件 输入框 分组；带投影、圆角 */
 .yj-search-box .yj-input-group {
   min-height: 54px;
   border-radius: 999px;
@@ -322,10 +374,12 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* 样式：通用组件 搜索 盒子 · 通用组件 输入框 分组 */
 .yj-search-box .yj-input-group > input {
   font-size: 15px;
 }
 
+/* 样式：通用组件 搜索 盒子 · 通用组件 输入框 分组；圆角 */
 .yj-search-box .yj-input-group > button {
   min-height: 42px;
   margin-right: 5px;
@@ -334,12 +388,14 @@
   font-size: 13px;
 }
 
+/* 样式：通用组件 搜索 联想词；弹性布局、控制间距 */
 .yj-search-suggest {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
 }
 
+/* 样式：通用组件 搜索 联想词；有过渡动效、圆角 */
 .yj-search-suggest button {
   padding: 4px 10px;
   border: 0;
@@ -350,11 +406,13 @@
   transition: 0.25s var(--ease);
 }
 
+/* 样式：通用组件 搜索 联想词 */
 .yj-search-suggest button:hover {
   background: var(--teal);
   color: var(--paper);
 }
 
+/* 样式：通用组件 卡片；带投影、圆角 */
 .yj-card {
   padding: 26px;
   border: 1px solid var(--line-soft);
@@ -363,70 +421,87 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* 样式：通用组件 卡片 扁平款 */
 .yj-card--flat {
   box-shadow: none;
 }
 
+/* 样式：通用组件 卡片 深色款 */
 .yj-card--deep {
   background: var(--teal);
   color: var(--paper);
   border-color: rgba(231, 220, 200, 0.18);
 }
 
+/* 样式：通用组件 卡片 深色款 */
 .yj-card--deep h3,
 .yj-card--deep h4 {
   color: var(--paper);
 }
 
+/* 样式：通用组件 卡片 深色款 */
 .yj-card--deep p {
   color: rgba(247, 243, 234, 0.7);
 }
 
+/* —— 房源卡片：竖向弹性布局 + 只过渡合成属性 —— */
 .yj-house-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  /* 这行不能省：flex 子项最小宽度默认是 auto，长标题会把三列撑破，等于把 Grid 的 minmax(0,1fr) 白写了 */
   min-width: 0;
   border-radius: var(--radius);
-  overflow: hidden;
+  overflow: hidden;          /* 图片放大、圆角都靠它裁在卡片里 */
   background: var(--card);
   border: 1px solid var(--line-soft);
   box-shadow: var(--shadow-sm);
+  /* 只过渡 transform 和 box-shadow，不写 transition: all：
+     all 会连带颜色、边框一起过渡，浏览器每帧都要比对，动画容易卡，还常出现“一移上去文字颜色先变”的意外效果 */
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
+/* 样式：通用组件 房源 卡片（悬停态）；位移或缩放、带投影 */
 .yj-house-card:hover {
+  /* 位移用 transform 而不是改 top / margin：transform 和 opacity 走合成层，不触发重排重绘，卡片再多也能稳 60 帧；
+     改 top、width、height 会让浏览器重算布局，九张卡就开始掉帧 */
   transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md);   /* 上浮同时加强阴影，视觉上才有“抬起来”的层次 */
 }
 
+/* 样式：通用组件 房源 卡片 图片区；固定宽高比、防布局抖动、裁剪溢出内容 */
 .yj-house-card__media {
-  position: relative;
+  position: relative;        /* 给徽标、收藏按钮做绝对定位基准 */
+  /* 先用比例把图片区域高度占住，图片异步到达时不会把下面文字顶下去，直接压住 CLS（布局偏移） */
   aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--sand);
+  overflow: hidden;          /* 放大后的图片裁在圆角内，边缘不溢出 */
+  background: var(--sand);   /* 图片没到之前先给底色，不闪白块 */
 }
 
+/* 样式：通用组件 房源 卡片 图片区；图片按比例裁切、有过渡动效 */
 .yj-house-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s var(--ease);
+  object-fit: cover;         /* 任意比例的封面图都填满 4:3 区域，不变形、不留黑边 */
+  transition: transform 0.6s var(--ease);   /* 图片单独用更长时长，放大更柔和 */
 }
 
+/* 样式：通用组件 房源 卡片（悬停态） · 通用组件 房源 卡片 图片区；位移或缩放 */
 .yj-house-card:hover .yj-house-card__media img {
-  transform: scale(1.04);
+  transform: scale(1.04);    /* 只放大 4%：既有反应又不糊，同样只动 transform */
 }
 
+/* 样式：通用组件 房源 卡片 图片区 · 通用组件 徽标；绝对定位、毛玻璃背景 */
 .yj-house-card__media .yj-badge {
   position: absolute;
   top: 12px;
   left: 12px;
   background: rgba(247, 243, 234, 0.92);
+  backdrop-filter: blur(6px);   /* 毛玻璃：半透明底 + 模糊，压在图上文字依然看得清 */
   color: var(--teal);
-  backdrop-filter: blur(6px);
 }
 
+/* 样式：通用组件 收藏 按钮；网格布局、绝对定位 */
 .yj-fav-btn {
   position: absolute;
   top: 10px;
@@ -443,29 +518,34 @@
   transition: 0.25s var(--ease);
 }
 
+/* 样式：通用组件 收藏 按钮（悬停态）；位移或缩放 */
 .yj-fav-btn:hover {
   color: var(--coral);
   transform: scale(1.06);
 }
 
+/* 样式：yj-fav-btn.is-fav */
 .yj-fav-btn.is-fav {
   background: var(--coral);
   color: var(--paper);
 }
 
+/* 样式：通用组件 收藏 按钮 */
 .yj-fav-btn svg {
   width: 17px;
   height: 17px;
 }
 
+/* 样式：通用组件 房源 卡片 内容区；弹性布局、控制间距 */
 .yj-house-card__body {
   display: flex;
   flex-direction: column;
   gap: 9px;
   padding: 18px 18px 20px;
-  flex: 1;
+  flex: 1;              /* 正文撑满图片以外剩余高度，卡片被拉高也不留半截空白 */
 }
 
+/* 样式：通用组件 房源 卡片 元信息；弹性布局、控制间距 */
 .yj-house-card__meta {
   display: flex;
   align-items: center;
@@ -474,42 +554,48 @@
   font-size: 12px;
 }
 
+/* 样式：通用组件 房源 卡片 元信息；控制间距 */
 .yj-house-card__meta span {
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
+/* 样式：通用组件 房源 卡片 元信息 */
 .yj-house-card__meta svg {
   width: 13px;
   height: 13px;
 }
 
+/* 样式：通用组件 房源 卡片；多行截断容器、超出截断 */
 .yj-house-card h3 {
   font-size: 19px;
   line-height: 1.35;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 2;   /* 标题最多两行，超出打省略号：避免一条超长标题把卡片拉高、整行高度不齐 */
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
+/* 样式：通用组件 房源 卡片 标签组；弹性布局、控制间距 */
 .yj-house-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
 }
 
+/* 样式：通用组件 房源 卡片 底部；弹性布局、控制间距 */
 .yj-house-card__foot {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  margin-top: auto;
+  margin-top: auto;     /* 关键一行：把价格行顶到卡片底部，所以标题一行还是两行，价格底线都对齐 */
   padding-top: 13px;
   border-top: 1px solid var(--line-soft);
 }
 
+/* 样式：通用组件 价格 */
 .yj-price {
   color: var(--coral);
   font-family: var(--serif);
@@ -517,6 +603,7 @@
   line-height: 1;
 }
 
+/* 样式：通用组件 价格 */
 .yj-price small {
   color: var(--moss);
   font-family: var(--sans);
@@ -524,6 +611,7 @@
   font-weight: 400;
 }
 
+/* 样式：通用组件 房源 卡片 评分；控制间距 */
 .yj-house-card__score {
   display: inline-flex;
   align-items: center;
@@ -533,11 +621,13 @@
   font-weight: 600;
 }
 
+/* 样式：通用组件 房源 卡片 评分 */
 .yj-house-card__score svg {
   width: 12px;
   height: 12px;
 }
 
+/* 样式：通用组件 筛选面板；网格布局、圆角 */
 .yj-filters {
   display: grid;
   gap: 16px;
@@ -547,6 +637,7 @@
   background: rgba(255, 253, 248, 0.72);
 }
 
+/* 样式：通用组件 筛选 行；弹性布局、控制间距 */
 .yj-filter-row {
   display: flex;
   align-items: center;
@@ -554,6 +645,7 @@
   flex-wrap: wrap;
 }
 
+/* 样式：通用组件 筛选 行 */
 .yj-filter-row > label {
   width: 52px;
   flex: none;
@@ -561,12 +653,14 @@
   font-size: 12px;
 }
 
+/* 样式：通用组件 筛选 标签块组；弹性布局、控制间距 */
 .yj-filter-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
 }
 
+/* 样式：通用组件 筛选 操作区；弹性布局、控制间距 */
 .yj-filter-actions {
   display: flex;
   align-items: center;
@@ -576,11 +670,13 @@
   border-top: 1px solid var(--line-soft);
 }
 
+/* 样式：通用组件 筛选 操作区 · yj-muted */
 .yj-filter-actions .yj-muted {
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：通用组件 分页；弹性布局、控制间距 */
 .yj-pagination {
   display: flex;
   align-items: center;
@@ -589,6 +685,7 @@
   margin-top: 32px;
 }
 
+/* 样式：通用组件 分页；有过渡动效、圆角 */
 .yj-pagination button {
   min-width: 36px;
   height: 36px;
@@ -601,28 +698,33 @@
   transition: 0.25s var(--ease);
 }
 
+/* 样式：通用组件 分页 */
 .yj-pagination button:hover {
   border-color: var(--teal);
   color: var(--teal);
 }
 
+/* 样式：通用组件 分页 */
 .yj-pagination button.is-active {
   background: var(--teal);
   border-color: var(--teal);
   color: var(--paper);
 }
 
+/* 样式：通用组件 分页 */
 .yj-pagination button[disabled] {
   opacity: 0.4;
   pointer-events: none;
 }
 
+/* 样式：通用组件 分页 信息 */
 .yj-pagination__info {
   margin-left: 10px;
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：通用组件 骨架屏；圆角 */
 .yj-skeleton {
   border-radius: var(--radius);
   background: linear-gradient(90deg, #ece5d7 25%, #f5f0e5 37%, #ece5d7 63%);
@@ -630,10 +732,12 @@
   animation: shimmer 1.4s ease-in-out infinite;
 }
 
+/* 样式：通用组件 骨架屏 卡片 */
 .yj-skeleton--card {
   height: 360px;
 }
 
+/* 样式：通用组件 空状态；网格布局、圆角 */
 .yj-empty {
   display: grid;
   justify-items: center;
@@ -645,6 +749,7 @@
   background: rgba(255, 253, 248, 0.55);
 }
 
+/* 样式：通用组件 空状态 */
 .yj-empty svg {
   width: 42px;
   height: 42px;
@@ -652,20 +757,24 @@
   opacity: 0.7;
 }
 
+/* 样式：通用组件 空状态 */
 .yj-empty h3 {
   font-size: 18px;
 }
 
+/* 样式：通用组件 空状态 */
 .yj-empty p {
   max-width: 360px;
   color: var(--moss);
   font-size: 13px;
 }
 
+/* 样式：通用组件 空状态 · 通用组件 按钮 */
 .yj-empty .yj-btn {
   margin-top: 8px;
 }
 
+/* 样式：通用组件 选项卡组；圆角、控制间距 */
 .yj-tabs {
   display: inline-flex;
   gap: 4px;
@@ -675,6 +784,7 @@
   background: var(--card);
 }
 
+/* 样式：通用组件 选项卡组；有过渡动效、圆角 */
 .yj-tabs button {
   min-height: 34px;
   padding: 0 16px;
@@ -686,11 +796,13 @@
   transition: 0.25s var(--ease);
 }
 
+/* 样式：通用组件 选项卡组 */
 .yj-tabs button.is-active {
   background: var(--teal);
   color: var(--paper);
 }
 
+/* 样式：通用组件 轻提示；弹性布局、固定在视口 */
 .yj-toast {
   position: fixed;
   z-index: 3000;
@@ -712,21 +824,25 @@
   transition: 0.4s var(--ease);
 }
 
+/* 样式：yj-toast.is-show；位移或缩放 */
 .yj-toast.is-show {
   opacity: 1;
   transform: translate(-50%, 0);
 }
 
+/* 样式：通用组件 轻提示 错误 */
 .yj-toast--error {
   background: var(--danger);
 }
 
+/* 样式：通用组件 轻提示 */
 .yj-toast svg {
   width: 16px;
   height: 16px;
   flex: none;
 }
 
+/* 样式：通用组件 弹层；弹性布局、固定在视口 */
 .yj-modal {
   position: fixed;
   inset: 0;
@@ -742,11 +858,13 @@
   transition: opacity 0.3s var(--ease);
 }
 
+/* 样式：yj-modal.is-open */
 .yj-modal.is-open {
   opacity: 1;
   pointer-events: auto;
 }
 
+/* 样式：通用组件 弹层 对话框；有过渡动效、位移或缩放 */
 .yj-modal__dialog {
   width: min(620px, 100%);
   max-height: 90vh;
@@ -759,10 +877,12 @@
   transition: transform 0.35s var(--ease);
 }
 
+/* 样式：yj-modal.is-open · 通用组件 弹层 对话框 */
 .yj-modal.is-open .yj-modal__dialog {
   transform: none;
 }
 
+/* 样式：通用组件 弹层 头部；弹性布局、控制间距 */
 .yj-modal__head {
   display: flex;
   align-items: flex-start;
@@ -771,16 +891,19 @@
   margin-bottom: 20px;
 }
 
+/* 样式：通用组件 弹层 头部 */
 .yj-modal__head h3 {
   font-size: 22px;
 }
 
+/* 样式：通用组件 弹层 头部 */
 .yj-modal__head p {
   margin-top: 4px;
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：通用组件 弹层 关闭；网格布局、圆角 */
 .yj-modal__close {
   width: 34px;
   height: 34px;
@@ -793,16 +916,19 @@
   color: var(--moss);
 }
 
+/* 样式：通用组件 弹层 关闭（悬停态） */
 .yj-modal__close:hover {
   color: var(--coral);
   border-color: var(--coral-soft);
 }
 
+/* 样式：通用组件 弹层 内容区；网格布局、控制间距 */
 .yj-modal__body {
   display: grid;
   gap: 14px;
 }
 
+/* 样式：通用组件 弹层 底部；弹性布局、控制间距 */
 .yj-modal__foot {
   display: flex;
   justify-content: flex-end;
@@ -812,6 +938,7 @@
   border-top: 1px solid var(--line-soft);
 }
 
+/* 样式：通用组件 抽屉；固定在视口、有过渡动效 */
 .yj-drawer {
   position: fixed;
   top: 0;
@@ -827,10 +954,12 @@
   transition: transform 0.45s var(--ease);
 }
 
+/* 样式：yj-drawer.is-open */
 .yj-drawer.is-open {
   transform: none;
 }
 
+/* 样式：通用组件 抽屉 遮罩；固定在视口、有过渡动效 */
 .yj-drawer__mask {
   position: fixed;
   inset: 0;
@@ -841,17 +970,20 @@
   transition: opacity 0.3s var(--ease);
 }
 
+/* 样式：yj-drawer__mask.is-open */
 .yj-drawer__mask.is-open {
   opacity: 1;
   pointer-events: auto;
 }
 
+/* 样式：通用组件 表格 */
 .yj-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
 }
 
+/* 样式：通用组件 表格 */
 .yj-table th,
 .yj-table td {
   padding: 12px 10px;
@@ -860,6 +992,7 @@
   vertical-align: middle;
 }
 
+/* 样式：通用组件 表格；字间距 */
 .yj-table th {
   color: var(--moss);
   font-size: 11px;
@@ -868,20 +1001,24 @@
   white-space: nowrap;
 }
 
+/* 样式：通用组件 表格；有过渡动效 */
 .yj-table tbody tr {
   transition: background 0.2s var(--ease);
 }
 
+/* 样式：通用组件 表格 */
 .yj-table tbody tr:hover {
   background: rgba(14, 59, 54, 0.035);
 }
 
+/* 样式：通用组件 表格 操作区；弹性布局、控制间距 */
 .yj-table__actions {
   display: flex;
   gap: 6px;
   white-space: nowrap;
 }
 
+/* 样式：通用组件 表格 操作区；圆角 */
 .yj-table__actions button {
   padding: 4px 9px;
   border: 1px solid var(--line);
@@ -891,16 +1028,19 @@
   font-size: 11px;
 }
 
+/* 样式：通用组件 表格 操作区 */
 .yj-table__actions button:hover {
   color: var(--teal);
   border-color: var(--teal);
 }
 
+/* 样式：通用组件 表格 操作区 */
 .yj-table__actions button.danger:hover {
   color: var(--danger);
   border-color: var(--danger);
 }
 
+/* 样式：通用组件 表格 外层容器；圆角 */
 .yj-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line-soft);
@@ -908,6 +1048,7 @@
   background: var(--card);
 }
 
+/* 样式：通用组件 表格 工具栏；弹性布局、控制间距 */
 .yj-table-toolbar {
   display: flex;
   align-items: center;
@@ -917,15 +1058,18 @@
   border-bottom: 1px solid var(--line-soft);
 }
 
+/* 样式：通用组件 表格 工具栏 · 通用组件 输入框 分组 */
 .yj-table-toolbar .yj-input-group {
   max-width: 300px;
   min-height: 38px;
 }
 
+/* 样式：通用组件 表格 工具栏 · 通用组件 输入框 分组 */
 .yj-table-toolbar .yj-input-group > input {
   min-height: 34px;
 }
 
+/* 样式：通用组件 统计；带投影、圆角 */
 .yj-stat {
   padding: 20px;
   border: 1px solid var(--line-soft);
@@ -934,12 +1078,14 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* 样式：通用组件 统计 标签文字；字间距 */
 .yj-stat__label {
   color: var(--moss);
   font-size: 11px;
   letter-spacing: 0.08em;
 }
 
+/* 样式：通用组件 统计 数值 */
 .yj-stat__value {
   margin-top: 4px;
   color: var(--ink);
@@ -948,6 +1094,7 @@
   line-height: 1.2;
 }
 
+/* 样式：通用组件 统计 数值 */
 .yj-stat__value small {
   color: var(--moss);
   font-family: var(--sans);
@@ -955,12 +1102,14 @@
   font-weight: 400;
 }
 
+/* 样式：yj-stat__delta */
 .yj-stat__delta {
   margin-top: 4px;
   color: var(--success);
   font-size: 11px;
 }
 
+/* 样式：yj-timeline；网格布局、控制间距 */
 .yj-timeline {
   position: relative;
   display: grid;
@@ -968,6 +1117,7 @@
   padding-left: 18px;
 }
 
+/* 样式：yj-timeline::before；绝对定位 */
 .yj-timeline::before {
   content: "";
   position: absolute;
@@ -978,12 +1128,14 @@
   background: var(--line);
 }
 
+/* 样式：通用组件 步骤；网格布局、控制间距 */
 .yj-step {
   position: relative;
   display: grid;
   gap: 3px;
 }
 
+/* 样式：通用组件 步骤（前置伪元素）；绝对定位、有过渡动效 */
 .yj-step::before {
   content: "";
   position: absolute;
@@ -996,15 +1148,18 @@
   transition: background 0.3s var(--ease);
 }
 
+/* 样式：yj-step.is-running::before */
 .yj-step.is-running::before {
   background: var(--coral);
   animation: pulseRing 1.6s infinite;
 }
 
+/* 样式：yj-step.is-done::before */
 .yj-step.is-done::before {
   background: var(--success);
 }
 
+/* 样式：通用组件 步骤 标题；弹性布局、控制间距 */
 .yj-step__title {
   display: flex;
   align-items: center;
@@ -1014,6 +1169,7 @@
   font-weight: 600;
 }
 
+/* 样式：通用组件 步骤 标题 */
 .yj-step__title span {
   color: var(--moss);
   font-family: var(--serif);
@@ -1021,12 +1177,14 @@
   font-weight: 400;
 }
 
+/* 样式：通用组件 步骤 详情 */
 .yj-step__detail {
   color: var(--moss);
   font-size: 11px;
   line-height: 1.6;
 }
 
+/* 样式：通用组件 步骤 栏；圆角、裁剪溢出内容 */
 .yj-step__bar {
   width: 100%;
   height: 2px;
@@ -1036,6 +1194,7 @@
   overflow: hidden;
 }
 
+/* 样式：通用组件 步骤 栏；有过渡动效 */
 .yj-step__bar i {
   display: block;
   width: 0;
@@ -1044,6 +1203,7 @@
   transition: width 0.45s var(--ease);
 }
 
+/* 样式：通用组件 仪表图；网格布局、有过渡动效 */
 .yj-gauge {
   position: relative;
   width: 170px;
@@ -1055,6 +1215,7 @@
   transition: background 0.9s var(--ease);
 }
 
+/* 样式：通用组件 仪表图（前置伪元素）；绝对定位、圆角 */
 .yj-gauge::before {
   content: "";
   position: absolute;
@@ -1063,12 +1224,14 @@
   background: var(--card);
 }
 
+/* 样式：通用组件 仪表图 数值；控制层级 */
 .yj-gauge__value {
   position: relative;
   z-index: 2;
   text-align: center;
 }
 
+/* 样式：通用组件 仪表图 数值 */
 .yj-gauge__value strong {
   display: block;
   font-family: var(--serif);
@@ -1076,12 +1239,14 @@
   line-height: 1;
 }
 
+/* 样式：通用组件 仪表图 数值；字间距 */
 .yj-gauge__value small {
   color: var(--moss);
   font-size: 10px;
   letter-spacing: 0.1em;
 }
 
+/* 样式：通用组件 折叠面板；圆角、裁剪溢出内容 */
 .yj-accordion {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1089,10 +1254,12 @@
   overflow: hidden;
 }
 
+/* 样式：通用组件 折叠面板 */
 .yj-accordion + .yj-accordion {
   margin-top: 10px;
 }
 
+/* 样式：通用组件 折叠面板 头部；弹性布局、控制间距 */
 .yj-accordion__head {
   width: 100%;
   display: flex;
@@ -1105,10 +1272,12 @@
   text-align: left;
 }
 
+/* 样式：通用组件 折叠面板 头部（悬停态） */
 .yj-accordion__head:hover {
   background: rgba(14, 59, 54, 0.03);
 }
 
+/* 样式：通用组件 折叠面板 标题；弹性布局、控制间距 */
 .yj-accordion__title {
   display: flex;
   align-items: center;
@@ -1116,6 +1285,7 @@
   min-width: 0;
 }
 
+/* 样式：yj-accordion__index；网格布局、圆角 */
 .yj-accordion__index {
   width: 24px;
   height: 24px;
@@ -1129,12 +1299,14 @@
   font-size: 11px;
 }
 
+/* 样式：通用组件 折叠面板 头部 */
 .yj-accordion__head h4 {
   font-size: 14px;
   font-family: var(--sans);
   font-weight: 600;
 }
 
+/* 样式：通用组件 折叠面板 头部；有过渡动效、位移或缩放 */
 .yj-accordion__head svg {
   width: 16px;
   height: 16px;
@@ -1143,31 +1315,37 @@
   transition: transform 0.3s var(--ease);
 }
 
+/* 样式：yj-accordion.is-open · 通用组件 折叠面板 头部；位移或缩放 */
 .yj-accordion.is-open .yj-accordion__head svg {
   transform: rotate(180deg);
 }
 
+/* 样式：通用组件 折叠面板 内容区；有过渡动效、裁剪溢出内容 */
 .yj-accordion__body {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.45s var(--ease);
 }
 
+/* 样式：yj-accordion.is-open · 通用组件 折叠面板 内容区 */
 .yj-accordion.is-open .yj-accordion__body {
   max-height: 500px;
 }
 
+/* 样式：通用组件 折叠面板 内层容器 */
 .yj-accordion__inner {
   padding: 0 16px 16px;
   border-top: 1px solid var(--line-soft);
 }
 
+/* 样式：通用组件 折叠面板 内层容器 */
 .yj-accordion__inner p {
   margin-top: 10px;
   color: var(--moss);
   font-size: 12px;
 }
 
+/* 样式：通用组件 折叠面板 引文 */
 .yj-accordion__quote {
   margin-top: 10px;
   padding: 10px 12px;
@@ -1177,6 +1355,7 @@
   font-size: 12px;
 }
 
+/* 样式：yj-progress；圆角、裁剪溢出内容 */
 .yj-progress {
   width: 100%;
   height: 7px;
@@ -1185,6 +1364,7 @@
   overflow: hidden;
 }
 
+/* 样式：yj-progress；有过渡动效 */
 .yj-progress i {
   display: block;
   height: 100%;
@@ -1194,6 +1374,7 @@
   transition: width 0.6s var(--ease);
 }
 
+/* 样式：通用组件 头像 大号；网格布局、圆角 */
 .yj-avatar-lg {
   width: 58px;
   height: 58px;
@@ -1206,6 +1387,7 @@
   font-size: 22px;
 }
 
+/* 样式：yj-divider */
 .yj-divider {
   height: 1px;
   background: var(--line);
@@ -1213,6 +1395,7 @@
   margin: 20px 0;
 }
 
+/* 样式：通用组件 加载态 线条；圆角 */
 .yj-loading-line {
   display: inline-block;
   width: 6px;
@@ -1222,11 +1405,13 @@
   animation: blink 1.2s infinite;
 }
 
+/* 关键帧动画：blink */
 @keyframes blink {
   0%, 100% { opacity: 0.3; transform: translateY(0); }
   50% { opacity: 1; transform: translateY(-2px); }
 }
 
+/* 响应式断点：视口宽度 ≤ 640px 时生效 */
 @media (max-width: 640px) {
   .yj-card {
     padding: 18px;
